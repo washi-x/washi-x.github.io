@@ -1,1237 +1,1015 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>わしのX運用 道具箱</title>
-<meta name="description" content="X運用で、ChatGPTやClaudeにそのまま貼れる依頼文と道具・数字の見方をまとめた無料のサイト。わしが毎日の運用で実際に使っているものだけ。登録なし。">
-<meta property="og:title" content="わしのX運用 道具箱">
-<meta property="og:description" content="ChatGPT・Claudeにそのまま貼れるX運用の依頼文。登録なし・全部無料。">
+<meta name="description" content="ChatGPTやClaudeに何て頼めばいいか。X運用で使う16の依頼文を、動く見本つきでまとめています。">
+<link rel="canonical" href="https://washi-x.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="わしのX運用 道具箱">
+<meta property="og:title" content="こう頼むと、こうなる。｜わしのX運用 道具箱">
+<meta property="og:description" content="ChatGPTやClaudeに何て頼めばいいか。X運用で使う16の依頼文を、動く見本つきでまとめています。">
 <meta property="og:url" content="https://washi-x.github.io/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://washi-x.github.io/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@washi_x">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<title>わしのX運用 道具箱</title>
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#121110,#f4efea);--mut:light-dark(#5f5852,#b4aba3);
---line:light-dark(#e7e2dd,#2f2723);--soft:light-dark(#f6f3f0,#1b1411);--card:light-dark(#ffffff,#1b1411);
---acc:#ff4a1c;--acc2:light-dark(#d63a10,#ff6d45);--deep:light-dark(#141110,#0b0807);--on:#fff;
---num:"Sofia Sans Condensed","Zen Kaku Gothic New",sans-serif}
+:root{color-scheme:light;--bg:#f5f5f4;--ink:#1a1b1f;--sub:#6a6b72;--line:#dcdcda;--red:#c8323a;
+  --min:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;font-feature-settings:"palt" 1}
-a{color:inherit}
-img,svg{max-width:100%}
-h1,h2,h3{line-height:1.25;margin:0;font-weight:900;letter-spacing:.01em}
-p{margin:0}
-button,input,textarea,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1200px;margin-inline:auto}
-.num{font-family:var(--num);font-weight:800;letter-spacing:0}
-.mut{color:var(--mut)}
-.small{font-size:14px}
-[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.85 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic","Noto Sans JP",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul{margin:0;padding:0;font-weight:400}ul{list-style:none}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1360px;margin:auto;padding-inline:max(20px,4vw)}
+.nb{white-space:nowrap}
 
-/* header */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .in{max-width:1200px;margin-inline:auto;display:flex;align-items:center;gap:20px;height:64px;padding-inline:max(5vw,16px)}
-.top .in{max-width:calc(1200px + 10vw)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:17px;white-space:nowrap}
-.logo i{width:26px;height:26px;border-radius:7px;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px;font-weight:900}
-.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nav a{flex:none;text-decoration:none;font-size:15px;font-weight:700;padding:9px 12px;border-radius:8px;color:var(--mut)}
-.nav a:hover,.nav a[aria-current]{color:var(--ink);background:var(--soft)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:0;font-weight:900;font-size:16px;text-decoration:none;cursor:pointer;white-space:nowrap}
-.btn.pri{background:var(--acc);color:#fff}
-.btn.pri:hover{background:#ea3d10}
-.btn.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.btn.sec:hover{background:var(--soft)}
-.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
-.follow{flex:none}
-@media(max-width:860px){.top .in{height:auto;flex-wrap:wrap;gap:0;padding-block:10px 0}.nav{order:3;width:100%;margin:6px -8px 0}.follow{margin-left:auto;min-height:40px;padding:0 14px;font-size:14px}}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:0 32px;height:64px}
+.logo{font:600 18px/1 var(--min);letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:14px;color:#3f4046}
+nav a:hover{color:#000;text-decoration:underline;text-underline-offset:6px}
 
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);min-height:min(78vh,720px);border-bottom:1px solid var(--line)}
-.hero .l{padding:clamp(40px,6vw,96px) clamp(24px,4vw,64px) clamp(40px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:26px;max-width:680px;margin-left:auto;width:100%}
-.hero h1{font-size:clamp(32px,3.9vw,52px);line-height:1.2}
-.nw{display:inline-block}
-.hero .lead{font-size:clamp(16px,1.4vw,18px);color:var(--mut);max-width:34em}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:20px;border-top:1px solid var(--line)}
-.facts div{display:grid;gap:4px}
-.facts b{font-family:var(--num);font-size:40px;line-height:1}
-.facts span{font-size:13px;color:var(--mut);font-weight:700;line-height:1.5}
-.hero .r{background:var(--acc);position:relative;overflow:hidden;display:grid;place-items:center;padding:clamp(28px,4vw,64px) max(4vw,16px)}
-.hero .r::before{content:"";position:absolute;right:-18%;bottom:-30%;width:80%;aspect-ratio:1;border-radius:50%;background:#ff6a42}
-.hero .r::after{content:"";position:absolute;left:-12%;top:-22%;width:46%;aspect-ratio:1;border-radius:50%;background:#e83a0e}
-.chat{position:relative;z-index:1;width:min(100%,500px);background:#fff;color:#121110;border-radius:16px;box-shadow:0 30px 60px -20px rgba(60,10,0,.55),0 2px 0 rgba(0,0,0,.04);overflow:hidden;transform:rotate(-1.2deg)}
-.chat .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #eee;font-size:13px;color:#7a726b;font-weight:700}
-.chat .bar i{width:10px;height:10px;border-radius:50%;background:#e4dfda}
-.chat .bar span{margin-left:8px}
-.chat .body{padding:18px;display:grid;gap:14px}
-.msg{justify-self:end;max-width:92%;background:#f3f0ec;border-radius:14px 14px 4px 14px;padding:14px 16px;font-size:14px;line-height:1.7;white-space:pre-wrap}
-mark{background:none;color:var(--acc2);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.msg mark{color:#d63a10}
-.msg .cp{display:flex;justify-content:flex-end;margin-top:10px}
-.cpb{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:#121110;color:#fff;font-size:13px;font-weight:900;cursor:pointer}
-.cpb.ok{background:var(--acc)}
-.rep{font-size:14px;line-height:1.7;display:grid;gap:6px}
-.rep b{font-weight:900}
-.rep div{display:flex;gap:8px}
-.rep div::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-top:.7em}
-.rep small{color:#8a817a;font-size:13px}
-@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.hero .l{max-width:none;margin:0;padding-right:max(5vw,16px)}.chat{transform:none}}
+.head{display:grid;grid-template-columns:auto minmax(0,27em);justify-content:space-between;align-items:center;gap:16px 40px;padding-block:clamp(22px,2vw,30px)}
+h1{font:600 clamp(36px,4.1vw,60px)/1.25 var(--min);letter-spacing:.01em}
+.head p{word-break:auto-phrase;font-size:14px;line-height:1.8;color:#4b4c53}
 
-/* sections */
-.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:clamp(24px,3vw,40px)}
-.sh h2{font-size:clamp(28px,3.4vw,42px)}
-.sh p{color:var(--mut);max-width:40em;margin-top:10px}
-.more{font-weight:900;text-decoration:none;white-space:nowrap;border-bottom:2px solid var(--acc);padding-bottom:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #ffffff3d;background:none;font-size:14px}
+.btn.main{background:#f5f5f4;color:#1a1b1f;border-color:#f5f5f4}
+.btn:hover{border-color:#fff}
+/* 映像 */
+.show{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #dfe1e6,0 40px 60px -44px #1a1b1f99}
+.film{position:relative;overflow:hidden;aspect-ratio:1240/600;background:linear-gradient(165deg,#eef2f8,#cfd9e8);color:#14161c;contain:strict}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0;perspective:1300px;perspective-origin:50% 44%}
+.world{position:absolute;left:50%;top:44%;width:0;height:0;transform-style:preserve-3d}
+.o{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform,opacity;backface-visibility:hidden}
+.floor{width:2600px;height:2600px;background:repeating-linear-gradient(90deg,#6f86ad38 0 2px,transparent 2px 100px);-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent)}
+.plate{border-radius:26px;background:linear-gradient(150deg,#fff,#f3f6fb);box-shadow:0 0 0 1px #ffffff,0 50px 80px -30px #2b416b66,0 8px 20px #2b416b1a}
+.plate.b{background:linear-gradient(150deg,#eef0f4,#e0e4eb)}
+.who{display:flex;align-items:center;gap:14px;font-size:20px;color:#6d7687}
+.who i{width:44px;height:44px;border-radius:50%;background:linear-gradient(140deg,#a9bbd8,#6c83ab)}
+.who u{width:110px;height:11px;border-radius:6px;background:#c6cfdd;margin-right:auto}
+.ln{font-weight:600;font-size:31px;line-height:1.3;padding:8px 16px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #dfe5ee,0 16px 26px -12px #2b416b59}
+.ln.b{color:#5c6473;background:#f1f3f6}
+.ln.hot{box-shadow:0 0 0 2.5px #2553e8,0 22px 34px -12px #2553e880}
+.num{font:600 66px/1 var(--min);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.num small{font:400 20px/1 "Hiragino Sans",sans-serif;margin-right:14px;color:#6d7687;letter-spacing:0}
+.num.b{color:#8a92a1}
+.lab{font-weight:600;font-size:23px;color:#2553e8}.lab.b{color:#7d8595}
+.chip{font-weight:600;font-size:28px;line-height:1;padding:19px 30px;border-radius:99px;background:#14161c;color:#fff;box-shadow:0 26px 40px -14px #14161c80}
+.chip b{position:absolute;left:18px;right:18px;top:50%;height:4px;margin-top:-2px;background:#ff5b62;border-radius:2px;transform-origin:0 50%}
+.cap{position:absolute;left:44px;bottom:34px;font:600 35px/1.35 var(--min);white-space:nowrap}
+.ex{position:absolute;right:30px;bottom:30px;font-size:15px;line-height:1.4;color:#5b6679}
+.big{position:absolute;left:0;right:0;top:41%;text-align:center;perspective:900px;font:600 74px/1 var(--min);height:0}
+.big div{position:absolute;left:0;right:0;top:-.5em;white-space:nowrap}
+.big span{display:inline-block;transform-origin:50% 50% -.5em;backface-visibility:hidden}
+.big em{position:absolute;left:0;right:0;top:-3.1em;font:400 23px/1 "Hiragino Sans",sans-serif;color:#5b6679}
+.big .new{color:#1743cf}
+.big hr{position:absolute;left:50%;top:.85em;height:4px;border:0;margin:0;background:#2553e8;border-radius:2px;transform-origin:50% 50%}
+.bar{display:grid;grid-template-columns:auto minmax(60px,1fr) auto auto;gap:18px;align-items:center;padding:12px 16px 12px 26px}
+.bar h2{font:600 19px/1.5 var(--min)}
+.bar .btn{border-color:#c9cad0}.bar .btn:hover{border-color:#1a1b1f}.bar .btn.main{background:#1a1b1f;color:#fff;border-color:#1a1b1f}
+.bar input{appearance:none;-webkit-appearance:none;width:100%;height:32px;margin:0;background:linear-gradient(#1a1b1f,#1a1b1f) 0 50%/var(--p,0%) 2px no-repeat,linear-gradient(#d5d6da,#d5d6da) 0 50%/100% 2px no-repeat;cursor:pointer}
+.bar input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#1a1b1f}
+.bar input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#1a1b1f}
+/* 案内 */
+.guide{padding-block:clamp(64px,7.5vw,112px) clamp(48px,5vw,80px)}
+.guide>h2,.top h2{font:600 clamp(28px,3.4vw,48px)/1.35 var(--min)}
+.guide>p{margin-top:12px;max-width:44em;font-size:16px;line-height:1.95;color:#3f4046}
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(28px,3vw,44px);border-top:1px solid #1a1b1f}
+.map a{display:flex;flex-direction:column;padding:20px 20px 22px 0;text-decoration:none}
+.map a+a{padding-left:20px;border-left:1px solid var(--line)}
+.map b{font:600 21px/1.5 var(--min)}.map a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.map span{font-size:13.5px;line-height:1.8;color:var(--sub);margin-top:4px}
+.map i{font:400 34px/1.2 var(--min);margin-top:auto;padding-top:14px}.map i small{font:400 13px/1 "Hiragino Sans",sans-serif;margin-left:3px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(36px,4vw,56px)}
+.how li{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px #e4e4e1;display:flex;flex-direction:column}
+.how .v{height:218px;display:grid;align-content:center;gap:9px;padding:20px 26px;background:linear-gradient(165deg,#eef2f8,#cfd9e8);font-size:14px}
+.how .v p{padding:10px 15px;border-radius:10px;background:#ffffff8c;line-height:1.6;color:#5c6473}
+.how .v p.hot{background:#fff;color:#14161c;font-weight:600;box-shadow:0 0 0 2px #2553e8,0 16px 26px -14px #2553e880}
+.how .v.dk{background:linear-gradient(150deg,#1b1c21,#2b2e37)}.how .v.dk p{background:none;color:#e6e6e3;padding:0;font-size:15px;line-height:2.1}
+.how mark{background:#ffffff1f;color:#aab3c6;border-radius:5px;padding:3px 7px}.how mark.done{background:#2553e8;color:#fff}
+.how .v .me{justify-self:end;background:#1a1b1f;color:#fff}
+.how h3{font:600 20px/1.55 var(--min);padding:20px 26px 0}.how h3+p{padding:5px 26px 25px;font-size:14px;line-height:1.85;color:#4b4c53}
+/* まずはこれ */
+.guide>.note{margin-top:22px;font-size:14px;line-height:1.9;color:var(--sub);max-width:none}
+.start{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);margin-top:18px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #e2e2df}
+.start>div:last-child{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:30px 48px}
+.start .wh{font-size:15px;color:#2553e8;font-weight:600}.start h2{font:600 clamp(26px,2.8vw,40px)/1.4 var(--min);margin-top:2px}
+.start .wh+h2+p{margin-top:10px;font-size:15.5px;line-height:1.95;color:#3f4046;word-break:auto-phrase}
+.start .btn{margin-top:20px;min-height:50px;padding-inline:26px;background:#1a1b1f;color:#fff;border-color:#1a1b1f}
+.mv{flex:none;min-height:44px;border:0;background:none;padding:0;font-size:13.5px;color:#3f4046;text-decoration:underline;text-decoration-color:#b9bac0;text-underline-offset:6px}
+.shelf>header i{margin-left:auto;font-style:normal;font-size:14px;color:var(--sub)}
+/* 棚 */
+.shelves{padding-block:0 clamp(56px,7vw,110px)}
+.shelf{padding-top:26px;border-top:1px solid #1a1b1f;margin-top:clamp(44px,5vw,76px)}
+.shelf>header{all:unset;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 26px;margin-bottom:24px}
+.shelf>header h2{font:600 clamp(26px,2.6vw,36px)/1.4 var(--min)}.shelf>header p{font-size:15px;color:#4b4c53}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.card{grid-column:span 2;display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #e2e2df;position:relative;transition:box-shadow .25s,transform .25s}
+.card.w{grid-column:span 3}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 0 0 1px #d5d5d2,0 30px 44px -30px #1a1b1f80}}
+.fs{position:relative;overflow:hidden;aspect-ratio:16/10;contain:strict;background:linear-gradient(165deg,var(--g1),var(--g2));color:#14161c}
+.g-image{--g1:#f0e9e6;--g2:#d9c9c3}.g-research{--g1:#1d2430;--g2:#38465c}.g-write{--g1:#f3efe4;--g2:#ddd3bb}.g-number{--g1:#eef2f8;--g2:#c9d5e7}.g-auto{--g1:#1a1b20;--g2:#383b46}
+.bd{flex:1;display:flex;flex-direction:column;padding:22px 26px 24px}
+.bd .wh{font-size:13.5px;line-height:1.7;color:#2553e8;font-weight:600}
+.bd h3{font:600 23px/1.5 var(--min);margin-top:3px}
+.bd .wt{font-size:14.5px;line-height:1.9;color:#3f4046;margin-top:8px}
+.bd dl{margin:16px 0 0;padding-top:13px;border-top:1px solid var(--line);font-size:14px;line-height:1.75}
+.bd dt{font-size:13px;color:var(--sub)}.bd dd{margin:0;font-weight:600}
+.bd button{margin-top:auto;align-self:flex-start;border:0;background:none;padding:18px 0 0;font-size:14px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.bd button::after{content:"";position:absolute;inset:0;border-radius:18px}
+.wh,.wt,.bd h3,.bd dd,.map span,.how p,.how h3,.guide p,.say3 p,.say3 li,.shelf>header p,.head p{word-break:auto-phrase}
+.rt{margin-top:12px;font-size:13px;color:#3f4046}.rt::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2553e8;margin-right:8px;vertical-align:2px}
+.maker{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:14px 40px;padding-block:clamp(36px,4vw,60px) clamp(56px,6vw,96px)}
+.maker h2{font:600 clamp(24px,2.4vw,34px)/1.5 var(--min)}.maker p{font-size:16px;line-height:2;max-width:38em}.maker p+p{margin-top:8px}.maker a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:6px}
+@supports(word-break:auto-phrase){p,h2,h3,h4,li,dd{text-wrap:pretty}}
+#dt:focus{outline:none}
+/* 開いた画面 */
+.say3 .rn{font-size:13.5px;color:var(--sub)}
+.st{margin-top:10px;font-size:14px}.st summary{cursor:pointer;min-height:40px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:5px}.st summary::-webkit-details-marker{display:none}
+.st pre{margin:4px 0 0;padding:16px 18px;background:#f3f3f1;border-radius:10px;font:400 13.5px/1.9 "Hiragino Sans","Yu Gothic Medium",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.real{margin-top:8px;padding:20px 22px;border-radius:12px;background:#eff3fa;font-size:14.5px;line-height:1.9;position:relative;max-height:330px;overflow:hidden;overflow-wrap:anywhere}
+.real h4{font:600 17px/1.6 var(--min);margin:16px 0 6px}.real h4:first-child{margin-top:0}.real hr{border:0;border-top:1px solid #cfd8e6;margin:14px 0}.real p{padding:0;font-size:inherit;line-height:inherit}
+.real .qt{border-left:2px solid #9fb1cc;padding-left:14px}
+.tb{overflow-x:auto;margin:8px 0}.real table{border-collapse:collapse;font-size:13.5px;min-width:440px;line-height:1.7}.real td,.real th{border-bottom:1px solid #cfd8e6;padding:7px 12px 7px 0;text-align:left;vertical-align:top}
+.real.all{max-height:none}.real:not(.all)::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(#eff3fa00,#eff3fa)}
+.more{border:0;background:none;padding:0;min-height:44px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+dialog{width:min(1180px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:20px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 50px 100px -20px #000a}
+dialog::backdrop{background:#14151acc}
+.in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);max-height:calc(100dvh - 32px)}
+.say3{overflow-y:auto;max-height:calc(100dvh - 32px)}
+.say3 .fs{aspect-ratio:16/9}
+.say3>div:last-child{padding:28px 36px 40px}
+.say3 h2{font:600 30px/1.45 var(--min)}.say3 .wt{font-size:15.5px;line-height:1.95;margin-top:10px;color:#33343a}
+.say3 h3{font-size:14px;font-weight:600;color:var(--sub);margin-top:28px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.say3 ol{margin:0;padding:0;list-style:none;counter-reset:n}
+.say3 ol li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--line);line-height:1.8;font-size:15px}
+.say3 ol li::before{content:counter(n);font:600 22px/1.3 var(--min)}
+.say3 h3+p{padding-top:10px;font-size:15px;line-height:1.85}
+.say3 .fx li{padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.8}.say3 .fx b{display:block;font-weight:600}
+.paper{display:flex;flex-direction:column;background:linear-gradient(140deg,#1b1c21,#26282f);color:#e9e9e6;max-height:calc(100dvh - 32px)}
+.paper h3{font-size:14px;font-weight:600;color:#a5a7b0;padding:26px 76px 0 34px}
+.paper pre{flex:1;margin:0;padding:16px 34px 20px;font:400 14.5px/2 "Hiragino Sans","Yu Gothic Medium",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;overflow-y:auto;scrollbar-color:#5b5e69 transparent}
+.paper mark{background:#ffffff1c;color:#fff;border-radius:4px;padding:2px 6px}
+.paper footer{all:unset;display:block;padding:16px 34px 26px;border-top:1px solid #ffffff1a}.paper footer p{font-size:13px;line-height:1.7;color:#a5a7b0;margin-top:10px}
+.paper .btn.main{width:100%;min-height:50px;font-size:15px}
+.paper footer>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;margin-top:8px}.paper footer p{margin:0}
+.ln0{border:0;background:none;color:#d6d8de;padding:0;min-height:44px;font-size:13.5px;text-decoration:underline;text-underline-offset:5px}
+.x{position:absolute;right:16px;top:16px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:#3a3d47;color:#fff}
+.x::before,.x::after{content:"";position:absolute;left:14px;top:21px;width:16px;height:1.6px;background:#fff;transform:rotate(45deg)}.x::after{transform:rotate(-45deg)}
+/* 小さな映像の部品 */
+.cm{position:absolute;left:50%;top:50%;width:640px;height:400px;perspective:900px}
+.wd{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.q{position:absolute;left:0;top:0;white-space:nowrap;backface-visibility:hidden}
+.pp{border-radius:18px;background:linear-gradient(150deg,#fff,#f4f6fa);box-shadow:0 0 0 1px #fff,0 34px 50px -22px #1d2a4055,0 5px 14px #1d2a401a}
+.pp.gh{background:linear-gradient(150deg,#eceef2,#dfe3ea)}
+.pp.hot{box-shadow:0 0 0 3px #2553e8,0 30px 44px -18px #2553e888}
+.q u{display:block;height:9px;border-radius:5px;background:#cbd3df;margin-bottom:9px}
+.fr{width:124px;height:124px;background:#fff;border:3.5px solid #111;box-shadow:0 20px 28px -14px #0006;text-align:center}
+.fr b{display:block;font:800 25px/1.25 "Hiragino Sans",sans-serif;letter-spacing:.01em}.fr svg{display:block;width:100%;fill:none;stroke:#222;stroke-width:1.6}.fr .w{fill:#fff}.fr text{font:800 9px/1 sans-serif;text-anchor:middle;fill:#111;stroke:none}
+.fr p{font-size:11.5px;font-weight:700;line-height:1.7;letter-spacing:-.03em}
+.cell{background:#fff;border-radius:8px;overflow:hidden;text-align:center;font-weight:600;font-size:16px;line-height:1.38;box-shadow:0 0 0 1px #cfd4dc}
+.cell svg{display:block;width:100%;height:56px;background:#e2e7ee;fill:none;stroke:#4a5362;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}.cell .f{fill:#fff}.cell .d{fill:#4a5362}
+.cell p{padding-top:5px}.cell small{position:absolute;left:0;top:0;background:#474d58;color:#fff;font-size:12px;line-height:1;padding:5px 7px;border-radius:8px 0 6px 0}
+.cell.read{box-shadow:0 0 0 3px #5b87d6,0 20px 26px -10px #0004}.cell.bad{box-shadow:0 0 0 3.5px var(--red),0 20px 26px -10px #0004}
+.lens2{border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff 45%,#e6e9ee);box-shadow:0 0 0 6px #22252c,0 30px 46px -8px #0009;font-weight:700;font-size:58px;line-height:176px;text-align:center;padding-left:58px}
+.lens2 span{position:absolute;left:30px}.lens2 .r{color:var(--red)}
+.ttl{text-align:center;font-weight:600;font-size:25px;padding-top:28px}
+.ball{border-radius:50%;background:radial-gradient(circle at 34% 28%,#7a7f8c,#22252d)}.ball.bad{background:radial-gradient(circle at 34% 28%,#ee7f85,#c8323a)}
+.pill{font-weight:600;font-size:27px;line-height:1;padding:18px 28px;border-radius:99px;background:#14161c;color:#fff;box-shadow:0 22px 34px -12px #14161c80}.pill.sm{font-size:23px;padding:14px 22px}
+.g-auto .pill{background:#2553e8}
+.ng,.okk{font-weight:600;font-size:19px;line-height:1;padding:10px 15px;border-radius:99px;background:var(--red);color:#fff}.okk{background:#2553e8}
+.rowx{background:#fff;border-radius:12px;font-weight:600;font-size:23px;line-height:58px;padding-left:18px;box-shadow:0 18px 28px -14px #1d2a4066}.rowx i{font:400 15px/1 "Hiragino Sans",sans-serif;color:#6d7687;display:inline-block;width:94px}.rowx.hot{color:var(--red)}
+.mini{padding:16px 16px 0;border-radius:12px}.mini em{font:600 18px/1 "Hiragino Sans",sans-serif;color:#7b8494}.mini.hot em{color:#2553e8}
+.find{left:50%;border-radius:99px;background:#fff;font:500 23px/60px ui-monospace,Menlo,monospace;letter-spacing:-.03em;padding-left:30px;box-shadow:0 26px 44px -14px #000a}.find i{display:inline-block;width:2px;height:28px;background:#2553e8;vertical-align:-6px;margin-left:3px}.find.go{box-shadow:0 0 0 3px #5b87ff,0 26px 44px -14px #000a}
+.ln2{font-weight:600;font-size:22px;line-height:48px;padding-left:14px;border-radius:10px}.ln2.hot{background:#fff;box-shadow:0 0 0 3px #2553e8,0 26px 34px -12px #0005}
+.sk{border-radius:7px;background:#b3bfd0}.sk.gap{background:none;border:2px dashed #a3aebf}.nm{font-weight:600;font-size:16px;line-height:26px;color:#3b4557;text-align:left;padding-left:8px}
+.hd{font-weight:600;font-size:19px;line-height:28px;color:#4a5160}.hd.cen{text-align:center;font-size:23px;color:#14161c}.thirtyh{text-align:center}
+.slip{background:#fff;border-radius:7px;padding:15px 12px 0;box-shadow:0 12px 18px -10px #4a3f2555}.slip.hot{box-shadow:0 0 0 3px #2553e8}
+.pickd{font-weight:600;font-size:26px;line-height:70px;text-align:center;border-radius:14px}
+.wv{border-radius:3px;background:#2a2c34}.tmr{font:600 46px/1 var(--min);font-variant-numeric:tabular-nums}
+.say{font-weight:600;font-size:27px;line-height:58px;text-align:center;border-radius:14px;background:#fff;box-shadow:0 22px 32px -14px #4a3f2577}.say.flat{box-shadow:none;background:none}
+.ol{border-radius:8px;border:2.5px solid #2553e8;background:#2553e814;box-shadow:0 18px 24px -12px #2553e866}.tx{font-weight:600;font-size:22px;line-height:34px}
+.prof{padding:34px 32px}.prof i{float:left;width:76px;height:76px;border-radius:50%;background:linear-gradient(140deg,#c9b98f,#8d7c50);margin-right:20px}.prof u{margin-left:96px}.prof u:first-of-type{margin-top:16px;height:13px}
+.bio{font-weight:600;font-size:27px;line-height:44px}.bio.new{color:#1743cf}.rl{background:var(--red);border-radius:3px;transform-origin:50% 50%}
+.gaze{border-radius:50%;border:5px solid #22252c;background:#ffffff26;box-shadow:0 20px 30px -10px #0005}.gaze.stop{border-color:var(--red)}
+.org{padding:22px 24px}.org i{float:left;width:42px;height:42px;border-radius:50%;background:#aab4c4;margin:0 16px 60px 0}.org em{position:absolute;right:22px;bottom:16px;font:400 16px/1 "Hiragino Sans",sans-serif;color:#6d7687}
+.org u{margin-left:58px}
+.rol{font-weight:600;font-size:29px;line-height:56px;text-align:center;border-radius:12px}.rol.hot{color:#1743cf}
+.tag2{font-weight:600;font-size:25px;line-height:58px;text-align:center;border-radius:14px}.tag2.gy{color:#69717f;background:#eceef2}.tag2:is(.hot,.gy):not([style*="58px"]){line-height:76px}
+.ring{border-radius:50%;border:3px solid #8a96ac}
+.sw{font-weight:600;font-size:26px;line-height:62px;padding-left:20px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #e1e5ec,0 14px 22px -14px #1d2a4055}.sw s{position:absolute;right:18px;top:14px;width:64px;height:34px;border-radius:99px;background:#cdd3dd;transition:background .2s}.sw s b{position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003}.sw s.on{background:#2553e8}
+.cur{border-radius:50%;background:#14161ccc;border:4px solid #fff;box-shadow:0 14px 22px -6px #0007}
+.rec{font-weight:600;font-size:20px;line-height:46px;border-radius:11px;background:#fff;box-shadow:0 14px 22px -14px #1d2a4066;padding-left:14px}.rec i{font:600 17px/1 var(--min);color:#7b8494;margin-right:14px}.rec u{position:absolute;right:14px;top:18px;margin:0;background:#9fb1cc}.rec.hot u{background:#2553e8}.rec.hot{box-shadow:0 0 0 2.5px #2553e8}
+.orb svg{display:block;fill:none;stroke-width:2}.orb .a{stroke:#ffffff2e}.orb .b{stroke:#7ea0ff;stroke-width:4}
+.nd{border-radius:50%;background:#454956;color:#cfd2da;font:600 21px/50px var(--min);text-align:center;box-shadow:0 14px 20px -8px #0008}.nd.hot{background:#f5f5f4;color:#14161c}
+.ctr{font:600 40px/1.3 var(--min);color:#fff;text-align:center}.ctr small{display:block;font:400 19px/1.4 var(--min);color:#9db5ff}
+.pp h6{margin:0;padding:22px 24px 0;font:600 22px/1.3 var(--min)}.lb2{font-size:15px;line-height:24px;color:#6d7687}.vl{font-weight:600;font-size:20px;line-height:40px;padding-left:12px;border-radius:9px;background:#fff;box-shadow:0 20px 30px -12px #0009}.vl.flat{box-shadow:none;background:none}
+.qa{font-weight:600;font-size:31px;line-height:1.4;text-align:center;padding-top:54px}.qa small{display:block;font:400 18px/1.8 "Hiragino Sans",sans-serif;color:#6d7687}.qa.fin{background:linear-gradient(150deg,#3c67f0,#1a43cc);color:#fff;box-shadow:0 34px 50px -20px #2553e8}.qa.fin small{color:#cfdaff}
+footer{border-top:1px solid var(--line);padding-block:22px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:2px 28px;justify-content:space-between;align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px}footer p{font-size:13px;color:var(--sub)}
 
-/* groups */
-.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
-.grp{padding:24px 24px 28px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.grp+.grp{padding-left:24px}
-.grp:last-child{border-right:0}
-.grp h3{font-size:26px}
-.grp>p{color:var(--mut);font-size:14px;line-height:1.6}
-.grp ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.grp li a{display:flex;justify-content:space-between;gap:12px;padding:10px 0;text-decoration:none;font-weight:700;border-bottom:1px solid var(--line)}
-.grp li a:hover{color:var(--acc2)}
-.grp li a span{font-family:var(--num);font-size:18px;color:var(--mut)}
-@media(max-width:900px){.groups{grid-template-columns:repeat(2,minmax(0,1fr))}.grp:nth-child(2){border-right:0}.grp:nth-child(3){padding-left:0}}
-@media(max-width:520px){.groups{grid-template-columns:1fr}.grp,.grp+.grp{padding-left:0;border-right:0}}
 
-/* cards */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.cards{grid-template-columns:1fr}}
-.card{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;transition:border-color .15s,transform .15s}
-a.card:hover{border-color:var(--ink);transform:translateY(-2px)}
-.card .lab{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:700;color:var(--mut)}
-.card .lab b{color:var(--acc2)}
-.card h3{font-size:19px;line-height:1.45}
-.card p{color:var(--mut);font-size:15px;line-height:1.65}
-.card .ft{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:6px}
-.tl{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink)}
-.tl.free{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc2)}
-.go{margin-left:auto;font-weight:900;font-size:14px}
-
-/* featured prompt cards */
-.fp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media(max-width:980px){.fp{grid-template-columns:1fr}}
-.fpc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.fpc .hd{padding:22px 22px 16px;display:grid;gap:8px}
-.fpc .hd .lab{font-size:13px;font-weight:700;color:var(--acc2)}
-.fpc h3{font-size:20px;line-height:1.45}
-.fpc .hd p{color:var(--mut);font-size:15px;line-height:1.6}
-.fpc pre{margin:0;padding:18px 22px;background:var(--soft);font:14px/1.75 "Zen Kaku Gothic New",sans-serif;white-space:pre-wrap;max-height:210px;overflow:hidden;position:relative;flex:1;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
-.fpc .ac{display:flex;gap:10px;padding:16px 22px;border-top:1px solid var(--line);align-items:center}
-.fpc .ac a{font-weight:900;font-size:14px;text-decoration:none;margin-left:auto}
-
-/* daily */
-.dark{background:var(--deep);color:#f4efea}
-.dark .mut,.dark .sh p{color:#b4aba3}
-.daily{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
-@media(max-width:900px){.daily{grid-template-columns:1fr}}
-.daily h2{font-size:clamp(30px,3.6vw,46px)}
-.daily .txt{display:grid;gap:22px;position:sticky;top:100px}
-.daily .txt p{color:#c9c0b8;font-size:17px}
-.daily .cta .btn.sec{color:#f4efea;box-shadow:inset 0 0 0 2px #f4efea}
-.daily .cta .btn.sec:hover{background:#ffffff14}
-.steps11{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#ffffff1f;border:1px solid #ffffff1f;border-radius:14px;overflow:hidden}
-@media(max-width:560px){.steps11{grid-template-columns:1fr}}
-.steps11 li{background:var(--deep);padding:18px 20px;display:flex;gap:14px}
-.steps11 li:last-child{grid-column:1/-1}
-.steps11 li a{text-decoration:none;display:flex;gap:14px;width:100%}
-.steps11 li a:hover b{color:#ff8a66}
-.steps11 .num{font-size:30px;line-height:1;color:var(--acc);width:30px;flex:none}
-.steps11 b{display:block;font-size:16px;line-height:1.5}
-.steps11 span{display:block;color:#a99f97;font-size:13px;line-height:1.6;margin-top:4px}
-.quote{border-left:3px solid var(--acc);padding:4px 0 4px 16px;color:#e9e1da}
-
-/* recipes */
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:24px;scrollbar-width:thin}
-.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.rcp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px)}
-@media(max-width:860px){.rcp{grid-template-columns:1fr}}
-.rcp h3{font-size:clamp(24px,2.6vw,32px)}
-.rcp .who{margin-top:14px;color:var(--mut)}
-.rcp .proof{margin-top:20px;font-size:14px;color:var(--mut);background:var(--soft);border-radius:10px;padding:14px 16px}
-.rsteps{list-style:none;margin:0;padding:0;counter-reset:s}
-.rsteps li{counter-increment:s}
-.rsteps a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
-.rsteps li:first-child a{border-top:2px solid var(--ink)}
-.rsteps a::before{content:counter(s);font-family:var(--num);font-weight:800;font-size:28px;color:var(--acc)}
-.rsteps b{font-size:17px;line-height:1.5}
-.rsteps small{display:block;color:var(--mut);font-size:13px;font-weight:700}
-.rsteps i{font-style:normal;font-weight:900}
-.rsteps a:hover b{color:var(--acc2)}
-
-/* change */
-.chg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-@media(max-width:860px){.chg{grid-template-columns:1fr}}
-.bars{display:grid;gap:14px}
-.bar{display:grid;grid-template-columns:7em minmax(0,1fr);gap:14px;align-items:center;font-weight:700;font-size:14px}
-.bar div{height:54px;border-radius:8px;background:var(--soft);position:relative}
-.bar div span{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--ink);display:flex;align-items:center;justify-content:flex-end;padding-right:14px;color:var(--bg);font-family:var(--num);font-size:30px}
-.bar.hi div span{background:var(--acc);color:#fff}
-
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
-@media(max-width:860px){.about{grid-template-columns:1fr}}
-.about h2{font-size:clamp(28px,3.2vw,40px)}
-.about .p{display:grid;gap:16px;color:var(--mut);font-size:17px}
-.about .p b{color:var(--ink)}
-.prof{display:flex;align-items:center;gap:16px;margin-top:28px}
-.ava{width:64px;height:64px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:var(--bg);font-weight:900;font-size:26px;flex:none}
-.rule{align-self:start;background:var(--soft);border-radius:16px;padding:clamp(24px,3vw,40px);display:grid;gap:14px;align-content:start}
-.rule h3{font-size:22px}
-.rule p{color:var(--mut)}
-
-/* catalog */
-.phead{background:var(--soft);border-bottom:1px solid var(--line);padding-block:clamp(32px,4.5vw,64px)}
-.crumb{font-size:14px;color:var(--mut);margin-bottom:18px}
-.crumb a{text-decoration:none;font-weight:700}
-.crumb a:hover{color:var(--acc2)}
-.phead h1{font-size:clamp(30px,4vw,48px)}
-.phead .lead{margin-top:14px;color:var(--mut);font-size:17px;max-width:42em}
-.filters{display:grid;gap:14px;margin-top:28px}
-.search{display:flex;gap:10px}
-.search input{flex:1;min-height:54px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 18px;font-size:16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}}
-.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:700;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips .sep{flex:none;width:1px;background:var(--line);margin:4px 4px}
-.cnt{margin-bottom:18px;font-weight:700;color:var(--mut)}
-.empty{padding:48px 0;text-align:center;color:var(--mut)}
-
-/* item */
-.item{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(24px,4vw,56px);align-items:start}
-@media(max-width:960px){.item{grid-template-columns:1fr}}
-.ilab{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.ilab span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
-.ilab span.k{background:var(--acc);border-color:var(--acc);color:#fff}
-.use{margin-top:22px;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;max-width:42em}
-.use b{flex:none;font-size:13px;color:var(--acc2);padding-top:2px}
-.main{display:grid;gap:40px}
-.main h2{font-size:22px;margin-bottom:14px}
-.pbox{background:var(--deep);color:#f4efea;border-radius:16px}
-.pbox .hd{border-radius:16px 16px 0 0}
-@media(max-width:860px){.pbox .hd{top:104px}html{scroll-padding-top:120px}.daily .txt{position:static}}
-.pbox .hd{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #ffffff1a;position:sticky;top:64px;background:var(--deep);z-index:2}
-.pbox .hd span{font-size:14px;font-weight:700;color:#b4aba3}
-.pbox .hd .cpb{margin-left:auto;background:var(--acc);min-height:40px;padding:0 18px;font-size:14px}
-.pbox .hd .cpb.ok{background:#fff;color:#121110}
-.pbox pre{margin:0;padding:22px 22px 26px;white-space:pre-wrap;font:15px/1.85 "Zen Kaku Gothic New",sans-serif;overflow-wrap:anywhere}
-.pbox mark{color:#ff8a66}
-.hint{font-size:14px;color:var(--mut);margin-top:10px}
-.how{font-size:17px}
-.fix{border-top:2px solid var(--ink)}
-.fix div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.fix b{font-size:15px}
-.fix span{color:var(--mut);font-size:15px}
-@media(max-width:560px){.fix div{grid-template-columns:1fr;gap:4px}}
-.self{border-left:4px solid var(--acc);background:var(--soft);border-radius:0 12px 12px 0;padding:16px 20px}
-.self b{display:block;font-size:14px;color:var(--acc2);margin-bottom:4px}
-.post{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card)}
-.post:hover{border-color:var(--ink)}
-.post small{color:var(--mut);font-weight:700;font-size:13px}
-.post p{font-weight:700;margin-top:6px}
-.post i{font-style:normal;color:var(--acc2);font-weight:900;font-size:14px;display:block;margin-top:8px}
-.side{display:grid;gap:24px;position:sticky;top:90px}
-@media(max-width:960px){.side{position:static}}
-.side section{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:10px}
-.side h3{font-size:15px}
-.side dl{margin:0;display:grid;gap:8px}
-.side dl div{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:8px}
-.side dt{font-weight:700}
-.side dd{margin:0;color:var(--mut);text-align:right}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags a{font-size:13px;text-decoration:none;padding:4px 10px;border-radius:999px;background:var(--soft);font-weight:700}
-.rel{display:grid;gap:0}
-.rel a{text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;line-height:1.5}
-.rel a:hover{color:var(--acc2)}
-.blocks{display:grid;gap:18px;font-size:17px}
-.blocks h3{font-size:20px;margin-top:10px}
-.blocks ul{margin:0;padding-left:1.3em;display:grid;gap:6px}
-.blocks .code{background:var(--deep);color:#f4efea;border-radius:12px;padding:16px 18px;display:grid;gap:10px}
-.blocks .code code{font:15px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
-.blocks .code small{color:#b4aba3;font-size:13px}
-.blocks .code .cpb{justify-self:start;background:var(--acc)}
-.gsteps{list-style:none;margin:0;padding:0;counter-reset:g;border-top:2px solid var(--ink)}
-.gsteps li{counter-increment:g;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-.gsteps li::before{content:counter(g);font-family:var(--num);font-weight:800;font-size:28px;color:var(--acc);line-height:1.1}
-.gsteps b{display:block;font-size:17px}
-.gsteps span{display:block;color:var(--mut);font-size:15px}
-.gsteps a{font-weight:900;font-size:14px;text-decoration:none;color:var(--acc2)}
-.blocks .lk{font-weight:900;text-decoration:none;border-bottom:2px solid var(--acc);justify-self:start}
-
-/* numbers page */
-.art{max-width:820px;display:grid;gap:clamp(48px,6vw,80px)}
-.art section{display:grid;gap:18px;scroll-margin-top:90px}
-.art h2{font-size:clamp(24px,2.8vw,32px)}
-.art p{font-size:17px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:700px){.three{grid-template-columns:1fr}}
-.three div{border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:6px;align-content:start}
-.three b{font-size:20px}
-.three span{color:var(--mut);font-size:15px}
-.calc textarea{width:100%;min-height:220px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:14px 16px;font-size:16px;line-height:1.7}
-.res{display:grid;gap:6px}
-.res div{display:grid;grid-template-columns:minmax(0,1fr) 72px 92px;gap:12px;align-items:center;font-size:15px;padding:8px 0;border-bottom:1px solid var(--line)}
-.res em{font-style:normal;font-family:var(--num);font-size:20px;text-align:right}
-.res i{font-style:normal;font-size:13px;font-weight:900;text-align:center;padding:3px 0;border-radius:999px;background:var(--soft)}
-.res i.up{background:var(--acc);color:#fff}
-.res i.dn{background:var(--ink);color:var(--bg)}
-.judge{display:grid;gap:10px}
-.judge div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.judge b{font-size:16px}
-.sheet{background:var(--deep);color:#f4efea;border-radius:14px;padding:18px 20px;display:grid;gap:12px}
-.sheet pre{margin:0;white-space:pre-wrap;font:14px/1.8 "Zen Kaku Gothic New",sans-serif;overflow-wrap:anywhere}
-.sheet .cpb{justify-self:start;background:var(--acc)}
-
-/* changes page */
-.clist{display:grid;gap:28px;max-width:900px}
-.cbox{border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;scroll-margin-top:90px}
-.cbox .d{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:700;font-size:14px}
-.st{padding:3px 10px;border-radius:999px;font-size:13px;font-weight:900;background:var(--soft)}
-.st.on{background:var(--acc);color:#fff}
-.cbox h2{font-size:clamp(22px,2.6vw,30px)}
-.cbox dl{margin:0;display:grid;gap:12px}
-.cbox dl div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:14px;font-size:15px}
-.cbox dt{font-weight:900}
-.cbox dd{margin:0;color:var(--mut)}
-@media(max-width:560px){.cbox dl div,.judge div{grid-template-columns:1fr;gap:2px}}
-
-footer{border-top:1px solid var(--line)}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
-.foot nav{display:flex;flex-wrap:wrap;gap:6px 20px}
-.foot a{text-decoration:none;font-weight:700;font-size:14px}
-.foot p{font-size:13px;color:var(--mut);max-width:36em}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:900;font-size:14px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media(max-width:1000px){
+  .maker{grid-template-columns:minmax(0,1fr)}
+  header .wrap{height:auto;flex-direction:column;align-items:stretch;padding-top:16px;position:relative}html{scroll-padding-top:98px}
+  nav{margin:0 calc(-1*max(20px,4vw));padding-inline:max(20px,4vw);gap:20px;overflow-x:auto;scrollbar-width:none}
+  .mv{position:absolute;right:max(20px,4vw);top:3px;margin:0}
+  .start{grid-template-columns:minmax(0,1fr)}.start>div:last-child{padding:24px 26px 28px}
+  .head{grid-template-columns:minmax(0,1fr)}
+  .map{grid-template-columns:minmax(0,1fr)}.map a,.map a+a{display:grid;grid-template-columns:8em minmax(0,1fr) auto;gap:0 16px;align-items:baseline;padding:14px 0;border-left:0;border-bottom:1px solid var(--line)}.map i{padding:0;margin:0;font-size:26px}
+  .how{grid-template-columns:minmax(0,1fr)}.how .v{height:auto;min-height:170px}
+  .card,.card.w{grid-column:span 3}
+  .in{display:block;overflow-y:auto}.say3,.paper{max-height:none;overflow:visible}.paper pre{max-height:none}
+  .paper footer{position:sticky;bottom:0;background:#212329}
+}
+@media(max-width:700px){
+  header .wrap{height:auto;flex-direction:column;align-items:stretch;padding-top:16px}
+  html{scroll-padding-top:98px}
+  nav{margin:0 -20px;padding-inline:20px;gap:20px;overflow-x:auto;scrollbar-width:none}
+  .head{padding-block:22px 18px;gap:10px}h1{font-size:clamp(31px,9.1vw,52px)}.head p{font-size:14.5px;line-height:1.75}
+  .show{border-radius:14px;margin-inline:-8px}.film{aspect-ratio:720/860}
+  .bar{grid-template-columns:1fr auto;gap:8px 10px;padding:12px 14px 14px}.bar h2{grid-column:1/3;font-size:18px}.bar input{grid-column:1/3;order:1}.bar .btn{order:2}
+  .cap{left:34px;bottom:56px;font-size:40px}.ex{font-size:20px;right:auto;left:36px;bottom:20px}.big{font-size:50px;top:44%}.big em{font-size:27px}
+  .ln{font-size:36px}.lab{font-size:29px}.who{font-size:24px}.num small{font-size:24px}.chip{font-size:34px}
+  .map a,.map a+a{grid-template-columns:minmax(0,1fr) auto}.map span{grid-column:1/3;grid-row:2;margin:0}
+  .map span{display:none}.map a,.map a+a{padding:9px 0}.map b{font-size:19px}.map i{font-size:23px}
+  .how,.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:3px 20px 16px!important;gap:12px;scrollbar-width:none}
+  .how li,.card,.card.w{flex:0 0 86%;scroll-snap-align:center}.how .v{height:206px;min-height:0;padding:14px 18px;gap:7px;font-size:13px}.how .v p{padding:8px 12px}.how .v.dk p{font-size:14px;padding:0}
+  .shelf{margin-top:36px;padding-top:20px}.shelf>header{margin-bottom:14px;display:grid;grid-template-columns:minmax(0,1fr) auto}.shelf>header p{grid-row:2;grid-column:1/3;font-size:14px}.shelf>header i::after{content:"・横に動かせます"}
+  .guide{padding-block:52px 12px}.start h2{font-size:26px}
+  .bd{padding:20px 20px 22px}.bd h3{font-size:22px}
+  dialog{width:100vw;max-height:100dvh;height:100dvh;margin:0;border-radius:0}.in{max-height:100dvh;height:100%}
+  .say3>div:last-child{padding:22px 20px 32px}.say3 h2{font-size:26px}.paper h3{padding:24px 20px 0}.paper pre{padding:12px 20px 20px}.paper footer{padding:12px 20px 18px}.paper footer p{display:none}.paper footer>div{justify-content:center}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="in">
-    <a class="logo" href="#"><i>わ</i>わしのX運用 道具箱</a>
-    <nav class="nav" aria-label="ページ">
-      <a href="#catalog" data-nav="catalog">依頼文をさがす</a>
-      <a href="#daily" data-nav="daily">毎日の運用</a>
-      <a href="#start" data-nav="start">はじめての人へ</a>
-      <a href="#numbers" data-nav="numbers">数字の見方</a>
-      <a href="#changes" data-nav="changes">Xの変更</a>
-    </nav>
-    <a class="btn pri sm follow" href="https://x.com/washi_x" target="_blank" rel="noopener">Xでフォロー</a>
+<header><div class="wrap"><a class="logo" href="#top">わしのX運用 道具箱</a><nav id="nav" aria-label="作りたいもの"></nav><button id="mv" class="mv">映像を止める</button></div></header>
+<main id="top">
+<div class="wrap">
+  <div class="head">
+    <h1><span class="nb">こう頼むと、</span><span class="nb">こうなる。</span></h1>
+    <p>AIに何て頼めばいいか迷ったときの、Xのための道具箱です。ネタ出し、下書き、画像、数字の見直しまで、そのまま送れる依頼文をまとめました。</p>
   </div>
-</header>
-
-<!-- ホーム -->
-<main data-view="home">
-  <section class="hero">
-    <div class="l">
-      <h1><span class="nw">X運用の</span><span class="nw">AI依頼文を、</span><br><span class="nw">コピペで</span><span class="nw">今日から。</span></h1>
-      <p class="lead">ChatGPTやClaudeにそのまま貼れる依頼文と、道具・数字の見方をまとめました。わしが毎日の運用で実際に使っているものだけ。登録なし、全部無料です。</p>
-      <div class="cta">
-        <a class="btn pri" href="#catalog">依頼文をさがす</a>
-        <a class="btn sec" href="#daily">毎日の運用を1つで回す</a>
-      </div>
-      <div class="facts" id="facts"></div>
-    </div>
-    <div class="r">
-      <div class="chat" aria-label="依頼文を貼ったときの例">
-        <div class="bar"><i></i><i></i><i></i><span>新しいチャット</span></div>
-        <div class="body">
-          <div class="msg" id="heroMsg"></div>
-          <div class="rep">
-            <small>返ってくる答えの例</small>
-            <div><span><b>悩み</b>　AIに書かせると、自分らしくなくなる</span></div>
-            <div><span><b>数字</b>　表示が100を超えた日に、変えた1行目</span></div>
-            <div><span><b>道具</b>　ChatGPTで、くらべるイラストを作る手順</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <section class="show" aria-label="動く見本：伸びた1本と、伸びなかった1本">
+    <div class="film" id="film" role="img" aria-label="2つの投稿を1行ずつに分け、両方にある特徴を外し、残った差から次に変える1行を決める映像"><div class="cam" id="cam"></div></div>
+    <div class="bar"><h2>伸びた1本と、伸びなかった1本</h2><input id="seek" type="range" min="0" max="16" step="0.01" value="0" aria-label="再生位置"><button class="btn main" id="more">使い方と依頼文</button><button class="btn" id="play3">止める</button></div>
   </section>
-
-  <section class="band" id="fields">
-    <div class="wrap">
-      <div class="sh"><div><h2>やりたいことから選ぶ</h2><p>投稿を作る・伸ばす・毎日回す・Xの変化を知る。4つのまとまりから、いま困っていることを選んでください。</p></div><a class="more" href="#catalog">全部見る →</a></div>
-      <div class="groups" id="groups"></div>
-    </div>
-  </section>
-
-  <section class="band" style="padding-top:0">
-    <div class="wrap">
-      <div class="sh"><div><h2>まず使ってほしい3本</h2><p>〈 〉のところを自分のことに書きかえて、ChatGPTやClaudeに貼るだけ。無料プランで使えます。</p></div></div>
-      <div class="fp" id="featured"></div>
-    </div>
-  </section>
-
-  <section class="band dark" id="daily">
-    <div class="wrap daily">
-      <div class="txt">
-        <h2>毎日の運用を、<br>依頼文1つで回す。</h2>
-        <p>数字を表にする、伸びている投稿を探す、くらべる、明日変える1つを決める、下書きを書く、出す前に確かめる。わしが毎日やっていることを、全11項目の依頼文にしました。</p>
-        <p class="quote">伸びた理由と、出すかどうかは、最後に必ず自分で決める。依頼文にも、そう書いてあります。</p>
-        <div class="cta">
-          <button class="btn pri" type="button" data-copy="p-daily">全11項目をコピー</button>
-          <a class="btn sec" href="#i/p-daily">中身を読む</a>
-        </div>
-        <p class="small">項目ごとに使うこともできます。右の項目を押すと、その項目だけの依頼文が開きます。</p>
-      </div>
-      <ol class="steps11" id="steps11"></ol>
-    </div>
-  </section>
-
-  <section class="band" id="start">
-    <div class="wrap">
-      <div class="sh"><div><h2>はじめての人は、この順番で</h2><p>目的ごとに、依頼文とガイドを使う順番に並べました。上から順にやれば、次に何をするか迷いません。</p></div></div>
-      <div class="tabs" role="tablist" id="rtabs"></div>
-      <div id="rbody"></div>
-    </div>
-  </section>
-
-  <section class="band" style="background:var(--soft)" id="change">
-    <div class="wrap chg" id="chgHome"></div>
-  </section>
-
-  <section class="band" id="about">
-    <div class="wrap about">
-      <div>
-        <h2>このサイトを作っている人</h2>
-        <div class="prof"><div class="ava">わ</div><div><b>わし</b><br><a href="https://x.com/washi_x" target="_blank" rel="noopener" class="mut">@washi_x</a></div></div>
-        <div class="p" style="margin-top:24px">
-          <p>前に作ったアカウントは、全部自分で考えて手で書いて、<b>半年でフォロワー2.6万人</b>。ひどい日は、3本作るのに6時間かかっていました。</p>
-          <p>いまはそのやり方を、ChatGPTやClaude Codeと回しながら、<b>12/17からフォロワー0でやり直し</b>ています。うまくいったことも、いかなかったことも、Xで毎日出しています。</p>
-        </div>
-        <div class="cta" style="margin-top:28px"><a class="btn pri" href="https://x.com/washi_x" target="_blank" rel="noopener">Xで毎日の運用を見る</a></div>
-      </div>
-      <div class="rule">
-        <h3>このサイトの依頼文の考え方</h3>
-        <p>テーマ出しも、伸びている投稿の形の書き出しも、AIに任せていい。でも「自分はこう思う」の1つだけは、自分の言葉で。</p>
-        <p>全部任せると、なぜ伸びたかを自分で考えなくなります。だから、どの依頼文にも「ここは自分で決める」ところを書いています。</p>
-      </div>
-    </div>
-  </section>
+</div>
+<div class="wrap guide" id="guide">
+  <h2><span id="cnt"></span>の依頼文が、<span class="nb">入っています。</span></h2>
+  <p>依頼文は、ChatGPTやClaudeにそのまま送る文章のことです。X運用の場面ごとにそろえたので、コピーして、自分のことを書き足して送れます。</p>
+  <div class="map" id="map"></div>
+  <ol class="how" style="list-style:none;padding:0;margin-bottom:0">
+    <li><div class="v"><p>何を書けばいいか、分からない</p><p class="hot">何が効いたのか、言葉にできない</p><p>「直して」と言っても、直らない</p></div><h3>困っていることから、選ぶ</h3><p>どんなことを頼む依頼文なのか、それぞれの映像で先に見られます。</p></li>
+    <li><div class="v dk"><p>僕は<mark class="done">AIでの時短</mark>について、Xで発信してる。読んでほしいのは<mark>〈読んでほしい人〉</mark></p></div><h3>〈 〉の中だけ、書きかえる</h3><p>ほかの文は、そのままで大丈夫です。貼る場所にも〈 〉の印を付けてあります。</p></li>
+    <li><div class="v"><p>変えるなら、1行目です。案を2つ出します。</p><p class="hot">「明日の資料、5分で終わった。」</p><p class="me">こっちでいく</p></div><h3>送って、最後は自分で決める</h3><p>思った答えが来ないときの直し方と、AIに任せないほうがいい所も書いてあります。</p></li>
+  </ol>
+  <p class="note">依頼文は、考える材料をそろえるためのものです。投稿が伸びることを約束するものではありません。返ってくる答えも、使うAIや書いた内容によって変わります。</p>
+  <section class="start" aria-labelledby="st"><div class="fs g-write" data-f="thirty" aria-hidden="true"></div><div>
+    <p class="wh">まず1つ送るなら、これ</p><h2 id="st">テーマを30個出す</h2>
+    <p>書きかえるのは2か所だけで、貼るものの用意もいりません。返ってきた30個から、自分が話せそうなものを3つ選んでみてください。実際に返ってきた30個も、そのまま載せています。</p>
+    <button class="btn main" data-id="thirty">使い方と依頼文を見る</button></div></section>
+</div>
+<div class="wrap shelves" id="list"></div>
+<section class="wrap maker"><h2>この道具箱を作っている人</h2><div><p><b>わし</b>。毎日のX運用に、Claude CodeとChatGPTを使っています。</p><p>ここに置いているのは、自分の運用で使った依頼文と、ふだんのやり方を依頼文にしたものです。うまくいかなかったときの直し方も、一緒に書いています。</p><p><a href="https://x.com/washi_x">Xで見る（@washi_x）</a></p></div></section>
 </main>
-
-<!-- さがす -->
-<main data-view="catalog" hidden>
-  <section class="band phead">
-    <div class="wrap">
-      <div class="crumb"><a href="#">トップ</a> / 依頼文をさがす</div>
-      <h1>依頼文・道具・ガイドをさがす</h1>
-      <p class="lead">言葉で探すか、やりたいことで しぼってください。開くと、そのままコピーできます。</p>
-      <div class="filters">
-        <form class="search" id="sform" role="search"><input id="q" type="search" placeholder="例：テーマ、1行目、画像、引用" aria-label="さがす言葉" autocomplete="off"></form>
-        <div class="chips" id="fchips" aria-label="やりたいこと"></div>
-        <div class="chips" id="kchips" aria-label="種類"></div>
-      </div>
-    </div>
-  </section>
-  <section class="band">
-    <div class="wrap">
-      <p class="cnt" id="cnt"></p>
-      <div class="cards" id="list"></div>
-      <p class="empty" id="empty" hidden>見つかりませんでした。言葉を短くするか、しぼりこみを外してください。</p>
-    </div>
-  </section>
-</main>
-
-<!-- 1件 -->
-<main data-view="item" hidden>
-  <section class="band phead">
-    <div class="wrap">
-      <div class="crumb" id="icrumb"></div>
-      <div class="ilab" id="ilab"></div>
-      <h1 id="ititle"></h1>
-      <p class="lead" id="isum"></p>
-      <div class="use" id="iuse"></div>
-    </div>
-  </section>
-  <section class="band">
-    <div class="wrap item">
-      <div class="main" id="imain"></div>
-      <aside class="side" id="iside"></aside>
-    </div>
-  </section>
-</main>
-
-<!-- 数字の見方 -->
-<main data-view="numbers" hidden>
-  <section class="band phead">
-    <div class="wrap">
-      <div class="crumb"><a href="#">トップ</a> / 数字の見方</div>
-      <h1>数字の見方</h1>
-      <p class="lead">見る数字は3つだけでいい。1日たってから、いつもの自分とくらべる。それだけで「次に何を変えるか」が決まります。</p>
-    </div>
-  </section>
-  <section class="band">
-    <div class="wrap art">
-      <section id="n-three">
-        <h2>まず見るのは3つだけ</h2>
-        <p>自分の投稿の下にある棒グラフのマークを押すと、くわしい数字が見られます。いろいろ出てきますが、最初はこの3つで十分です。</p>
-        <div class="three">
-          <div><b>表示数</b><span>何人の画面に出たか。棒グラフのマークの横の数字。まずはこれ</span></div>
-          <div><b>保存</b><span>「あとで見返したい」と思われた数（Xだとブックマーク）。役に立ったかどうかの、いちばん正直なサイン</span></div>
-          <div><b>プロフィールを見に来た人</b><span>読んで「この人だれ？」と思った人の数。フォローの入口になる</span></div>
-        </div>
-      </section>
-      <section id="n-wait">
-        <h2>決めるのは1日たってから</h2>
-        <p>出したその日に「伸びなかった」と決めないでください。わしの1枚イラストは、出した日の夜は表示1。次の日には38になって、いいねも7つきました。</p>
-        <div class="bars">
-          <div class="bar"><b>出して1時間</b><div><span style="width:8%">1</span></div></div>
-          <div class="bar hi"><b>次の日</b><div><span style="width:100%">38</span></div></div>
-        </div>
-        <p class="mut small">12/18 19:19 と 12/19 19:10 に見た数字。判断に使うのは「次の日の同じくらいの時間」の数字だけにしています。</p>
-      </section>
-      <section id="n-judge">
-        <h2>伸びた・普通・伸びなかったの目安</h2>
-        <p>くらべるのは、ほかの人ではなく「いつもの自分」。最近の投稿を10本くらい表示数の順に並べて、真ん中にくる数字を「いつもの数字」にします。</p>
-        <div class="judge">
-          <div><b>2倍以上</b><span>伸びた。なぜ伸びたかを自分で1行書く</span></div>
-          <div><b>半分〜2倍</b><span>普通</span></div>
-          <div><b>半分より下</b><span>伸びなかった。こっちも理由を1行書く</span></div>
-        </div>
-        <div class="calc">
-          <p style="margin-bottom:10px"><b>自分の数字を入れてみてください</b><span class="mut small">（1行に1本。最後に表示数）</span></p>
-          <textarea id="calcIn" aria-label="投稿と表示数"></textarea>
-          <p class="mut small" style="margin-top:8px">最初に入っているのは、わしの12/17〜12/18の9本（例）。消して自分のを入れればOK。このページの中で計算するだけで、どこにも送りません。</p>
-        </div>
-        <p id="calcMed" style="font-weight:900"></p>
-        <div class="res" id="calcOut"></div>
-      </section>
-      <section id="n-sheet">
-        <h2>毎日の振り返り表（コピー用）</h2>
-        <p>投稿1本を1行。1日たって数字が止まってから書きます。続けると、自分のアカウントで何が効くかが見えてきます。メモ帳やスプレッドシートに貼って使ってください。</p>
-        <div class="sheet"><pre id="sheetTxt">日付｜時間｜1行目｜形（文章／画像／記事）｜表示数｜保存｜試したこと → 結果｜続ける／やめる｜自分の見立て
-12/18｜12:10｜フォロワー1,000人までなら｜記事の引用｜107｜0｜X記事を引用してみた → その日のふつうの投稿より上｜続ける｜〈なぜそうなったと思うか。ここは自分の言葉で1行〉
-〈日付〉｜〈時間〉｜〈1行目〉｜〈形〉｜〈表示数〉｜〈保存〉｜〈試したこと → 結果〉｜〈続ける／やめる〉｜〈自分の見立て〉</pre><button class="cpb" type="button" data-copy="sheet">表をコピー</button></div>
-      </section>
-      <section id="n-ask">
-        <h2>数字を見たら、次はこれを頼む</h2>
-        <div class="rel" id="askList"></div>
-        <div class="self"><b>ここは自分で</b>「なぜ伸びたか」の1行は、自分で書く。ここだけはAIに聞かない。聞くのはそのあと。</div>
-      </section>
-    </div>
-  </section>
-</main>
-
-<!-- Xの変更 -->
-<main data-view="changes" hidden>
-  <section class="band phead">
-    <div class="wrap">
-      <div class="crumb"><a href="#">トップ</a> / Xの変更</div>
-      <h1>Xの最新の変更まとめ</h1>
-      <p class="lead">Xのおすすめの仕組みが変わったときだけ、日付と出どころをつけて残しています。新しい順。古くなったら「もう古い」の印をつけます。</p>
-    </div>
-  </section>
-  <section class="band"><div class="wrap clist" id="clist"></div></section>
-</main>
-
-<footer class="band">
-  <div class="wrap foot">
-    <div style="display:grid;gap:12px">
-      <a class="logo" href="#"><i>わ</i>わしのX運用 道具箱</a>
-      <p>X運用で、ChatGPTやClaudeに何て頼めばいいかをまとめた無料のサイト。このサイトは何も保存せず、どこにも送りません。更新：2026年12月22日</p>
-    </div>
-    <nav aria-label="サイトの中">
-      <a href="#catalog">依頼文をさがす</a><a href="#daily">毎日の運用</a><a href="#start">はじめての人へ</a><a href="#numbers">数字の見方</a><a href="#changes">Xの変更</a><a href="https://x.com/washi_x" target="_blank" rel="noopener">X @washi_x</a>
-    </nav>
-  </div>
-</footer>
-<div class="toast" id="toast" hidden role="status"></div>
-
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<footer><div class="wrap"><a href="https://x.com/washi_x">わし（@washi_x）</a><p>映像の中の投稿文と数字は、説明のための例です。実際の結果ではありません。</p></div></footer>
 <script>
 {
-
-const $=(s,r=document)=>r.querySelector(s);
-const $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const marks=s=>esc(s).replace(/〈[^〉]*〉/g,m=>'<mark>'+m+'</mark>');
-const X='https://x.com/washi_x/status/';
-const ASOF='12/19 19:10ごろ';
-const P=(d,t,u,label)=>({d,t,url:X+u,label});
-
-/*DATA-START*/
-const TOOL={gpt:'ChatGPT',claude:'Claude',code:'Claude Code'};
-const GROUPS=[
-{k:'make',name:'つくる',desc:'テーマ出し・下書き・画像・プロフィール'},
-{k:'grow',name:'伸ばす',desc:'参考さがし・くらべる・数字と記録'},
-{k:'run',name:'回す',desc:'毎日の流れを、まとめて回す'},
-{k:'know',name:'知る',desc:'Xの変更と、AIに任せないところ'}
+const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let still=calm,hero=()=>{};try{const v=localStorage.getItem('still');if(v)still=v=='1'}catch{}
+const d3=new Date(Date.now()-3*864e5),ago=[d3.getFullYear(),d3.getMonth()+1,d3.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+/* 棚に足すときは、ここに1件足して、下の F に同じ名前の映像を1つ足す。
+   載せてよいのは、依頼文が固まっているものだけ。毎日自動で回るものは載せない */
+const shelves=[
+ {
+  "id": "image",
+  "name": "画像をつくる",
+  "note": "1枚の絵から、20枚続きの物語まで。文字のまちがいも、出す前に見直せます。",
+  "items": [
+   {
+    "id": "twenty",
+    "name": "20枚続きの物語",
+    "when": "1枚では、伝えきれない話があるとき",
+    "what": "時刻と一言が入った正方形の絵を、20枚続けて作る依頼文です。主人公と絵の決まりを毎回おなじ文で伝えて、20枚をそろえるように頼みます。",
+    "gets": "同じ主人公で進めるための、正方形の絵（1枚ずつ）",
+    "steps": [
+     "主人公と、20枚ずっと変えない決まりを書く。例のままでも使える",
+     "時刻・場面・一言を20行用意して、そこだけ入れ替えながら1枚ずつ頼む",
+     "できた絵の文字を全部読んで、まちがえた1枚だけ作り直す"
+    ],
+    "own": "20枚で何を見せたいか。物語は自分で決める。",
+    "tools": "ChatGPT（画像を作れるもの）",
+    "prompt": "正方形（1:1）のイラストを1枚作ってください。20枚続きの物語の〈番号〉枚目です（画像に番号は入れない）。\n\n絵：グレーの影がついた白黒の線画。顔のない、丸い頭の人物。背景もしっかり描く。外側に太い黒い枠。\n主人公：毎回同じ人。〈見た目。例：白いワイシャツの会社員〉\n物語の決まり：〈20枚ずっと変えないこと。例：主人公の後ろで、頭に「AI」と書かれた人物が、こっそり手伝っている〉\n\n上：大きな太字で「〈時刻〉」。\n真ん中の場面：〈場面〉\n下：太字で「〈一言〉」（1〜2行）。\n\n画像に入れる文字は、上の時刻と下の一言、それと「物語の決まり」に書いた文字だけ。ほかの文字・番号・ロゴは入れない。",
+    "fix": [
+     [
+      "一言のかぎかっこが1つ抜けた",
+      "その1枚だけ、一言をもう一度書いて作り直してもらう"
+     ],
+     [
+      "車のハンドルが左についた",
+      "「日本の車なので、ハンドルは右」と書いて、その1枚だけ作り直す"
+     ],
+     [
+      "文字だけ変わって、絵が前のまま",
+      "新しい会話を開いて、場面の絵の中身まで書いて頼み直す"
+     ]
+    ]
+   },
+   {
+    "id": "typo",
+    "name": "文字のまちがいさがし",
+    "when": "文字の入った画像を、出す直前に",
+    "what": "画像の文字を、AIに1文字ずつ書き出させる依頼文です。先に全部書き出させてから、まちがいを探させます。吹き出しの向きや、現実とちがう描き方も一緒に見ます。",
+    "gets": "1文字ずつの書き出しと、まちがいかもしれない場所",
+    "steps": [
+     "画像を添付して、依頼文を貼る",
+     "【入れたかった文】に、本来の文を貼る",
+     "出てきたまちがいを直して、最後に自分の目で読む"
+    ],
+    "own": "出すかどうかは、自分の目で見てから。",
+    "tools": "ChatGPT・Claude",
+    "prompt": "この画像を、Xに出す前にチェックして。画像を添付してる。\n\n1．画像の中の文字を、上から順に1文字ずつ書き出して。まちがった字があれば教えて\n2．吹き出しがあるなら、話す順番と吹き出しの向き（左右）が合っているか\n3．下の【入れたかった文】と、画像の文字がちがうところ\n4．車のハンドルや時計みたいに、現実とちがう描き方がないか\n\n【入れたかった文】\n〈画像に入れるはずだった文を貼る〉",
+    "fix": [
+     [
+      "「問題ありません」としか言わない",
+      "「文字を1文字ずつ全部書き出して」と、先に書き出させる"
+     ],
+     [
+      "それでも見落とす",
+      "最後は自分の目で全部読む。吹き出しの向きが逆のまま出して、見た人に言われて気づいたことがある"
+     ]
+    ]
+   },
+   {
+    "id": "again",
+    "name": "まちがいを、先に書き出させる",
+    "when": "「直して」と何度言っても、直らないとき",
+    "what": "直させる前に、「どこがダメだったか」をAI自身に書き出させる依頼文です。頼んだことと、できたものを並べさせて、ちがう所だけを直させます。",
+    "gets": "ダメだった所の一覧と、そこを直した案",
+    "steps": [
+     "直らなかった答えの、すぐ下に貼って送る",
+     "書き出された「ちがい」が合っているか見る",
+     "そこだけ直させる。ほかは変えさせない"
+    ],
+    "own": "「直った」と決めるのは自分。",
+    "tools": "ChatGPT・Claude",
+    "prompt": "まだ直ってない。\n\n直す前に、さっきの答え（画像）のどこがダメだったかを、自分で考えて全部書き出して。\n・僕が頼んだこと\n・実際にできたもの\n・ちがっているところ\n\n書き出したら、ちがっているところだけ直して。ほかは変えないで。",
+    "fix": [
+     [
+      "それでも直らない",
+      "新しい会話を開いて、直したいところだけを書いた文で頼み直す。長い会話だと、前のまちがいを引きずる"
+     ],
+     [
+      "文字だけ変わって、絵がそのまま",
+      "「絵の中身も、新しい文に合わせて描き直して」と分けて頼む"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "research",
+  "name": "調べる",
+  "note": "まねする1本を見つけて、伸びた形だけを取り出します。",
+  "items": [
+   {
+    "id": "search",
+    "name": "伸びた投稿だけを探す",
+    "when": "参考にする1本が、見つからないとき",
+    "what": "Xの検索窓に入れる、しぼりこみの言葉です。「いいね1,000以上」「この日より後」「日本語だけ」を一度に指定できるので、最近いいねが集まった投稿だけを探せます。",
+    "gets": "最近の、いいね1,000以上の投稿の一覧",
+    "steps": [
+     "〈 〉を消して、自分のテーマの言葉を入れる",
+     "日付はそのままでいい。開いた日の3日前が、自動で入る",
+     "Xの検索窓に貼って、参考にする1本を選ぶ"
+    ],
+    "own": "どの1本を参考にするか。",
+    "tools": "Xの検索窓",
+    "prompt": "〈テーマの言葉。例：AI〉 min_faves:1000 since:{3日前} lang:ja -filter:replies",
+    "fix": [
+     [
+      "1本も出てこない",
+      "1000を500に下げる"
+     ],
+     [
+      "関係ない投稿がまざる",
+      "テーマの言葉を、もう1つ足す"
+     ]
+    ]
+   },
+   {
+    "id": "dissect",
+    "name": "参考を1行ずつ分解する",
+    "when": "伸びた投稿の、どこを参考にすればいいか分からないとき",
+    "what": "伸びた投稿を要約させずに、1行ずつ役割を書き出させる依頼文です。言い回しは残さず、どの行で何が起きるかという骨組みだけを取り出します。",
+    "gets": "1行目、改行、終わり方が分かる骨組み",
+    "steps": [
+     "【参考】に、伸びた投稿を改行もそのまま貼る",
+     "行ごとの役割と、使い回せる骨組みを受け取る",
+     "骨組みを残しておき、次に書くときに使う"
+    ],
+    "own": "なぜ伸びたと思うか。先に自分の答えを出す。",
+    "tools": "Claude Code・ChatGPT・Claude",
+    "prompt": "下の【参考】は、Xで伸びた投稿です。\n要約はしないで、1行ずつ、次のことを書き出してください。\n\n・1行目に何を書いているか\n・改行と空行の位置\n・どの行で何が起きるか（悩み／数字／例／オチ）\n・どこで終わっているか（続きを誘導しているか）\n・画像や動画があれば、その役割\n\n本文の言い回しは書き写さず、形だけを残してください。\n最後に、その形を、ほかのテーマでも使える骨組みにして、1行ずつ並べてください。\n\n【参考】\n〈伸びた投稿の本文を、改行もそのまま貼る〉\n\n【画像や動画】\n〈何が写っているか。なければ「なし」〉",
+    "fix": [
+     [
+      "要約が返ってくる",
+      "「要約しないで、1行目から順に、1行ずつ」ともう一度送る"
+     ],
+     [
+      "参考の言い回しが残っている",
+      "「言葉を抜いて、役割だけにして」と送る"
+     ]
+    ],
+    "real": [
+     "下の【参考】は、Xで伸びた投稿です。\n要約はしないで、1行ずつ、次のことを書き出してください。\n\n・1行目に何を書いているか\n・改行と空行の位置\n・どの行で何が起きるか（悩み／数字／例／オチ）\n・どこで終わっているか（続きを誘導しているか）\n・画像や動画があれば、その役割\n\n本文の言い回しは書き写さず、形だけを残してください。\n最後に、その形を、ほかのテーマでも使える骨組みにして、1行ずつ並べてください。\n\n【参考】\n3か月、毎日投稿しても伸びなかった。\n\n100本ならべて、やっと気づいた。\n伸びた7本は、全部1行目に数字があった。\n\n内容は、ほとんど同じだった。\n\n足りなかったのは、努力じゃなくて1行目。\n\n【画像や動画】\nなし",
+     "<h4>1行ずつの分解<\/h4><div class=\"tb\"><table><tr><th>行<\/th><th>書いていること<\/th><th>役割<\/th><\/tr><tr><td>1行目<\/td><td>続けた期間と、報われなかった結果<\/td><td>悩み＋数字<\/td><\/tr><tr><td>2行目<\/td><td>（空行）<\/td><td>失敗の告白だけを目立たせる<\/td><\/tr><tr><td>3行目<\/td><td>自分の過去分をまとめて見直し、発見があったこと<\/td><td>数字（調べた量）＋転換。中身はまだ言わない<\/td><\/tr><tr><td>4行目<\/td><td>うまくいった少数に共通していた点<\/td><td>数字（当たりの数）＋発見の答え<\/td><\/tr><tr><td>5行目<\/td><td>（空行）<\/td><td>発見を読ませてから、次へ進む<\/td><\/tr><tr><td>6行目<\/td><td>ほかの条件には差がなかったこと<\/td><td>補強。「別の理由では？」という疑問を消す<\/td><\/tr><tr><td>7行目<\/td><td>（空行）<\/td><td>オチの前のタメ<\/td><\/tr><tr><td>8行目<\/td><td>原因は、よくある思い込みではなく、別の1点だったこと<\/td><td>オチ<\/td><\/tr><\/table><\/div><h4>項目ごとのまとめ<\/h4><p><b>1行目<\/b><\/p><p>期間の数字と失敗を、1文で言い切っています。理由は書いていないので、「なぜ？」と次を読みたくなります。<\/p><br><p><b>改行と空行の位置<\/b><\/p><p>・文字の行は5行、空行は3つ<\/p><p>・かたまりは「1行／2行／1行／1行」の4つ<\/p><p>・2行続くのは「調べた→分かった」のところだけ<\/p><p>・どの行も1文で終わる<\/p><br><p><b>どの行で何が起きるか<\/b><\/p><p>・悩み：1行目<\/p><p>・数字：1行目（期間）、3行目（調べた量）、4行目（当たりの数）<\/p><p>・例：具体的な例はなし。4行目の調べた結果が、その代わりをしている<\/p><p>・オチ：8行目<\/p><br><p><b>どこで終わっているか<\/b><\/p><p>結論を言い切って終わりです。続きを読ませる言葉や、質問、フォローのお願いはありません。最後は「〜だった」ではなく、名詞で止めています。<\/p><br><p><b>画像や動画<\/b><\/p><p>なし。文字だけで完結しています。<\/p><h4>ほかのテーマでも使える骨組み<\/h4><p>〔 〕の中を入れ替えて使います。<\/p><br><p>1. 〔期間〕、〔続けたこと〕をしても〔出なかった結果〕。<\/p><p>2. （空行）<\/p><p>3. 〔見直した数〕を〔調べた方法〕して、ようやく分かった。<\/p><p>4. うまくいった〔少ない数〕は、どれも〔共通点〕だった。<\/p><p>5. （空行）<\/p><p>6. 〔ほかの条件〕は、どれも変わらなかった。<\/p><p>7. （空行）<\/p><p>8. 原因は、〔よくある思い込み〕ではなく〔共通点を短くした言葉〕。<\/p><br><p><b>使うときのコツ<\/b><\/p><p>・3行目の数は大きく、4行目の数は小さくすると、発見に重みが出ます。<\/p><p>・4行目の共通点と8行目の最後は、同じものを指すようにします。ここがずれると、オチが効きません。<\/p><p>・数字は、自分が実際に調べたものを入れてください。<\/p>"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "write",
+  "name": "投稿を書く",
+  "note": "ネタ出しから、下書き、プロフィール、引用の一言まで。中身は自分の言葉で書きます。",
+  "items": [
+   {
+    "id": "thirty",
+    "name": "テーマを30個出す",
+    "when": "何を書けばいいか、分からないとき",
+    "what": "読んでほしい人の悩みから、投稿のテーマを30個まとめて出す依頼文です。本文までは書かせません。選ぶ材料を、先にたくさん作るためのものです。",
+    "gets": "悩み・失敗・数字・道具・くらべるの、30行",
+    "steps": [
+     "発信テーマと、読んでほしい人を書いて送る",
+     "5つの切り口で、6個ずつ返ってくる",
+     "自分の体験で話せる3つを選んで、空いている所を本当のことで埋める"
+    ],
+    "own": "30個から選ぶ3つ。体験と数字は、本当にあったことだけを書く。",
+    "tools": "ChatGPT・Claude",
+    "prompt": "僕は〈発信しているテーマ。例：AIを使ったX運用〉について、Xで発信してる。\n読んでほしいのは〈読んでほしい人。例：AIを使ってるのに伸び悩んでいる、フォロワー1,000人までの人〉。\n\nこの人たちが知りたいこと・悩んでいることを、投稿のテーマとして30個出して。\n\n・1つ1行。見た人が一瞬で中身を想像できる言葉にする\n・数字や道具の名前が入るものを多めに\n・「悩み」「失敗」「数字」「道具」「くらべる」の5つに分けて、6個ずつ\n・僕の体験や数字は、勝手に作らない。入れたい所は〔数字〕〔自分の体験〕のように空けておいて\n・本文は書かなくていい。テーマだけ",
+    "fix": [
+     [
+      "似たテーマばかり出る",
+      "「さっきと同じ切り口は外して、あと30個」と送る"
+     ],
+     [
+      "ふわっとしたテーマが多い",
+      "「数字か、道具の名前か、体験を1つ入れて言い直して」と送る"
+     ],
+     [
+      "自分が話せないテーマばかり",
+      "自分がやったことを3行書いて渡してから、頼み直す"
+     ]
+    ],
+    "real": [
+     "僕は会社員の自炊について、Xで発信してる。\n読んでほしいのは帰りが遅くて、つい外食してしまう一人暮らしの人。\n\nこの人たちが知りたいこと・悩んでいることを、投稿のテーマとして30個出して。\n\n・1つ1行。見た人が一瞬で中身を想像できる言葉にする\n・数字や道具の名前が入るものを多めに\n・「悩み」「失敗」「数字」「道具」「くらべる」の5つに分けて、6個ずつ\n・僕の体験や数字は、勝手に作らない。入れたい所は〔数字〕〔自分の体験〕のように空けておいて\n・本文は書かなくていい。テーマだけ",
+     "<p><b>悩み<\/b><\/p><p>1. 21時に駅に着いて、牛丼屋の前を素通りできない<\/p><p>2. 米が炊けていない夜、帰って10分で何を食べるか<\/p><p>3. 22時すぎの夕飯、重くないのに満足できるもの<\/p><p>4. コンロ1口、まな板を置く場所もないキッチンでどう作るか<\/p><p>5. 食べ終わったあとのフライパンと皿を洗う気力がない<\/p><p>6. 日曜に作り置きする元気がない人の、平日5日の回し方<\/p><br><p><b>失敗<\/b><\/p><p>7. 使いきれなかったキャベツ1玉が、冷蔵庫で茶色くなる<\/p><p>8. はりきって買ったのに〔自分の体験：使った回数〕回しか使っていない調味料<\/p><p>9. 作り置きを5日分作って、3日目で飽きる<\/p><p>10. 鶏むね肉をレンジにかけすぎて、パサパサになる<\/p><p>11. 空腹のまま夜のスーパーに寄って、総菜とお菓子で〔数字〕円使う<\/p><p>12. 初日から一汁三菜をめざして、〔数字〕日でやめた〔自分の体験〕<\/p><br><p><b>数字<\/b><\/p><p>13. 外食を週〔数字〕回減らしたら、1か月の食費は〔数字〕円変わった<\/p><p>14. 帰宅から「いただきます」まで〔数字〕分の内訳<\/p><p>15. 1食〔数字〕円の夕飯、レシートごと見せます<\/p><p>16. 週1回、〔数字〕円の買い物で平日5日分の夕飯<\/p><p>17. 包丁を使わない、材料3つの夕飯5つ<\/p><p>18. 洗い物は2つだけ。丼と箸で終わる夕飯<\/p><br><p><b>道具<\/b><\/p><p>19. 炊飯器の予約ボタンだけで、帰宅後の夕飯が半分終わる<\/p><p>20. フライパンを出さない日の、電子レンジと耐熱ボウル1つの夕飯<\/p><p>21. まな板を汚さない、キッチンばさみで切れる食材リスト<\/p><p>22. 冷凍ごはん容器を〔数字〕個そろえて変わったこと〔自分の体験〕<\/p><p>23. 一人暮らしのフライパンは20cmか26cmか<\/p><p>24. 100均で最初に買う自炊道具3つ、買わなくていい道具3つ<\/p><br><p><b>くらべる<\/b><\/p><p>25. 牛丼屋に寄る夜と家で作る夜、食べ終わる時刻はどっちが早い？<\/p><p>26. コンビニ弁当と自炊の豚丼、値段と量を並べてみた<\/p><p>27. 冷凍うどんとパックごはん、疲れた夜に早いのはどっち？<\/p><p>28. カット野菜1袋とキャベツ1玉、一人暮らしで得なのは？<\/p><p>29. 日曜のまとめ作りと毎晩10分、続いたのは〔自分の体験〕<\/p><p>30. 冷凍の宅配弁当と自炊、1食の値段と手間の差<\/p><br><p>〔　〕の中は、実際の数字や体験を入れてください。15・16・26のように「見せます」「並べてみた」と書いたものは、レシートや写真があるときに使うのがおすすめです。<\/p><br><p>最初に出すなら、読む人の帰り道がそのまま浮かぶ1、2、25が向いていると思います。<\/p>"
+    ]
+   },
+   {
+    "id": "talk",
+    "name": "1分話して、投稿にする",
+    "when": "AIに書かせると、自分らしさが消えるとき",
+    "what": "スマホに話したメモを、そのまま投稿の形に整える依頼文です。材料は、自分が話したことだけ。AIには、新しい意見や例を足さないように頼みます。",
+    "gets": "話したことをもとにした、下書き2案",
+    "steps": [
+     "スマホの音声入力で、1分だけ話す",
+     "自分の口調を書いて、話したメモを貼って送る",
+     "2案から近い方を選んで、気になる所を直す"
+    ],
+    "own": "意見と体験。ここだけは自分で話す。",
+    "tools": "Claude Code・ChatGPT・Claude",
+    "prompt": "下は、僕が話したメモ。これをXの投稿の形にして。\n\nルール\n・考え、体験、言い切りは、メモの中身だけを使う。新しい意見や例をつけ足さない\n・口調は〈自分の口調。例：ですます／くだけた話し言葉〉。メモにある言い回しは、なるべくそのまま使う\n・そのときの気持ち（イラッとした、ゾッとした など）がメモにあれば、消さずに残す\n・1文は短く。文の終わりの「。」は全部にはつけない\n・1行目は、読んでほしい人が「自分のことだ」と思う一言に\n・案は2つ。どこを変えたかも1行で書いて\n\nメモ：\n〈話したことを、そのまま貼る〉",
+    "fix": [
+     [
+      "堅い・AIっぽい",
+      "「敬語を全部やめて。言い切りを短く」と送る"
+     ],
+     [
+      "勝手に話を盛ってくる",
+      "「メモにない言葉を使ったところを全部出して、消して」と送る"
+     ],
+     [
+      "長くなりすぎる",
+      "「いちばん言いたいこと1つだけ残して、半分の長さに」と送る"
+     ]
+    ],
+    "real": [
+     "下は、僕が話したメモ。これをXの投稿の形にして。\n\nルール\n・考え、体験、言い切りは、メモの中身だけを使う。新しい意見や例をつけ足さない\n・口調はくだけた話し言葉。メモにある言い回しは、なるべくそのまま使う\n・そのときの気持ち（イラッとした、ゾッとした など）がメモにあれば、消さずに残す\n・1文は短く。文の終わりの「。」は全部にはつけない\n・1行目は、読んでほしい人が「自分のことだ」と思う一言に\n・案は2つ。どこを変えたかも1行で書いて\n\nメモ：\nえーと、昨日さ、帰ったの22時で、もうコンビニでいいやって思ったんだけど、冷凍してたごはんがあったの思い出して、卵とめんつゆだけで食べたのね。5分くらい。なんか、すごいホッとしたというか、あ、これでいいんだって。前は自炊ってちゃんと作んなきゃって思ってて、それで続かなかったんだよね。それがしんどかったなって。",
+     "<p><b>案1<\/b><\/p><br><p>自炊って、ちゃんと作んなきゃって思ってない？<\/p><br><p>僕も前はそう思ってて、それで続かなかったんだよね<\/p><p>それがしんどかった<\/p><br><p>昨日、帰ったの22時<\/p><p>もうコンビニでいいやって思ったんだけど、冷凍してたごはんがあったの思い出した<\/p><br><p>卵とめんつゆだけで食べた<\/p><p>5分くらい<\/p><br><p>なんか、すごいホッとした<\/p><br><p>あ、これでいいんだって<\/p><br><p>変えたところ：最後に話していた「ちゃんと作んなきゃ」を先頭に出して問いかけにし、「これでいいんだ」で終わる順番にした。<\/p><hr><p><b>案2<\/b><\/p><br><p>帰ったの22時。もうコンビニでいいやってなるよね<\/p><br><p>昨日の僕がそれ<\/p><p>でも、冷凍してたごはんがあったの思い出した<\/p><br><p>卵とめんつゆだけで食べた。5分くらい<\/p><br><p>なんか、すごいホッとした<\/p><p>あ、これでいいんだって<\/p><br><p>前は、自炊ってちゃんと作んなきゃって思ってた<\/p><p>それで続かなかったんだよね<\/p><br><p>それがしんどかったなって<\/p><br><p>変えたところ：話した順番はそのままで、「えーと」などを削って文を短く切り、1行目だけ読む人への呼びかけにした。<\/p>"
+    ]
+   },
+   {
+    "id": "mold",
+    "name": "伸びた投稿の形を借りる",
+    "when": "参考はあるのに、書き出せないとき",
+    "what": "伸びた投稿から改行と流れだけを借りて、中身は自分の体験で書く依頼文です。言い回しが似た所は、言い換えるように頼みます。",
+    "gets": "参考の形に合わせた、自分の下書き",
+    "steps": [
+     "【参考】に、伸びた投稿を1本貼る",
+     "【僕のメモ】に、言いたいことを書く",
+     "形の説明と下書きを受け取り、似すぎていないか見る"
+    ],
+    "own": "参考にする1本。",
+    "tools": "ChatGPT・Claude",
+    "prompt": "下の【参考】は、最近Xで伸びた投稿。これの「形」だけを借りて、僕の投稿を書きたい。\n\nまず【参考】の形を、1行ずつ書き出して。\n・1行目に何を書いているか\n・改行と空行の位置\n・どの行で何が起きるか（悩み／数字／例／オチ）\n・どこで終わっているか\n\n次に、その形どおりに、【僕のメモ】の中身で書いて。\n・【参考】の言い回しは使わない。同じ言い回しになったところは言い換える\n・形は変えない（行の数、空行の位置、終わり方）\n\n【参考】\n〈伸びた投稿の本文を貼る〉\n\n【僕のメモ】\n〈自分が言いたいこと・体験〉",
+    "fix": [
+     [
+      "参考と似すぎる",
+      "「参考と同じ言い回しになっているところを全部出して、言い換えて」と送る"
+     ],
+     [
+      "形まで変えてくる",
+      "「1行ずつ、参考の何行目にあたるか横に書いて」と送る"
+     ],
+     [
+      "伸びた投稿が見つからない",
+      "Xの検索に「テーマの言葉 min_faves:1000 since:〈3日前の日付〉 lang:ja」と入れる。出てこない分野なら、1000を500にしてみる"
+     ]
+    ]
+   },
+   {
+    "id": "profile",
+    "name": "プロフィールを初見の目で読む",
+    "when": "見に来た人が、フォローしてくれないとき",
+    "what": "初めて来た人になりきって、プロフィールと固定ポストを読ませる依頼文です。どこで分かりにくいと感じたかを、書き出させます。",
+    "gets": "分かりにくかった場所と、直した文2案",
+    "steps": [
+     "プロフィール文と固定ポストを貼る",
+     "読んでほしい人を、1行で書く",
+     "止まった場所を見て、2案から直す"
+    ],
+    "own": "何の人になるか。",
+    "tools": "ChatGPT・Claude",
+    "prompt": "下は僕のXのプロフィール文と、固定ポスト。\n初めてプロフィールに来た人のつもりで読んで。\n\n1．3秒で「何の人か」分かる？ 分からないなら、どこで止まった？\n2．フォローすると何がいいか、伝わる？\n3．分かりにくい言葉、むずかしい言葉はどれ？\n4．直したプロフィール文を2つ（160字以内）\n\n【プロフィール文】\n〈貼る〉\n\n【固定ポスト】\n〈貼る〉\n\n【読んでほしい人】\n〈例：AIを使ってるのに伸び悩んでいる、フォロワー1,000人までの人〉",
+    "fix": [
+     [
+      "かっこいいだけの文になる",
+      "「本当の数字を1つ入れて」「読んでほしい人が使う言葉で」と送る"
+     ],
+     [
+      "ほかの人のを参考にしたい",
+      "固定ポストは、ほかの人の固定ポストとくらべる。ふつうの投稿とまぜない"
+     ]
+    ]
+   },
+   {
+    "id": "quote",
+    "name": "引用につける一言",
+    "when": "伸びた投稿を、もう一度見せたいとき",
+    "what": "自分の伸びた投稿を引用するときの、短い一言を考えさせる依頼文です。中身を言い切らせず、続きが気になる所で止めるように頼みます。",
+    "gets": "引用につける1〜2行を、3案",
+    "steps": [
+     "伸びた自分の投稿を貼る",
+     "3案のうち、答えを言いすぎていないものを選ぶ",
+     "引用して出す"
+    ],
+    "own": "引用するかどうか。増やせば伸びるわけではない。",
+    "tools": "ChatGPT・Claude",
+    "prompt": "下は、僕の投稿の中で伸びたもの。これを自分で引用して、もう一回見てもらいたい。\n\n引用につける一言を、3つ出して。\n・1〜2行\n・元の投稿を開きたくなる一言にする\n・元の投稿の中身を、全部言わない\n・「ぜひ見て」みたいなお願いはしない\n\n【伸びた投稿】\n〈本文を貼る〉",
+    "fix": [
+     [
+      "長くなる",
+      "「1行で」と送る"
+     ],
+     [
+      "中身をまとめちゃう",
+      "「答えは言わないで。気になるところで止めて」と送る"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "number",
+  "name": "数字を見る",
+  "note": "昨日の結果を見て、次に試す1か所を考えます。",
+  "items": [
+   {
+    "id": "compare",
+    "name": "伸びた1本と、伸びなかった1本",
+    "when": "何が効いたのか、言葉にできないとき",
+    "what": "同じ人の、伸びた投稿と伸びなかった投稿を並べて比べる依頼文です。両方にある特徴は理由から外して、差が出ていそうな所を探します。",
+    "gets": "差が出た理由の仮説と、次に試す1か所",
+    "steps": [
+     "伸びた1本と、伸びなかった1本を貼る",
+     "表示数と、出した日時を書く",
+     "5つの順番で比べた答えから、変える1か所を選ぶ"
+    ],
+    "own": "なぜ伸びたか。AIの答えは材料にするだけ。",
+    "tools": "ChatGPT・Claude",
+    "prompt": "あなたはXの投稿を分析する担当です。\n\n以下の同じアカウントの投稿2本を比較してください。\n\n【A】伸びた投稿\n本文：〈貼る〉\n表示数：〈数字〉\n投稿日時：〈日時〉\n\n【B】伸びなかった投稿\n本文：〈貼る〉\n表示数：〈数字〉\n投稿日時：〈日時〉\n\n次の順番で分析してください。\n\n① 1行目\n読む人に何を期待させているか。\n\n② 具体例\n数字、体験、具体的な場面にどんな差があるか。\n\n③ 最後の1行\n読み終わった人に何が残るか。\n\n④ 共通点\n両方にある特徴を挙げてください。\n共通する特徴だけで表示数の差を説明しないでください。\n\n⑤ 改善案\n次の投稿で変えることを1つだけ選び、\n変更前と変更後の例を出してください。\n\n事実と仮説を分けてください。\n投稿時間や話題の違いも考慮し、\n判断できないことは判断できないと書いてください。",
+    "fix": [
+     [
+      "なんでも理由にしてくる",
+      "「両方にある特徴は、差の理由にしないで」ともう一度送る"
+     ],
+     [
+      "言い切りすぎ",
+      "「確かなことと、たぶんそうだと思うことを分けて」と送る"
+     ],
+     [
+      "変えることを5個も出してくる",
+      "「1つだけ選んで」と送る。一気に全部変えると、何が効いたのか見分けにくい"
+     ]
+    ]
+   },
+   {
+    "id": "one",
+    "name": "明日変える1行を決める",
+    "when": "数字は見たのに、次の手が決まらないとき",
+    "what": "最近の投稿と数字を貼って、明日変える所を1つだけ決めさせる依頼文です。変えるのは1つだけ。次の日の結果と見くらべるためです。",
+    "gets": "変える1行の、前と後",
+    "steps": [
+     "最近の5〜10本を、本文と数字つきで貼る",
+     "変える1行と、その理由を受け取る",
+     "次の日、結果を1行で書き残す"
+    ],
+    "own": "それを「やる」と決めること。",
+    "tools": "ChatGPT・Claude",
+    "prompt": "下は、僕の最近のXの投稿と数字。今日は〈今日の日付〉。\n\n【1本目】\n〈日付〉〈時間〉｜表示〈数〉｜保存〈数〉\n〈本文を、改行もそのまま貼る〉\n\n【2本目】\n〈日付〉〈時間〉｜表示〈数〉｜保存〈数〉\n〈本文を、改行もそのまま貼る〉\n\n〈同じ形で、5〜10本くらい続ける〉\n\n同じくらいのテーマで、数字に差がついた2本を選んで。\n明日の投稿で変えるなら、どの1行か。1つだけ教えて。\n\n・変える前と、変えた後の例\n・なぜそれを選んだか（2行まで）\n・1行目と時間をいっしょに変えるみたいに、2つ以上は変えない\n・投稿から1日たっていない数字は、判断に使わない\n・数字が少なくて判断できないときは、そう言って",
+    "fix": [
+     [
+      "毎回ちがうことを言う",
+      "先週の分もいっしょに貼る。見る本数が少ないとブレる"
+     ],
+     [
+      "時間のせいかもしれない",
+      "「出した時間がちがう2本は、くらべる相手から外して」と送る"
+     ],
+     [
+      "「数字が少なくて判断できない」と言われる",
+      "それで正解。1週間ぶんたまってから、もう一度"
+     ]
+    ],
+    "real": [
+     "下は、僕の最近のXの投稿と数字。今日は12/7。\n\n【1本目】\n12/1 21時｜表示380｜保存4\n22時に帰って、5分でごはん。\n\n冷凍ごはんと卵とめんつゆだけ。\nこれでいいんだって思えたら、楽になった。\n\n【2本目】\n12/2 21時｜表示90｜保存0\n忙しい人こそ自炊をしよう。\n\n作り置きがおすすめです。\n節約にもなります。\n\n【3本目】\n12/3 21時｜表示110｜保存1\n冷蔵庫に何もない日の話。\n\nうどんと卵で乗り切った。\n買い物は週末でいい。\n\n【4本目】\n12/4 21時｜表示85｜保存0\n自炊のコツを紹介します。\n\n無理をしないことが大事。\nできる日だけでいいと思う。\n\n【5本目】\n12/5 21時｜表示340｜保存5\n包丁を3日使ってない。\n\nカット野菜と冷凍の肉だけ。\nそれでも自炊って言っていい。\n\n同じくらいのテーマで、数字に差がついた2本を選んで。\n明日の投稿で変えるなら、どの1行か。1つだけ教えて。\n\n・変える前と、変えた後の例\n・なぜそれを選んだか（2行まで）\n・1行目と時間をいっしょに変えるみたいに、2つ以上は変えない\n・投稿から1日たっていない数字は、判断に使わない\n・数字が少なくて判断できないときは、そう言って",
+     "<p>変えるのは<b>1行目<\/b>です。<\/p><br><p><b>選んだ2本<\/b>(どちらも「無理しない自炊」の話)<\/p><p>・4本目:表示85・保存0「自炊のコツを紹介します。」<\/p><p>・5本目:表示340・保存5「包丁を3日使ってない。」<\/p><br><p><b>変える前と、変えた後の例<\/b><\/p><p>・前:自炊のコツを紹介します。<\/p><p>・後:今週、自炊したのは2日だけ。<\/p><br><p>「2日」は例なので、自分の本当の数字に直してください。<\/p><br><p>明日の投稿にすると、こうなります。2行目から下は4本目のままです。<\/p><br><p class=\"qt\">今週、自炊したのは2日だけ。<\/p><p class=\"qt\">　<\/p><p class=\"qt\">無理をしないことが大事。<\/p><p class=\"qt\">できる日だけでいいと思う。<\/p><br><p><b>なぜそれを選んだか<\/b><\/p><p>4本目の1行目は「紹介します」という予告で、5本目は自分に起きたことをそのまま書いている。<\/p><p>最初に目に入る行なので、差が出た理由の候補として試しやすい。<\/p><br><p><b>変えないもの<\/b><\/p><p>時間は21時のまま、本文の内容と長さもそのままにします。<\/p><br><p><b>この数字で言えること<\/b><\/p><p>5本とも投稿から1日以上たっているので、比べるのに使えます。ただ、1本ずつの比較で、4本目と5本目は本文も違います。1行目が原因だとはまだ判断できません。明日の1本も結論ではなく、お試しとして見てください。<\/p><br><p>結果は、12/10の21時ごろ(投稿の2日後)に4本目の表示85・保存0と比べるのがおすすめです。<\/p>"
+    ]
+   },
+   {
+    "id": "record",
+    "name": "1日1行の記録と、週1回の見直し",
+    "when": "続けているのに、手ごたえがないとき",
+    "what": "試したことと結果を1日1行で残し、週に1回まとめさせる依頼文です。1回うまくいっただけのものは、「まだ試し中」に分けます。",
+    "gets": "「効いていそう」と「まだ試し中」に分けた、1週間のまとめ",
+    "steps": [
+     "【今日試したこと】と、前回までの記録を貼って送る",
+     "返ってきた記録を保存して、次の日にまた貼る",
+     "週に1回だけ【見直し】を「する」にして送り、来週試すことを1つ選ぶ"
+    ],
+    "own": "続けるか、やめるか。",
+    "tools": "Claude Code・ChatGPT・Claude",
+    "prompt": "私のXの記録係をしてください。\n\n【今日試したこと】を、次の形の1行にして、【これまでの記録】のいちばん下に足してください。\n「日付｜試したこと → 結果（表示数・保存）｜続ける／やめる｜私の見立て」\n書いていないことは、想像で埋めずに空欄にしてください。\n\n【見直し】が「する」のときだけ、続けて直近7日分の見直しもしてください。\n・効いていそうなことの共通点\n・効かなかったことの共通点\n・来週いちばん試したいこと1つ\n1回うまくいっただけのものは「まだ試し中」、何度か同じ結果が出たものだけ「効いていそう」と書いてください。\n\n【今日試したこと】\n〈日付、試したこと、表示数、保存、自分の見立て〉\n\n【見直し】\n〈週に1回だけ「する」。ほかの日は「しない」〉\n\n【これまでの記録】\n〈前回までの行を貼る。初めてなら「なし」〉",
+    "fix": [
+     [
+      "結果が出ていない投稿まで書いてしまう",
+      "出して1日たった数字だけを渡す"
+     ],
+     [
+      "1回で「効いた」と決めてくる",
+      "「1回だけなら、まだ試し中にして」と送る"
+     ]
+    ],
+    "real": [
+     "私のXの記録係をしてください。\n\n【今日試したこと】を、次の形の1行にして、【これまでの記録】のいちばん下に足してください。\n「日付｜試したこと → 結果（表示数・保存）｜続ける／やめる｜私の見立て」\n書いていないことは、想像で埋めずに空欄にしてください。\n\n【見直し】が「する」のときだけ、続けて直近7日分の見直しもしてください。\n・効いていそうなことの共通点\n・効かなかったことの共通点\n・来週いちばん試したいこと1つ\n1回うまくいっただけのものは「まだ試し中」、何度か同じ結果が出たものだけ「効いていそう」と書いてください。\n\n【今日試したこと】\n12/7、1行目に数字を入れた、表示420、見立ては「数字があると止まる」\n\n【見直し】\nする\n\n【これまでの記録】\n12/1｜1行目に数字を入れた → 表示380・保存4｜続ける｜目に入りやすい\n12/2｜朝7時に出した → 表示90・保存0｜続ける｜まだ分からない\n12/3｜体験を1つ書いた → 表示310・保存6｜続ける｜自分の話は強い\n12/4｜長さを半分にした → 表示100・保存1｜やめる｜短すぎた\n12/5｜質問で終えた → 表示80・保存0｜やめる｜返信は来なかった\n12/6｜画像をつけた → 表示110・保存2｜続ける｜普通",
+     "<p>【これまでの記録】<\/p><p>12/1｜1行目に数字を入れた → 表示380・保存4｜続ける｜目に入りやすい<\/p><p>12/2｜朝7時に出した → 表示90・保存0｜続ける｜まだ分からない<\/p><p>12/3｜体験を1つ書いた → 表示310・保存6｜続ける｜自分の話は強い<\/p><p>12/4｜長さを半分にした → 表示100・保存1｜やめる｜短すぎた<\/p><p>12/5｜質問で終えた → 表示80・保存0｜やめる｜返信は来なかった<\/p><p>12/6｜画像をつけた → 表示110・保存2｜続ける｜普通<\/p><p>12/7｜1行目に数字を入れた → 表示420・保存　｜　｜数字があると止まる<\/p><br><p>12/7の「保存」と「続ける／やめる」は書かれていなかったので、空欄にしています。分かったら教えてください。<\/p><br><p>【直近7日分の見直し（12/1〜12/7）】<\/p><br><p>■ 効いていそうなことの共通点<\/p><p>・<b>1行目に数字を入れる：効いていそう<\/b><\/p><p>  12/1が表示380、12/7が表示420で、2回とも同じように伸びました。ただ、まだ2回なので、確定とまでは言えません。<\/p><p>・<b>体験を1つ書く：まだ試し中<\/b><\/p><p>  表示310で、保存6は記録のある中でいちばん多いです。ただし、まだ1回だけです。<\/p><p>・共通点は、どちらも「何を書くか」を変えた日だったことです。表示が300を超えたのは、この3日だけでした。<\/p><br><p>■ 効かなかったことの共通点<\/p><p>・朝7時に出す（表示90）、長さを半分にする（100）、質問で終える（80）、画像をつける（110）は、どれも表示が110以下でした。<\/p><p>・共通点は、時間・長さ・終わり方・画像といった「出し方や形」を変えた日だったことです。<\/p><p>・どれも1回だけなので、「効かない」と決めるにはまだ早いです。<\/p><br><p>■ 来週いちばん試したいこと<\/p><p><b>「体験を1つ書く」をもう一度試す<\/b><\/p><p>保存がいちばん多かったのに、まだ1回しか試していないからです。1行目の数字は入れずに試すと、体験だけの効果かどうかが見やすくなります。もう一度、表示300前後や保存5前後が出れば、「効いていそう」に上げられます。<\/p>"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "auto",
+  "name": "AIに任せる",
+  "note": "ばらばらの依頼を、1日の流れにつなげます。",
+  "items": [
+   {
+    "id": "loop",
+    "name": "毎日の運用をまるごと回す",
+    "when": "調べる、書く、見直すが、ばらばらなとき",
+    "what": "数字の表、参考さがし、比べる、下書き、出す前の確認までを、1つにつないだ長い依頼文です。投稿は勝手にさせず、決める所では、自分に聞くように頼んであります。",
+    "gets": "11の手順でつながった、1日の流れ",
+    "steps": [
+     "全文を貼って、まず「最初の進め方の1だけ」と頼む",
+     "質問に答えて、自分用の運用メモを作る",
+     "次の日からは、同じ会話で数字を渡す"
+    ],
+    "own": "伸びた理由と、投稿するかどうか。",
+    "tools": "Claude Code・ChatGPT・Claude",
+    "prompt": "あなたは、私のXアカウントの運用担当です。\n毎日、私の投稿の数字と、Xで伸びている投稿を集めて比べ、次の投稿で変えることを1つだけ提案してください。投稿の下書きと、出す前の確認まで行ってください。\nただし、伸びた理由と、投稿するかどうかは、最後に必ず私が決めます。Xへの投稿・予約・プロフィールの変更は、私の許可なしに行わないでください。\n\n1. 最初に、私のアカウントを整理する\n始める前に、次のことを私に確認してください。\n・アカウントのテーマ（何の人か）\n・読んでほしい人（どんな悩みを持つ人か）\n・一人称と口調\n・1日に出す本数と時間、使っている形式（文章／画像／動画／X記事）\n・書かないこと（出さない話題・言葉）\n質問は1問ずつ出し、全部で5つ以内に収めてください。\n答えは「運用メモ」に日付を添えて残し、以後の提案はこのメモの内容に合わせてください。\n\n2. 毎日、自分の投稿の数字を表にする\n前日の投稿を1本1行で、次の列にまとめてください。\n・投稿日時／形式／1行目\n・表示数／いいね／返信／リポスト／保存\n・プロフィールを見に来た人の数／フォローの増え方\n投稿から24時間たっていないものは、途中の数字として分けてください。\n判断に使うのは、1日たって数字が止まったものだけにしてください。\n\n3. 参考にする投稿を探す\n同じテーマで、いま伸びている投稿を5〜10本集めてください。条件は次のとおりです。\n・投稿から3日以内\n・表示数100万前後（少ない分野なら、その分野でいちばん上のもの）\n・固定ポストは、固定ポストを作るときだけ参考にする\n・他の人の投稿を引用して伸びた投稿、リポストされただけの投稿は外す\n・アカウントでは絞らない\nXの検索を使う場合は、例えば次の形で探してください。\n「テーマの言葉 min_faves:1000 since:YYYY-MM-DD lang:ja」\n私がURLと数字を貼る場合は、それを使ってください。\n条件に合う投稿が足りない日は、条件を下げずに「足りない本数」を報告してください。\n\n4. 参考は、実物を1行ずつ書き出す\n要約はしないでください。参考の投稿ごとに、次を書き出してください。\n・1行目に何を書いているか\n・改行と空行の位置\n・どの行で何が起きるか（悩み／数字／例／オチ）\n・どこで終わっているか（続きを誘導しているか）\n・画像や動画があれば、その中身\n本文の言い回しは書き写さず、形だけを残してください。\n\n5. 伸びた理由は、先に私に聞く\n分析を始める前に、参考ごとに「なぜ伸びたと思うか」を私に一言で聞いてください。\n私の答えは言葉のまま記録し、あなたの分析より優先してください。\nあなたの考えが私と違うときは、違うと言ってかまいません。ただし、どちらを試すかは私が決めます。\n\n6. 当たりと外れを並べて比べる\n私の投稿の中で、ふだんの5倍以上伸びたものと、はっきり伸びなかったものを、両方とも分析してください。\n・1行目が読む人に何を期待させたか\n・具体的な数字や経験が入っていたか\n・最後の1行で何が残ったか\n・両方に共通する特徴\n両方にある特徴は、表示数の差の理由にしないでください。\n投稿時間や話題の違いも考え、判断できないことは判断できないと書いてください。\n\n7. 次の投稿で変えることは、1つだけ選ぶ\n6の結果から、次の投稿で変えることを1つだけ提案してください。\n・変えるもの（1行目／形式／時間／長さ など）\n・変更前と変更後の例\n・なぜそれを選んだか\n1行目と時間を一緒に変えるなど、2つ以上を同時に変えないでください。\n\n8. 下書きは、参考の形どおりに書く\n4で書き出した形（改行の位置、どの行で何が起きるか、どこで終わるか）をそのまま守って、中身だけを私のテーマに変えて書いてください。\n・自分で一から新しい形を考えない\n・言い回しは参考から借りない\n・1行目の案は3つ出す\n・1本ごとに、参考にした投稿のURLと表示数を書く\n\n9. 出す前に確認する\n下書きごとに、次を確かめてから私に渡してください。\n・使った情報の日付と出どころ（古い情報は使わない）\n・参考の投稿と言い回しが似すぎていないか\n・自分の過去の投稿と同じになっていないか\n・字数（長文にしない投稿は140字以内か）\n・運用メモの「書かないこと」に当たっていないか\n確かめられなかった項目は、確かめていないと書いてください。\n\n10. 毎日1行ずつ記録し、週1回見直す\n毎日、次の形で1行ずつ記録してください。\n「日付｜試したこと → 結果（表示数・保存）｜続ける／やめる｜私の見立て」\n週に1回、記録を見返して、次をまとめてください。\n・効いたことの共通点\n・効かなかったことの共通点\n・伸びやすい時間と曜日\n・来週いちばん試したいこと1つ\n1回うまくいっただけなら「まだ試し中」と書き、何度か同じ結果が出てから「効く」と書いてください。\n\n11. 最初の進め方\nこのプロンプトを渡したら、まず次の6つを上から順にやってください。\n1. 私のアカウントを整理し、運用メモを作る\n2. 直近の私の投稿の数字を表にする\n3. 参考の投稿を探して、実物を書き出す\n4. 伸びた理由を私に聞く\n5. 当たりと外れを比べ、変えることを1つ提案する\n6. 次の投稿の下書きを作って確認する\n各ステップの最後に、完了／未完了／私に頼みたい作業を1行ずつ書いてください。\n開けなかった投稿は「未確認」と書き、取れなかった数字は空欄で渡してください。",
+    "fix": [
+     [
+      "いっぺんに全部やろうとして長い",
+      "「11の最初の進め方の1だけやって。終わったら止まって」と送る"
+     ],
+     [
+      "開けていない投稿のことまで書いてくる",
+      "「開けなかった投稿は『未確認』と書いて」ともう一度送る"
+     ],
+     [
+      "次の日に前の話を忘れてる",
+      "ChatGPTなら同じ会話で続ける。Claude Codeなら「運用メモ」をファイルに残してもらう"
+     ]
+    ]
+   },
+   {
+    "id": "memo",
+    "name": "運用メモを作る",
+    "when": "AIが毎回、自分のことを忘れるとき",
+    "what": "テーマ、読んでほしい人、口調、書かないことを、AIに質問させて1枚にまとめる依頼文です。できたメモは、次からの依頼文のいちばん上に貼って使います。",
+    "gets": "自分のアカウントをまとめた、1枚のメモ",
+    "steps": [
+     "依頼文を送って、質問を待つ",
+     "5つの質問に、1つずつ答える",
+     "できたメモを保存して、次からの依頼文のいちばん上に貼る"
+    ],
+    "own": "質問への答え。自分の言葉で書く。",
+    "tools": "Claude Code・ChatGPT・Claude",
+    "prompt": "私のXアカウントの「運用メモ」を、一緒に作ってください。\n次のことを、私に1問ずつ質問してください。私が答えたら、次の質問に進んでください。\n\n1. アカウントのテーマ（何の人か）\n2. 読んでほしい人（どんな悩みを持つ人か）\n3. 一人称と口調\n4. 1日に出す本数と時間、使っている形式（文章／画像／動画／X記事）\n5. 書かないこと（出さない話題・言葉）\n\n5つとも答えたら、私の言葉のまま、日付つきの「運用メモ」1枚にまとめてください。\nあなたの想像で足したところがあれば、分かるように印をつけてください。\n\nまず、1問目から始めてください。",
+    "fix": [
+     [
+      "質問をまとめて出してくる",
+      "「1問ずつ。私が答えたら次」と送る"
+     ],
+     [
+      "きれいな言葉に直されている",
+      "「私が答えた言葉のまま、書き直して」と送る"
+     ]
+    ]
+   },
+   {
+    "id": "ask",
+    "name": "1問ずつ質問してもらう",
+    "when": "長い依頼文を貼っても、一般論しか返らないとき",
+    "what": "長い依頼文のあとに送る、一言です。AIから1問ずつ質問させて、自分のアカウントのことを答えたあとに、案を出させます。",
+    "gets": "自分の答えをもとにした、明日試す1行",
+    "steps": [
+     "長い依頼文や、読んだ記事を貼る",
+     "そのすぐ下に、この一言を足して送る",
+     "1問ずつ答えて、最後の1行を受け取る"
+    ],
+    "own": "質問への答え。ここをAIに決めさせない。",
+    "tools": "ChatGPT・Claude",
+    "prompt": "〈X記事の本文、または「毎日の運用をまるごと回す」の依頼文を貼る〉\n\nこのやり方で、私のアカウントについて1問ずつ質問して。全部答えたら、明日の投稿で変える1行を教えて。",
+    "fix": [
+     [
+      "質問をいっぺんにたくさん出してくる",
+      "「1問ずつ。私が答えたら次」ともう一度送る"
+     ],
+     [
+      "全部答えたのに、変える1行が出てこない",
+      "「いま答えたことだけで、明日変える1行を1つ」と送る"
+     ]
+    ]
+   }
+  ]
+ }
 ];
-const FIELDS=[
-{k:'theme',g:'make',name:'テーマ・ネタ出し',desc:'ネタ切れのとき。テーマだけ出してもらう'},
-{k:'write',g:'make',name:'書く・出す前に見直す',desc:'話したメモや伸びた投稿の形から下書きを作る。出す前に確かめる'},
-{k:'image',g:'make',name:'画像',desc:'画像を作る。まちがいを見つける。同じまちがいを直させる'},
-{k:'profile',g:'make',name:'プロフィール・引用',desc:'初めて来た人の目で見直す。伸びた投稿へ連れて行く'},
-{k:'find',g:'grow',name:'参考さがし',desc:'伸びている投稿を探して、形を1行ずつ書き出す'},
-{k:'analyze',g:'grow',name:'くらべる・理由を考える',desc:'伸びた投稿と伸びなかった投稿を並べて、差の理由を考える'},
-{k:'numbers',g:'grow',name:'数字・記録',desc:'数字を表にして、明日変える1つを決める。記録を残す'},
-{k:'daily',g:'run',name:'まるごと回す',desc:'毎日の流れを、1つの依頼文や道具で回す'},
-{k:'xchange',g:'know',name:'Xの変更',desc:'Xのおすすめの仕組みが変わったときの記録'},
-{k:'mind',g:'know',name:'考え方',desc:'AIに任せないところ。始めたばかりの進め方'}
-];
-const KIND={prompt:'依頼文',part:'依頼文の部品',tool:'道具',guide:'ガイド'};
-
-const DAILY=`あなたは、私のXアカウントの運用担当です。
-毎日、私の投稿の数字と、Xで伸びている投稿を集めて比べ、次の投稿で変えることを1つだけ提案してください。投稿の下書きと、出す前の確認まで行ってください。
-ただし、伸びた理由と、投稿するかどうかは、最後に必ず私が決めます。Xへの投稿・予約・プロフィールの変更は、私の許可なしに行わないでください。
-
-1. 最初に、私のアカウントを整理する
-始める前に、次のことを私に確認してください。
-・アカウントのテーマ（何の人か）
-・読んでほしい人（どんな悩みを持つ人か）
-・一人称と口調
-・1日に出す本数と時間
-・使っている形式（文章／画像／動画／X記事）
-・書かないこと（出さない話題・言葉）
-質問は1問ずつ出し、全部で5つ以内に収めてください。
-答えは「運用メモ」に日付を添えて残し、以後の提案はこのメモの内容に合わせてください。
-
-2. 毎日、自分の投稿の数字を表にする
-前日の投稿を1本1行で、次の列にまとめてください。
-・投稿日時／形式／1行目
-・表示数／いいね／返信／リポスト／保存
-・プロフィールを見に来た人の数／フォローの増え方
-投稿から24時間たっていないものは、途中の数字として分けてください。
-判断に使うのは、1日たって数字が止まったものだけにしてください。
-
-3. 参考にする投稿を探す
-同じテーマで、いま伸びている投稿を5〜10本集めてください。条件は次のとおりです。
-・投稿から3日以内
-・表示数100万前後（少ない分野なら、その分野でいちばん上のもの）
-・固定ポストは、固定ポストを作るときだけ参考にする
-・他の人の投稿を引用して伸びた投稿、リポストされただけの投稿は外す
-・アカウントでは絞らない
-Xの検索を使う場合は、例えば次の形で探してください。
-「テーマの言葉 min_faves:1000 since:YYYY-MM-DD lang:ja」
-私がURLと数字を貼る場合は、それを使ってください。
-条件に合う投稿が足りない日は、条件を下げずに「足りない本数」を報告してください。
-
-4. 参考は、実物を1行ずつ書き出す
-要約はしないでください。参考の投稿ごとに、次を書き出してください。
-・1行目に何を書いているか
-・改行と空行の位置
-・どの行で何が起きるか（悩み／数字／例／オチ）
-・どこで終わっているか（続きを誘導しているか）
-・画像や動画があれば、その中身
-本文の言い回しは書き写さず、形だけを残してください。
-
-5. 伸びた理由は、先に私に聞く
-分析を始める前に、参考ごとに「なぜ伸びたと思うか」を私に一言で聞いてください。
-私の答えは言葉のまま記録し、あなたの分析より優先してください。
-あなたの考えが私と違うときは、違うと言ってかまいません。ただし、どちらを試すかは私が決めます。
-
-6. 当たりと外れを並べて比べる
-私の投稿の中で、ふだんの5倍以上伸びたものと、はっきり伸びなかったものを、両方とも分析してください。
-・1行目が読む人に何を期待させたか
-・具体的な数字や経験が入っていたか
-・最後の1行で何が残ったか
-・両方に共通する特徴
-両方にある特徴は、表示数の差の理由にしないでください。
-投稿時間や話題の違いも考え、判断できないことは判断できないと書いてください。
-
-7. 次の投稿で変えることは、1つだけ選ぶ
-6の結果から、次の投稿で変えることを1つだけ提案してください。
-・変えるもの（1行目／形式／時間／長さ など）
-・変更前と変更後の例
-・なぜそれを選んだか
-1行目と時間を一緒に変えるなど、2つ以上を同時に変えないでください。
-
-8. 下書きは、参考の形どおりに書く
-4で書き出した形（改行の位置、どの行で何が起きるか、どこで終わるか）をそのまま守って、中身だけを私のテーマに変えて書いてください。
-・自分で一から新しい形を考えない
-・言い回しは参考から借りない
-・1行目の案は3つ出す
-・1本ごとに、参考にした投稿のURLと表示数を書く
-
-9. 出す前に確認する
-下書きごとに、次を確かめてから私に渡してください。
-・使った情報の日付と出どころ（古い情報は使わない）
-・参考の投稿と言い回しが似すぎていないか
-・自分の過去の投稿と同じになっていないか
-・字数（長文にしない投稿は140字以内か）
-・運用メモの「書かないこと」に当たっていないか
-確かめられなかった項目は、確かめていないと書いてください。
-
-10. 毎日1行ずつ記録し、週1回見直す
-毎日、次の形で1行ずつ記録してください。
-「日付｜試したこと → 結果（表示数・保存）｜続ける／やめる｜私の見立て」
-週に1回、記録を見返して、次をまとめてください。
-・効いたことの共通点
-・効かなかったことの共通点
-・伸びやすい時間と曜日
-・来週いちばん試したいこと1つ
-1回うまくいっただけなら「まだ試し中」と書き、何度か同じ結果が出てから「効く」と書いてください。
-
-11. 最初の進め方
-このプロンプトを渡したら、まず次の6つを上から順にやってください。
-1. 私のアカウントを整理し、運用メモを作る
-2. 直近の私の投稿の数字を表にする
-3. 参考の投稿を探して、実物を書き出す
-4. 伸びた理由を私に聞く
-5. 当たりと外れを比べ、変えることを1つ提案する
-6. 次の投稿の下書きを作って確認する
-各ステップの最後に、完了／未完了／私に頼みたい作業を1行ずつ書いてください。
-開けなかった投稿は「未確認」と書き、取れなかった数字は空欄で渡してください。`;
-
-const ARTICLE=P('12/17','22:04','2133548848341733684','X記事（固定）：毎日の運用を依頼文1つにした');
-const THREAD=P('12/18','8:00','2133698757782880684','毎日使っているものの一覧（12投のスレッド）');
-
-const PROMPTS=[
-{id:'p-theme',f:'theme',ver:'やり方を依頼文に',date:'12/19',title:'投稿のテーマを30個出してもらう',
- sum:'読んでほしい人の悩みから、投稿のテーマを30個まとめて出してもらう。本文までは頼まない',
- use:'ネタ切れで、何を書けばいいか分からないとき',
- how:'ネタ切れはこれで終わり。ただし本文までは頼まない。30個から、自分の体験で話せる3つだけ残す',
- tools:[{k:'gpt',n:'無料でOK'},{k:'claude',n:'無料でOK'}],
- prompt:`僕は〈発信しているテーマ。例：AIを使ったX運用〉について、Xで発信してる。
-読んでほしいのは〈読んでほしい人。例：AIを使ってるのに伸び悩んでいる、フォロワー1,000人までの人〉。
-
-この人たちが知りたいこと・悩んでいることを、投稿のテーマとして30個出して。
-
-・1つ1行。見た人が一瞬で中身を想像できる言葉にする
-・数字や道具の名前が入るものを多めに
-・「悩み」「失敗」「数字」「道具」「くらべる」の5つに分けて、6個ずつ
-・本文は書かなくていい。テーマだけ`,
- fixes:[['似たテーマばかり出る','「さっきと同じ切り口は外して、あと30個」と送る'],['ふわっとしたテーマが多い','「数字か、道具の名前か、体験を1つ入れて言い直して」と送る'],['自分が話せないテーマばかり','自分がやったことを3行書いて渡してから、頼み直す']],
- self:'30個から、自分の体験で話せる3つを選ぶのは自分',
- post:P('12/19','10:30','2134098893742784702','何度でも言うけど、フォロワー1,000人までなら'),
- line:'何度でも言うけど、フォロワー1,000人までなら、AIには投稿のテーマを出させるだけで十分',
- tags:['テーマ','ネタ切れ','はじめて','無料']},
-
-{id:'p-memo',f:'write',ver:'やり方を依頼文に',date:'12/18',title:'話したメモを、そのまま投稿の形にしてもらう',
- sum:'スマホの音声入力で話したメモを貼るだけ。自分の言葉のまま、投稿の形になる',
- use:'書くのに時間がかかる。AIに書かせると自分らしくなくなるとき',
- how:'スマホの音声入力で1分くらい話して、それを貼るだけ。わしは12/19の投稿から、1本ずつ先に1分話して、それを投稿の形にしてる。中身（意見と体験）は自分が話したことだけ',
- tools:[{k:'gpt',n:'無料でOK'},{k:'claude',n:'無料でOK'},{k:'code',n:'有料プラン。わしはこれ'}],
- prompt:`下は、僕が話したメモ。これをXの投稿の形にして。
-
-ルール
-・考え、体験、言い切りは、メモの中身だけを使う。新しい意見や例をつけ足さない
-・敬語はやめて、話し言葉で。「〜だぞ」「〜わ」くらいくだけてOK
-・そのときの気持ち（イラッとした、ゾッとした など）がメモにあれば、消さずに残す
-・1文は短く。文の終わりの「。」は全部にはつけない
-・1行目は、読んでほしい人が「自分のことだ」と思う一言に
-・案は2つ。どこを変えたかも1行で書いて
-
-メモ：
-〈話したことを、そのまま貼る〉`,
- fixes:[['堅い・AIっぽい','「敬語を全部やめて。言い切りを短く」と送る'],['勝手に話を盛ってくる','「メモにない言葉を使ったところを全部出して、消して」と送る'],['長くなりすぎる','「いちばん言いたいこと1つだけ残して、半分の長さに」と送る']],
- self:'メモの中身（自分の意見と体験）は、自分で話す。ここをAIに考えさせない',
- post:P('12/18','21:00','2133895051830755625','言語道断と思ってた話'),
- line:'AIに投稿を書かせるなんて言語道断、と思ってた人間ですが',
- tags:['下書き','音声入力','人間らしさ','口調']},
-
-{id:'p-shape',f:'write',ver:'やり方を依頼文に',date:'12/18',title:'伸びてる投稿の「形」だけ借りて書く',
- sum:'伸びた投稿の1行目・改行の位置・終わり方だけ借りて、中身は自分のことで書く',
- use:'伸びてる投稿を、どうまねすればいいか分からないとき',
- how:'伸びた投稿は、言い回しじゃなくて「形」をまねる。1行目、改行の位置、どの行で何が起きるか、どこで終わるか',
- tools:[{k:'gpt',n:'無料でOK'},{k:'claude',n:'無料でOK'}],
- prompt:`下の【参考】は、最近Xで伸びた投稿。これの「形」だけを借りて、僕の投稿を書きたい。
-
-まず【参考】の形を、1行ずつ書き出して。
-・1行目に何を書いているか
-・改行と空行の位置
-・どの行で何が起きるか（悩み／数字／例／オチ）
-・どこで終わっているか
-
-次に、その形どおりに、【僕のメモ】の中身で書いて。
-・【参考】の言い回しは使わない。同じ言い回しになったところは言い換える
-・形は変えない（行の数、空行の位置、終わり方）
-
-【参考】
-〈伸びた投稿の本文を貼る〉
-
-【僕のメモ】
-〈自分が言いたいこと・体験〉`,
- fixes:[['参考と似すぎる','「参考と同じ言い回しになっているところを全部出して、言い換えて」と送る'],['形まで変えてくる','「1行ずつ、参考の何行目にあたるか横に書いて」と送る'],['伸びた投稿が見つからない','Xの検索に「テーマの言葉 min_faves:1000 since:〈3日前の日付〉 lang:ja」と入れる。出てこない分野なら、1000を500にしてみる']],
- self:'どの投稿を参考にするかは、自分で1本に決める',
- post:THREAD,
- line:'AIでX運用をする人が増えてきたから、僕が毎日使っているものをまとめておく。',
- tags:['参考','形','1行目','改行']},
-
-{id:'p-compare',f:'analyze',ver:'そのまま投稿した',date:'12/17',title:'伸びた投稿と、伸びなかった投稿をくらべる',
- sum:'同じ人の伸びた投稿と伸びなかった投稿を並べて、差の理由と次に変える1つを出してもらう',
- use:'なんで伸びないのか分からないとき',
- how:'伸びた投稿だけ見ても、理由は分からない。同じ人の、伸びなかった投稿と並べる。両方にある特徴は、差の理由にしない',
- tools:[{k:'gpt',n:'無料でOK'},{k:'claude',n:'無料でOK'}],
- prompt:`あなたはXの投稿を分析する担当です。
-
-以下の同じアカウントの投稿2本を比較してください。
-
-【A】伸びた投稿
-本文：〈貼る〉
-表示数：〈数字〉
-投稿日時：〈日時〉
-
-【B】伸びなかった投稿
-本文：〈貼る〉
-表示数：〈数字〉
-投稿日時：〈日時〉
-
-次の順番で分析してください。
-
-① 1行目
-読む人に何を期待させているか。
-
-② 具体例
-数字、体験、具体的な場面にどんな差があるか。
-
-③ 最後の1行
-読み終わった人に何が残るか。
-
-④ 共通点
-両方にある特徴を挙げてください。
-共通する特徴だけで表示数の差を説明しないでください。
-
-⑤ 改善案
-次の投稿で変えることを1つだけ選び、
-変更前と変更後の例を出してください。
-
-事実と仮説を分けてください。
-投稿時間や話題の違いも考慮し、
-判断できないことは判断できないと書いてください。`,
- fixes:[['なんでも理由にしてくる','「両方にある特徴は、差の理由にしないで」ともう一度送る'],['言い切りすぎ','「確かなことと、たぶんそうだと思うことを分けて」と送る'],['変えることを5個も出してくる','「1つだけ選んで」と送る。一気に全部変えると、次に伸びても何が効いたか分からなくなる']],
- self:'最後に「なぜ伸びたか」を決めるのは自分。AIの答えは材料にするだけ',
- post:P('12/17','8:00','2133336368919322899','この依頼文をそのまま載せた投稿'),
- line:'100万表示の投稿を見つけたら、同じ人の伸びなかった投稿も探してみてほしい。',
- tags:['くらべる','1行目','伸びた理由','改善']},
-
-{id:'p-article',f:'daily',ver:'そのまま投稿した',date:'12/18',title:'長い依頼文を貼って「1問ずつ質問して」と送る',
- sum:'X記事や長い依頼文を貼ったあとに送る一言。自分のアカウントに合わせて、1問ずつ聞いてくれる',
- use:'長い依頼文を、自分のアカウント用にしたいとき',
- how:'長い依頼文は、貼っただけだと一般論が返ってくる。続けてこの一言を送ると、1問ずつ質問してくれて、最後に明日変える1行まで出る。わしの投稿の中で、ふだんの投稿ではいちばん見られた（107）',
- tools:[{k:'gpt',n:'無料でOK'},{k:'claude',n:'無料でOK'}],
- prompt:`〈X記事の本文、または「毎日の運用をまるごと回す」の依頼文を貼る〉
-
-このやり方で、私のアカウントについて1問ずつ質問して。全部答えたら、明日の投稿で変える1行を教えて。`,
- fixes:[['質問をいっぺんにたくさん出してくる','「1問ずつ。私が答えたら次」ともう一度送る'],['全部答えたのに、変える1行が出てこない','「いま答えたことだけで、明日変える1行を1つ」と送る']],
- self:'質問への答えは、自分の言葉で書く。ここをAIに決めさせない',
- post:P('12/18','12:10','2133761670707351915','X記事を引用した投稿（フォロワー1,000人までなら）'),
- line:'フォロワー1,000人までなら、もうひとりで悩むのはやめよう。',
- tags:['X記事','質問','はじめて','明日の1行']},
-
-{id:'p-nextline',f:'numbers',ver:'やり方を依頼文に',date:'12/18',title:'昨日の数字から「明日変える1行」を決める',
- sum:'最近の投稿と数字を1本1行で貼って、明日変える1行を1つだけ決めてもらう',
- use:'数字は見たけど、次に何を変えればいいか決まらないとき',
- how:'毎晩これだけ。変えるのは1つだけにする。2つ以上いっぺんに変えると、何が効いたか分からなくなる',
- tools:[{k:'gpt',n:'無料でOK'},{k:'claude',n:'無料でOK'}],
- prompt:`下は、僕の最近のXの投稿と数字。1本1行で書いてある。
-
-〈日付｜時間｜1行目｜表示数｜保存〉
-〈日付｜時間｜1行目｜表示数｜保存〉
-〈…5〜10本くらい〉
-
-同じくらいのテーマで、数字に差がついた2本を選んで。
-明日の投稿で変えるなら、どの1行か。1つだけ教えて。
-
-・変える前と、変えた後の例
-・なぜそれを選んだか（2行まで）
-・1行目と時間をいっしょに変えるみたいに、2つ以上は変えない
-・投稿から1日たっていない数字は、判断に使わない`,
- fixes:[['毎回ちがうことを言う','先週の分もいっしょに貼る。見る本数が少ないとブレる'],['時間のせいかもしれない','「出した時間がちがう2本は、くらべる相手から外して」と送る'],['「数字が少なくて判断できない」と言われる','それで正解。1週間ぶんたまってから、もう一度']],
- self:'変える1つを「やる」と決めるのは自分。結果は次の日に、振り返り表へ1行',
- post:P('12/18','12:10','2133761670707351915','X記事を引用した投稿（明日変える1行を聞く）'),
- line:'フォロワー1,000人までなら、もうひとりで悩むのはやめよう。',
- tags:['数字','明日の1行','振り返り']},
-
-{id:'p-daily',f:'daily',ver:'そのまま投稿した',date:'12/17',title:'毎日の運用をまるごと回す（全11項目）',
- sum:'数字の表、参考さがし、次に変える1つ、下書き、出す前の確認まで。毎日の流れを依頼文1つにした',
- use:'毎日の運用を、決まった流れで回したいとき',
- how:'わしが毎日Claude Codeで回してる流れを、そのまま1つの依頼文にした。X記事にして固定してる。長いので、はじめは「11. 最初の進め方」の1だけやってもらうのがおすすめ',
- tools:[{k:'code',n:'有料プラン。記録をファイルに残せる'},{k:'gpt',n:'無料でOK。毎日、数字と参考のURLを自分で貼る'},{k:'claude',n:'無料でOK'}],
- prompt:DAILY,
- fixes:[['いっぺんに全部やろうとして長い','「11の最初の進め方の1だけやって。終わったら止まって」と送る'],['開けていない投稿のことまで書いてくる','「開けなかった投稿は『未確認』と書いて」ともう一度送る'],['次の日に前の話を忘れてる','ChatGPTなら同じ会話で続ける。Claude Codeなら「運用メモ」をファイルに残してもらう']],
- self:'伸びた理由と、投稿するかどうかは、最後に自分で決める（依頼文にも書いてある）',
- post:ARTICLE,tags:['全11項目','毎日','Claude Code','X記事']},
-
-{id:'p-fix',f:'image',ver:'やり方を依頼文に',date:'12/19',title:'同じまちがいをくり返すときは「どこがダメか、自分で考えて」',
- sum:'「ここ違う、直して」で直らないとき。先に、どこがダメだったかを自分で書き出させてから直させる',
- use:'ChatGPTが、何回言っても同じまちがいをくり返すとき',
- how:'「ここ違う、直して」を何回言っても直らなかった。聞き方を変えたら一発で直った',
- tools:[{k:'gpt',n:'無料でOK（画像を作るのは、無料だと回数に上限あり）'},{k:'claude',n:'無料でOK'}],
- prompt:`まだ直ってない。
-
-直す前に、さっきの答え（画像）のどこがダメだったかを、自分で考えて全部書き出して。
-・僕が頼んだこと
-・実際にできたもの
-・ちがっているところ
-
-書き出したら、ちがっているところだけ直して。ほかは変えないで。`,
- fixes:[['それでも直らない','新しい会話を開いて、直したいところだけを書いた頼み方で作り直す。長い会話だと、前のまちがいを引きずる'],['文字だけ変わって、絵がそのまま','「絵の中身も、新しい文に合わせて描き直して」と分けて頼む']],
- self:'「直った」と決めるのは自分。最後は自分の目で全部見る',
- post:P('12/19','15:00','2134166841224302811','ChatGPTに同じまちがいをされた話'),
- line:'ChatGPTに画像の間違いを直してもらった',
- tags:['まちがい','直し方','聞き方','ChatGPT']},
-
-{id:'p-check',f:'image',ver:'やり方を依頼文に',date:'12/18',title:'画像を出す前の「まちがいさがし」をしてもらう',
- sum:'画像の文字を1文字ずつ書き出させて、まちがい・吹き出しの向き・現実とちがう描き方を見つける',
- use:'文字の入った画像を、Xに出す直前',
- how:'画像の文字は、1文字まちがえることがある。出す前に、先に書き出させる。12/18の1枚イラストは、40マスのうち1つが「画像」→「調像」になってて、出す前に直した',
- tools:[{k:'gpt',n:'無料でOK'},{k:'claude',n:'無料でOK（どちらも画像を読める）'}],
- prompt:`この画像を、Xに出す前にチェックして。画像を添付してる。
-
-1．画像の中の文字を、上から順に1文字ずつ書き出して。まちがった字があれば教えて
-2．吹き出しがあるなら、話す順番と吹き出しの向き（左右）が合っているか
-3．下の【入れたかった文】と、画像の文字がちがうところ
-4．車のハンドルや時計みたいに、現実とちがう描き方がないか
-
-【入れたかった文】
-〈画像に入れるはずだった文を貼る〉`,
- fixes:[['「問題ありません」としか言わない','「文字を1文字ずつ全部書き出して」と、先に書き出させる'],['それでも見落とす','最後は自分の目で全部読む。吹き出しの向きが逆のまま出して、見た人に言われて気づいたことがある']],
- self:'出すかどうかは、自分の目で見てから決める',
- post:P('12/18','18:00','2133849758435581955','出す前に1文字のまちがいを直した画像'),
- tags:['画像','まちがいさがし','出す前','吹き出し']},
-
-{id:'p-img20',f:'image',ver:'実際に使った',date:'12/19',title:'1人の1日を、20枚の画像で見せる',
- sum:'時刻と一言が入った正方形の画像を、同じ説明で1枚ずつ20回頼む依頼文',
- use:'画像を何枚も続けて作るとき。人物や線のタッチをそろえたいとき',
- how:'同じ説明のまま、番号・時刻・場面・一言だけ入れかえて、1枚ずつ20回頼む。人物と線のタッチをそろえるため。できた20枚は、入れたかった文と1枚ずつ見くらべた',
- tools:[{k:'gpt',n:'画像も作れる。無料だと回数に上限あり'}],
- prompt:`正方形（1:1）のイラストを1枚作ってください。20枚続きの物語の〈番号〉枚目です（画像に番号は入れない）。
-絵：グレーの影がついた白黒の線画。顔のない、丸い頭の人物。主人公は毎回同じ人（白いワイシャツの会社員）。部屋・駅・会社などの背景もしっかり描く。外側に太い黒い枠。
-AIは、頭に「AI」と書かれた丸い頭の人物として描く。主人公の横や後ろで、こっそり仕事をしている。主人公はAIに気づいていない。
-上：大きな太字で「〈時刻〉」。
-真ん中の場面：〈場面〉
-下：太字で「〈一言〉」（1〜2行）。
-画像に入れる文字は、上の時刻・下の一言・AIの頭の「AI」だけ。ほかの文字・番号・ロゴは入れない。`,
- fixes:[['一言のかぎかっこが1つ抜けた','その1枚だけ、一言をもう一度書いて作り直してもらう'],['車のハンドルが左についた','「日本の車なので、ハンドルは右」と書いて、その1枚だけ作り直す'],['文字だけ変わって、絵が前のまま','新しい会話を開いて、場面の絵の中身まで書いて頼み直す']],
- self:'20枚で何を見せたいか（物語）は、自分で決める。できた20枚の文字は、全部自分で読む',
- post:P('12/19','18:00','2134212148666527769','画像20枚の投稿（自分はAIを使っていないと思っている人）'),
- scenes:[['6:30','「AIなんて、使ったことない」'],['6:35','スマホを顔で開く。顔を見分けたのはAI'],['6:40','天気予報を見る。予報を計算したのはAI'],['7:00','迷惑メールが来ない。分けているのはAI'],['7:30','地図のとおりに出勤。空いた道を選んだのはAI'],['8:00','Xを開く。おすすめの順番はAIが決めた'],['8:20','次の動画が勝手に始まる。選んだのはAI'],['9:00','「仕事でもAIなんて使わない」'],['9:30','文字を打つと、次の言葉が出てくる。出したのはAI'],['10:00','英語のメールを翻訳アプリで読む。訳したのはAI'],['12:00','昼休みに通販を見る。「おすすめ」を決めたのはAI'],['13:00','カード会社から「不正利用の確認」。見つけたのはAI'],['15:00','お店のチャットで質問。答えたのはAI'],['18:00','スマホに話しかけて調べる。声を文字にしたのはAI'],['18:30','夕焼けを撮る。色を整えたのはAI'],['19:00','気になる広告を見かける。選んで見せたのはAI'],['20:00','帰ると掃除が終わっている。部屋の形を覚えたのはAI'],['21:00','「あなたへのプレイリスト」を聞く。作ったのはAI'],['22:00','寝る前に調べもの。候補を先に出したのはAI'],['23:00','「今日もAI使わなかったな」本当は、何十回も使っていた']],
- tags:['画像','20枚','ChatGPT','線画']},
-
-{id:'p-profile',f:'profile',ver:'やり方を依頼文に',date:'12/19',title:'プロフィールと固定ポストを、初めて来た人の目で見てもらう',
- sum:'初めてプロフィールに来た人のつもりで読んでもらって、止まったところと直した文を出してもらう',
- use:'プロフィールを見に来た人が、フォローしてくれないとき',
- how:'自分で読むと分かった気になる。初めて来た人のつもりで読んでもらう',
- tools:[{k:'gpt',n:'無料でOK'},{k:'claude',n:'無料でOK'}],
- prompt:`下は僕のXのプロフィール文と、固定ポスト。
-初めてプロフィールに来た人のつもりで読んで。
-
-1．3秒で「何の人か」分かる？ 分からないなら、どこで止まった？
-2．フォローすると何がいいか、伝わる？
-3．分かりにくい言葉、むずかしい言葉はどれ？
-4．直したプロフィール文を2つ（160字以内）
-
-【プロフィール文】
-〈貼る〉
-
-【固定ポスト】
-〈貼る〉
-
-【読んでほしい人】
-〈例：AIを使ってるのに伸び悩んでいる、フォロワー1,000人までの人〉`,
- fixes:[['かっこいいだけの文になる','「本当の数字を1つ入れて」「読んでほしい人が使う言葉で」と送る'],['ほかの人のを参考にしたい','固定ポストは、ほかの人の固定ポストとくらべる。ふつうの投稿とまぜない']],
- self:'何の人になるか（テーマ）は、自分で決める',
- post:{label:'わしのプロフィールと固定ポスト',url:'https://x.com/washi_x'},
- tags:['プロフィール','固定ポスト','初めて来た人']},
-
-{id:'p-quote',f:'profile',ver:'やり方を依頼文に',date:'12/19',title:'伸びた自分の投稿に、引用で連れて行く一言',
- sum:'伸びた自分の投稿を引用するときの、1〜2行の一言を3案出してもらう',
- use:'伸びた投稿を、もう一回見てもらいたいとき',
- how:'引用は長く書かない。見てほしいのは元の投稿の方。12/15に「引用」の点数が上がったけど、引用すれば伸びるわけじゃない（わしの考え）',
- tools:[{k:'gpt',n:'無料でOK'},{k:'claude',n:'無料でOK'}],
- prompt:`下は、僕の投稿の中で伸びたもの。これを自分で引用して、もう一回見てもらいたい。
-
-引用につける一言を、3つ出して。
-・1〜2行
-・元の投稿を開きたくなる一言にする
-・元の投稿の中身を、全部言わない
-・「ぜひ見て」みたいなお願いはしない
-
-【伸びた投稿】
-〈本文を貼る〉`,
- fixes:[['長くなる','「1行で」と送る'],['中身をまとめちゃう','「答えは言わないで。気になるところで止めて」と送る']],
- self:'引用の点数が上がっても、引用を増やせば伸びるわけじゃない（わしの考え）。連れて行く1行だけ',
- post:P('12/19','12:10','2134124058484658455','自分の投稿の引用'),
- line:'これ、やる気がない日でもX運用が止まらなくなるやつ',
- tags:['引用','一言','伸びた投稿']}
-];
-
-const PARTS=[
-{n:1,f:'daily',sum:'テーマ・読んでほしい人・口調などを1問ずつ聞いてもらって、「運用メモ」にしてもらう',use:'はじめて使うとき。AIに自分のアカウントを覚えてほしいとき',tags:['はじめて','運用メモ','質問']},
-{n:2,f:'numbers',sum:'前の日の投稿を1本1行の表にしてもらう。24時間たってないものは分けてもらう',use:'毎朝、前の日の数字を見るとき',tags:['数字','表','毎日']},
-{n:3,f:'find',sum:'3日以内・100万表示前後の投稿を、条件どおりに集めてもらう。足りなければ足りないと言ってもらう',use:'まねする投稿を探すとき',tags:['参考','検索','3日以内']},
-{n:4,f:'find',sum:'参考の投稿を要約させずに、1行目・改行・どの行で何が起きるかを書き出してもらう',use:'参考の「形」をつかみたいとき',tags:['参考','形','書き出し']},
-{n:5,f:'analyze',sum:'分析の前に「なぜ伸びたと思う？」を自分に聞いてもらう。自分の答えを先に残す',use:'AIの分析に頼りきりになりそうなとき',tags:['伸びた理由','自分の見立て']},
-{n:6,f:'analyze',sum:'ふだんの5倍伸びた投稿と、伸びなかった投稿の両方を分析してもらう',use:'当たりと外れの差を知りたいとき',tags:['くらべる','当たり','外れ']},
-{n:7,f:'numbers',sum:'次の投稿で変えることを1つだけ、前と後の例つきで出してもらう',use:'何を直せばいいか迷うとき',tags:['明日の1行','改善']},
-{n:8,f:'write',sum:'書き出した形どおりに、中身だけ自分のテーマで書いてもらう。1行目は3案',use:'下書きを作るとき',tags:['下書き','形','1行目']},
-{n:9,f:'write',sum:'出す前に、日付・似すぎ・字数・書かないことを確かめてもらう',use:'出す直前',tags:['出す前','確認','字数']},
-{n:10,f:'numbers',sum:'1日1行の記録と、週1回の見直し。1回うまくいっただけなら「まだ試し中」',use:'続けて、自分に効く形を見つけたいとき',tags:['記録','週1回','振り返り']}
-];
-
-const TOOLS=[
-{id:'t-premium',f:'numbers',price:'有料',title:'Xプレミアム',sum:'長文が出せる。収益化にも必要。投稿ごとの数字もここで見られる',use:'長い投稿を出したい。投稿ごとの数字を見たい。収益化したいとき',tags:['X','有料','数字','長文'],
- body:[{p:'長い文章を1つの投稿で出せるようになる。140字の壁がなくなる。収益化の申し込みにも、これが要る'},{h:'できること',ul:['長文の投稿','投稿ごとの表示数、保存数、プロフィールを見に来た人の数を見る','収益化の申し込み']},{p:'数字を見て直す毎日は、まずここから'},{link:['#numbers','見る数字は3つだけ。数字の見方へ']}]},
-{id:'t-claudecode',f:'daily',price:'有料',title:'Claude Code',sum:'毎日の分析と下書きを任せている。記録をファイルに残せるのが大きい',use:'毎日の数字・分析・下書き・記録を、ファイルに残しながら回したいとき',tags:['Claude Code','有料','毎日','記録'],
- body:[{p:'パソコンの中で動くAI。チャットと違って、ファイルを読んで、書いて、残せる'},{p:'ChatGPTのチャットが「話し相手」なら、こっちは「毎日机に座って仕事をしてくれる人」'},{h:'任せていること',ul:['前の日の投稿の数字を表にする','伸びた投稿と伸びなかった投稿を比べる','次の投稿の下書き','記録をファイルに書き足す']},{p:'決まった時間に動かせるから、毎日の分を忘れない'},{link:['#i/p-daily','毎日回してる流れは、全11項目の依頼文にしてある']}],
- self:'伸びた理由と、出すかどうかは自分で決める'},
-{id:'t-chatgpt',f:'image',price:'有料',title:'ChatGPT',sum:'画像と図解はこっち。文字の入った画像もかなり正確に作ってくれる',use:'比べるイラストや記事の表紙など、目で見るものを作りたいとき',tags:['ChatGPT','画像','図解'],
- body:[{p:'画像と図解の担当。Claude Codeが「文章と分析」の担当なら、こっちは「目で見るもの」の担当'},{h:'作っているもの',ul:['2つを比べるイラスト','記事の表紙','手順の図']},{p:'文字の入った画像もかなり正確。ただ、1文字まちがえることはあるので、出す前に必ず全部読む'},{p:'わしは有料プラン。このサイトの文章の依頼文は、無料のままでも使える'},{link:['#i/p-check','出す前のまちがいさがしの依頼文']}],
- self:'出す前に、画像の文字は全部自分で読む'},
-{id:'t-obsidian',f:'numbers',price:'無料',title:'Obsidian',sum:'記録の置き場所。成績表と改善ノートを全部ここに入れている',use:'成績表や改善ノートを、AIと同じ場所に残したいとき',tags:['Obsidian','無料','記録','メモ'],
- body:[{p:'記録の置き場所。メモのアプリで、書いたものが全部自分のパソコンに残る'},{p:'Claude Codeがここに直接書き込めるので、AIと自分が同じノートを見られる'},{h:'入れているもの',ul:['成績表','改善ノート（伸びた理由、伸びなかった理由）','毎日の日報','投稿の下書き']}]},
-{id:'t-search',f:'find',price:'無料',title:'Xの検索（コマンド）',sum:'「min_faves:1000 since:日付」と入れると、いいね1,000以上の最近の投稿だけが出る',use:'今日まねする、伸びた投稿を探すとき',tags:['X','検索','min_faves','無料'],
- body:[{p:'伸びている投稿だけを探すやり方。検索窓に、言葉と一緒にこれを入れる'},{h:'よく使う形',ul:['min_faves:1000　いいね1,000以上だけ','since:2026-12-15　この日より後だけ','lang:ja　日本語だけ','-filter:replies　返信は外す']},{code:'AI min_faves:1000 since:2026-12-15 lang:ja',cap:'例（日付は3日前に変える）'},{code:'(AI OR ChatGPT OR Claude OR X運用 OR 副業 OR 生成AI) min_faves:1500 since:2026-12-15 lang:ja -filter:replies',cap:'わしが12/17に実際に使った形。言葉を OR でつなぐと、まとめて探せる'},{p:'これで、今日まねする投稿がすぐ見つかる'}]},
-{id:'t-list',f:'find',price:'無料',title:'Xの非公開リスト',sum:'参考にしたい人だけを入れておく。毎朝ここから見る',use:'参考にしたい人の投稿だけを、毎朝まとめて見たいとき',tags:['X','リスト','参考','無料'],
- body:[{p:'参考にしたい人だけを入れておく、自分専用のタイムライン。非公開にしておけば、入れた相手に知られない'},{h:'入れている人',ul:['同じテーマで伸びている人','noteを売っている人','フォロワーは少ないのに100万表示を出している人']},{p:'毎朝ここを上から見るだけで、その日の流れが分かる'}]},
-{id:'t-sheet',f:'numbers',price:'無料',title:'成績表（自分で作る）',sum:'投稿1本を1行。表示数と保存と「試したこと」を書くだけ',use:'何が効いたかを、あとで見返したいとき',tags:['成績表','記録','無料','振り返り'],
- body:[{p:'投稿1本を1行で書く表'},{h:'書く列',ul:['日付と時間','1行目','形（文章／画像／記事）','表示数と保存数','試したこと → 結果']},{p:'1日たって数字が止まってから書く。続けると、自分のアカウントで何が効くかが見えてくる'},{link:['#numbers/n-sheet','コピーしてそのまま使える振り返り表']}]},
-{id:'t-self',f:'mind',price:'',title:'自分の見立て',sum:'伸びた理由だけはAIに任せない。ここまで任せると、全部が同じような投稿になる',use:'AIの分析を読んだあと、伸びた理由を決めるとき',tags:['考え方','伸びた理由','自分の意見'],
- body:[{p:'ほかの7つは全部「道具」。最後に「なぜ伸びたか」を決めるのは自分'},{p:'ここまでAIに任せると、どの投稿も同じような形になって、読む人に飽きられる'},{p:'AIの分析を読んだあと、伸びた理由だけは自分の言葉で決めている'}]}
-];
-
-const GUIDES=[
-{id:'g-1000',f:'mind',ver:'投稿で紹介した',date:'12/19',title:'フォロワー1,000人までの進め方（10ステップ）',sum:'AIにはテーマを出させるだけ。本文と「なぜ伸びたか」は自分で',use:'始めたばかりで、AIに何から頼めばいいか分からないとき',tags:['はじめて','1,000人まで','進め方','考え方'],
- post:P('12/19','10:30','2134098893742784702','何度でも言うけど、フォロワー1,000人までなら'),line:'何度でも言うけど、フォロワー1,000人までなら、AIには投稿のテーマを出させるだけで十分',
- body:[{p:'最初から全部AIに任せる人、本当に多い。でもそれ、あとで差がつく。わしのやり方を全部置いとく'},{steps:[['使うAIは1つでいい','ChatGPTでもClaudeでもOK。無料のままで全然いける','ChatGPTの使い方','t-chatgpt'],['AIに頼むのは「テーマ出し」だけ','「〇〇で悩んでいる人が知りたいことを30個出して」と聞く。ネタ切れ、これで終わり','テーマを30個出してもらう','p-theme'],['30個から、自分が話せるものを3つ選ぶ','自分の体験があるテーマだけ残す'],['本文は自分で書く','自分の意見を、必ず1つ入れる。うまくなくていい。人間くさい方が伸びる','話したメモを投稿の形にする','p-memo'],['伸びている人の投稿は、1行目と並び方だけを見る','文そのものはまねしない','「形」だけ借りて書く','p-shape'],['出した次の日に、数字を見る','見るのは表示数と保存数だけでOK','まず見るのは3つだけ','n-three'],['「なぜ伸びたか」「なぜ伸びなかったか」を自分で1行書く','ここだけは、絶対にAIに聞かない','自分の見立て','t-self'],['その1行は、1本1行の表に残す','未来の自分への置き手紙','振り返り表（コピー用）','n-sheet'],['1週間たったら、表を見返す','自分が伸びる形が、ちゃんと見えてくる','毎日1行ずつ記録し、週1回見直す','d-10'],['1,000人をこえたら、少しずつAIに任せる範囲を広げる','考える力がついてからで、全然遅くない','毎日の運用をまるごと回す','p-daily']]},{p:'AIは本当に便利。でも最初から全部やらせると、なぜ伸びたかを考えなくなる。毎日ちゃんと考えている人との差は、気づいたときには、もうかなり開いてる'}]},
-{id:'n-three',f:'numbers',ver:'わしの記録から',date:'12/19',href:'#numbers/n-three',title:'まず見るのは3つだけ',sum:'表示数・保存・プロフィールを見に来た人。最初はこの3つで十分',use:'数字が多すぎて、どれを見ればいいか分からないとき',tags:['数字','表示数','保存','はじめて']},
-{id:'n-wait',f:'numbers',ver:'わしの記録から',date:'12/19',href:'#numbers/n-wait',title:'決めるのは1日たってから',sum:'出した日の夜は表示1、次の日は38。決めるのは1日たってから',use:'出した日に「伸びなかった」と思ったとき',tags:['数字','1日たってから','画像']},
-{id:'n-judge',f:'numbers',ver:'わしの記録から',date:'12/19',href:'#numbers/n-judge',title:'伸びた・普通・伸びなかったの目安（計算つき）',sum:'いつもの自分の2倍以上で伸びた、半分より下で伸びなかった。自分の数字を入れて計算できる',use:'伸びたかどうかを、感覚じゃなく決めたいとき',tags:['数字','計算','いつもの数字','くらべる']},
-{id:'n-sheet',f:'numbers',ver:'わしの記録から',date:'12/19',href:'#numbers/n-sheet',title:'毎日の振り返り表（コピー用）',sum:'投稿1本を1行。コピーしてそのまま使える振り返り表',use:'毎日の記録を始めるとき',tags:['記録','成績表','振り返り','コピー']},
-{id:'n-ask',f:'numbers',ver:'わしの記録から',date:'12/19',href:'#numbers/n-ask',title:'数字を見たら、次はこれを頼む',sum:'数字を見たあとに使う依頼文への近道',use:'数字を見たけど、次に何をすればいいか分からないとき',tags:['数字','明日の1行']},
-{id:'c-1215-quote',f:'xchange',ver:'コードで確かめた',date:'12/19',href:'#changes/c-1215-quote',title:'「引用」の点数が5→7に（12/15）',sum:'Xのおすすめの点数で「引用された」が1.4倍に。「興味なし」の減点も少し強くなった',use:'引用をどう使うか迷ったとき',tags:['Xの変更','引用','興味なし'],
- post:P('12/19','8:00','2134061157560275243','わしの速報'),line:'【速報】Xで「引用」の点数が1.4倍になったぞ'},
-{id:'c-1216-1218',f:'xchange',ver:'コードで確かめた',date:'12/19',href:'#changes/c-1216-1218',title:'12/16〜12/18の更新は、点数の変化なし',sum:'3回更新があったけど、点数の重みは12/15のまま',use:'最近Xが変わったか知りたいとき',tags:['Xの変更','変化なし']}
-];
-
-const RECIPES=[
-{id:'r-1000',g:'make',title:'フォロワー1,000人までの進め方',target:'始めたばかりで、AIに何を頼めばいいか分からない人',sum:'テーマはAI、本文と伸びた理由は自分。毎日これだけ回す',
- steps:[['p-theme','テーマを30個出してもらう'],['p-memo','自分の意見を話して、投稿の形にしてもらう（中身は自分）'],['p-shape','伸びてる投稿の1行目と並び方だけ借りる'],['n-three','次の日に、表示数と保存だけ見る'],['t-self','なぜ伸びたかを自分で1行書く'],['n-sheet','その1行を、1本1行の表に残す']],
- proof:'12/19 10:30 の投稿で紹介した10ステップを、依頼文とガイドにつないだもの'},
-{id:'r-night',g:'grow',title:'毎晩の振り返り',target:'出しっぱなしで、次に何を変えるか決まらない人',sum:'1日たった数字を表にして、くらべて、明日変える1つだけ決める',
- steps:[['d-2','前の日の数字を表にしてもらう'],['n-judge','いつもの数字とくらべて、伸びた・伸びなかったを決める'],['p-compare','伸びた投稿と伸びなかった投稿をくらべる'],['p-nextline','明日変える1行を1つだけ決める'],['d-10','1日1行の記録に足す']],
- proof:'X記事（12/17）の全11項目のうち、毎晩やる部分だけ取り出した順番'},
-{id:'r-ref',g:'grow',title:'伸びた投稿の形を借りて書く',target:'伸びてる投稿をまねしたいけど、パクリにはしたくない人',sum:'探す → 1行ずつ書き出す → 形どおりに自分の中身で書く → 似すぎてないか確かめる',
- steps:[['t-search','検索で、3日以内の伸びた投稿を探す'],['t-list','非公開リストからも探す'],['d-4','実物を1行ずつ書き出してもらう'],['p-shape','形どおりに、自分の中身で書いてもらう'],['d-9','出す前に、似すぎていないか確かめてもらう']],
- proof:'12/18 8:00 の12投のスレッドは、検索で参考を見つけて、実物を1行ずつ書き出して、その形で書いた'},
-{id:'r-image',g:'make',title:'画像の投稿を出すまで',target:'ChatGPTで画像を作って出したい人',sum:'同じ説明で1枚ずつ頼む → 出す前にまちがいさがし → 直らなければ聞き方を変える',
- steps:[['p-img20','同じ説明で、1枚ずつ頼む'],['p-check','出す前に、文字と向きのまちがいさがし'],['p-fix','直らないときは「どこがダメか、自分で考えて」']],
- proof:'12/18 の1枚イラストと、12/19 の画像20枚で、作る → 出す前に文字を全部読む → まちがいを直す、を実際にやった'},
-{id:'r-article',g:'run',title:'X記事を固定して、引用で連れて行く',target:'長い依頼文やノウハウを、1か所にまとめて見てもらいたい人',sum:'長い依頼文をX記事にして固定 → 記事を引用して「貼って、これを送って」と書く',
- steps:[['p-daily','長い依頼文をX記事にして、固定する'],['p-article','記事を引用して「貼って、これを送って」と書く'],['p-quote','伸びた投稿を引用するときは、一言だけ'],['c-1215-quote','「引用」の点数が上がった話も知っておく']],
- proof:'X記事は表示293・いいね4・保存1。それを引用した投稿は表示107・いいね6（12/19 19:10ごろ）。どちらも、まだ1回ずつ'}
-];
-
-const CHANGES=[
-{id:'c-1215-quote',date:'12/15',dow:'火',status:['on','いまも有効'],title:'「引用」の点数が5→7に（1.4倍）',
- cmp:[['12/14まで',5],['12/15から',7]],
- what:'おすすめの順番を決める点数のうち、「引用された」の重みが5から7に上がった。同じ更新で、「興味なし」を押されたときの減点も −55.72 から −61.8 に強くなった（約1.1倍）',
- src:{label:'Xが公開しているおすすめのコード xai-org/x-algorithm の12/15の更新（613091d）。home-mixer/params/param.rs の QuoteWeight と NotInterestedWeight',url:'https://github.com/xai-org/x-algorithm/commit/613091db2800fe843e3a3957eb3edf44e71215aa'},
- checked:'12/19。いまの公開コードでも、7.0 と −61.8 のまま',
- care:'コードに書いてある数字。本番のXでこのとおりに使われているかは、外からは確かめられない',
- how:'正直、そこまで変わらないと思ってる。伸びた投稿をすぐ自分で引用したことは何回もあるけど、ほとんど伸びなかった。引用するなら、元の投稿に連れて行く1行だけ書いて終わり。「興味なし」の方は、まだ何も変えてない。数字に変化が見えたら、ここに書き足す',
- post:{label:'12/19 8:00 わしの速報',url:X+'2134061157560275243'}},
-{id:'c-1216-1218',date:'12/16〜12/18',dow:'',status:['flat','変化なし'],title:'3回更新。点数の重みは変わってない',
- cmp:null,
- what:'引用・いいね・「興味なし」などの点数の重みは、12/15のまま。足されたのは、最初からオフになっている設定や、中の作りの直し',
- src:{label:'同じ xai-org/x-algorithm の更新（716b683・309040d・706805e）',url:'https://github.com/xai-org/x-algorithm/commits/main'},
- checked:'12/19',
- care:'',
- how:'変えなくていい',
- post:null}
-];
-
-const DOW={'12/17':'木','12/18':'金','12/19':'土'};
-const POSTS=[
-{d:'12/17',t:'8:00',name:'伸びた投稿と伸びなかった投稿をくらべる依頼文',form:'文章',v:27,l:0,u:'2133336368919322899'},
-{d:'12/17',t:'12:10',name:'フォロワー0からやり直す、僕の過去',form:'長文',v:40,l:0,u:'2133399283567067238'},
-{d:'12/17',t:'18:00',name:'下書き10本と参考書10冊',form:'文章',v:52,l:5,u:'2133487384981340620'},
-{d:'12/17',t:'22:04',name:'X記事（固定）：毎日の運用を依頼文1つにした',form:'X記事・保存1',v:293,l:4,u:'2133548848341733684'},
-{d:'12/17',t:'23:00',name:'X記事の引用と画像',form:'引用＋画像',v:39,l:1,u:'2133562873574211670'},
-{d:'12/18',t:'8:00',name:'毎日使っているものの一覧',form:'12投のスレッド',v:38,l:0,u:'2133698757782880684'},
-{d:'12/18',t:'12:10',name:'X記事の引用（フォロワー1,000人までなら）',form:'引用',v:107,l:6,u:'2133761670707351915'},
-{d:'12/18',t:'18:00',name:'1枚イラスト：AIを使う人と使わない人の未来',form:'画像1枚',v:38,l:7,u:'2133849758435581955'},
-{d:'12/18',t:'21:00',name:'AIに書かせるなんて言語道断、と思ってた話',form:'文章',v:13,l:3,u:'2133895051830755625'},
-{d:'12/19',t:'8:00',name:'速報：「引用」の点数が1.4倍に',form:'文章',v:9,l:1,u:'2134061157560275243',mid:1},
-{d:'12/19',t:'10:30',name:'何度でも言うけど、フォロワー1,000人までなら',form:'長文',v:6,l:0,u:'2134098893742784702',mid:1},
-{d:'12/19',t:'12:10',name:'X記事の引用をもう一度',form:'引用',v:3,l:0,u:'2134124058484658455',mid:1},
-{d:'12/19',t:'15:00',name:'ChatGPTに同じまちがいをされた話',form:'文章',v:6,l:0,u:'2134166841224302811',mid:1},
-{d:'12/19',t:'18:00',name:'AIを使っていないと思っている人',form:'画像20枚',v:2,l:0,u:'2134212148666527769',mid:1},
-{d:'12/19',t:'21:00',name:'画像の吹き出しを逆のまま出した失敗',form:'画像1枚',v:null,l:null,u:'',mid:1}
-];
-
-const FOLLOWERS=[['12/17 17:10',1],['12/17 22:40',2],['12/18 19:19',6],['12/19 19:10',8]];
-
-const TRIES=[
-{d:'12/17',what:'初めての投稿4本と、X記事を出して固定',res:'X記事が293で、いちばん見られた',s:'1回目'},
-{d:'12/18',what:'X記事を引用する投稿（フォロワー1,000人までなら）',res:'107。その日のふつうの投稿より上',s:'1回目'},
-{d:'12/18',what:'1枚イラスト（AIを使う人と使わない人の未来）',res:'出した日の夜は1。次の日に38、いいね7。遅れて伸びた。いいねの割合はいちばん高い',s:'1回目'},
-{d:'12/18',what:'12投のスレッド（毎日使っているものの一覧）',res:'38',s:'1回目'},
-{d:'12/19',what:'1本ずつ自分の意見を入れて6本。Xの変更の速報も初めて出した',res:'まだ途中。土曜でフォロワー8人なので、次の日の夜に1日たった数字で見る',s:'途中'},
-{d:'12/19',what:'画像20枚の投稿',res:'まだ途中',s:'途中'}
-];
-
-const NEWS=[['#catalog','依頼文・部品・道具・ガイドを全部しぼれるカタログ','12/19'],['#finder','やりたいことから探す・組み合わせの手順5つ','12/19'],['#studio','依頼文を自分用にする画面','12/19'],['#changes/c-1215-quote','Xの変更：「引用」の点数が5→7に','12/15の更新'],['#log','わしの運用記録（12月）','12/19']];
-/*DATA-END*/
-
-/* ---------- 中身をそろえる ---------- */
-const DCH=DAILY.split(/\n\n(?=\d+\. )/);
-const PART_ITEMS=PARTS.map(m=>{
-  const ch=DCH[m.n];
-  const title=ch.split('\n')[0].replace(/^\d+\. /,'');
-  return {id:'d-'+m.n,kind:'part',f:m.f,n:m.n,ver:'そのまま投稿した',date:'12/17',title,sum:m.sum,use:m.use,
-    how:'X記事の全11項目から、この項目だけを取り出した。毎日ぜんぶ回すのが重いときは、必要な項目だけ使えばいい',
-    tools:[{k:'gpt',n:'無料でOK'},{k:'claude',n:'無料でOK'},{k:'code',n:'有料プラン。記録をファイルに残せる'}],
-    prompt:`あなたは、私のXアカウントの運用担当です。\n今日は、次の項目だけをやってください。終わったら止まってください。\nただし、伸びた理由と、投稿するかどうかは、最後に必ず私が決めます。\n\n${ch}`,
-    fixes:[['ほかの項目まで、いっぺんにやろうとする','「この項目だけやって。終わったら止まって」ともう一度送る'],['前の項目の結果がない','前の項目の結果（運用メモや数字の表）を、いっしょに貼ってから頼む']],
-    self:'伸びた理由と、出すかどうかは、最後に自分で決める（依頼文にも書いてある）',
-    post:ARTICLE,tags:['全11項目',...m.tags]};
-});
-const ITEMS=[
-  ...PROMPTS.map(p=>({kind:'prompt',free:p.tools.some(t=>t.k!=='code'&&/無料/.test(t.n)),...p})),
-  ...PART_ITEMS.map(p=>({...p,free:true})),
-  ...TOOLS.map(t=>({kind:'tool',ver:'投稿で紹介した',date:'12/18',post:THREAD,free:t.price!=='有料',...t})),
-  ...GUIDES.map(g=>({kind:'guide',free:true,...g}))
-];
-const IMAP=Object.fromEntries(ITEMS.map(it=>[it.id,it]));
-const FMAP=Object.fromEntries(FIELDS.map(f=>[f.k,f]));
-const GMAP=Object.fromEntries(GROUPS.map(g=>[g.k,g]));
-const RMAP=Object.fromEntries(RECIPES.map(r=>[r.id,r]));
-const POSTMAP=Object.fromEntries(POSTS.filter(p=>p.u).map(p=>[p.u,p]));
-
-
-const KLAB={prompt:'依頼文',part:'依頼文の部品',tool:'道具',guide:'ガイド'};
-const KS=[['all','すべて'],['prompt','依頼文'],['part','全11項目の部品'],['tool','道具'],['guide','ガイド']];
-const href=it=>it.href||('#i/'+it.id);
-const tlabs=it=>(it.tools||[]).map(t=>`<span class="tl${/無料/.test(t.n)?' free':''}">${esc(TOOL[t.k])}${/無料/.test(t.n)?' 無料':''}</span>`).join('');
-const priceLab=it=>it.kind==='tool'?`<span class="tl${it.price==='有料'?'':' free'}">${esc(it.price||'')}</span>`:'';
-const card=it=>`<a class="card" href="${href(it)}"><div class="lab"><b>${esc(it.kind==='part'?'部品 '+it.n:KLAB[it.kind])}</b><span>・${esc((FMAP[it.f]||{}).name||'')}</span></div><h3>${esc(it.title)}</h3><p>${esc(it.sum||'')}</p><div class="ft">${tlabs(it)}${priceLab(it)}<span class="go">開く →</span></div></a>`;
-
-let tt;
-const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,1800)};
-const copy=async(txt,btn)=>{
-  let ok=false;
-  try{await navigator.clipboard.writeText(txt);ok=true}catch(e){
-    const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
-    try{ok=document.execCommand('copy')}catch(_){}ta.remove()}
-  if(ok){toast('コピーしました。ChatGPTやClaudeに貼ってください');if(btn){const o=btn.textContent;btn.textContent='コピーしました';btn.classList.add('ok');setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok')},1800)}}
-  else toast('コピーできませんでした。長押しで選んでコピーしてください');
+const words=['メール返しで/午前が終わった','調べものだけで/1日がつぶれた','ネタ切れで/投稿をやめた','伸びない理由が/分からない','資料作りで/毎晩残業した','調像を待つ間に/旬が過ぎた','議事録で/夜まで残った','積んだ本を/読めなかった','海外の機会に/気づけない','苦手な作業に/すり減った','副業が3か月で/止まった','同じミスで/何度も謝った','夜、ひとりで/悩みを抱えた','1本に2時間で/続かない','ひとりで考えて/手が止まった','外注費で/利益が消えた','仕事が増えて/疲れ切った','勘で決めて/外し続けた','作業だけで/1年が終わった','去年と同じで/取り残された'];
+const page='<path class="f" d="M38 8h24v26H38z"/><path d="M42 14h16M42 19h16M42 24h10"/>',cal='<path class="f" d="M34 10h32v23H34z"/><path d="M34 16h32M42 7v5M58 7v5M42 16v17M50 16v17M58 16v17M34 24h32"/>',moon='<path class="f" d="M72 6a8 8 0 1 0 7 12 7 7 0 0 1-7-12z"/>',lap='<path class="f" d="M38 14h24v15H38z"/><path d="M33 33h34"/>',pile='<path class="f" d="M34 28h32v5H34zM37 22h28v6H37zM33 16h30v6H33zM38 10h26v6H38z"/>';
+const art=['<circle class="f" cx="42" cy="20" r="12"/><path d="M42 12v8l5 3"/><path class="f" d="M58 18h18v13H58z"/><path d="M58 18l9 7 9-7"/>','<circle class="f" cx="47" cy="18" r="10"/><path d="M54 25l9 9M42 18h10M42 14h10M42 22h6"/>','<path class="f" d="M32 8h36v25H32z"/><path d="M37 14v8"/><path d="M50 27h13"/>','<path class="f" d="M30 8h40v26H30z"/><path d="M35 23l8-1 8 1 8-1 7 1"/><path d="M48 13a3 3 0 1 1 3 4"/>',lap+moon,'<path class="f" d="M34 8h32v26H34z"/><path d="M34 29l10-10 8 8 5-5 9 8"/><circle cx="57" cy="15" r="3"/>',page+moon,pile,'<circle class="f" cx="50" cy="21" r="13"/><path d="M37 21h26M50 8c-8 8-8 18 0 26M50 8c8 8 8 18 0 26"/>','<path class="f" d="M32 9h36v24H32z"/><path d="M32 17h36M32 25h36M44 9v24M56 9v24"/>',cal,'<path class="f" d="M50 7l15 26H35z"/><path d="M50 16v8M50 28v.5"/>','<path class="f" d="M30 22h40v10H30z"/><path class="f" d="M34 16h12v6H34z"/>'+moon,'<path class="f" d="M42 7h16M42 35h16M44 7c0 8 12 10 12 14s-12 6-12 14M56 7c0 8-12 10-12 14s12 6 12 14"/>',page+'<path class="f" d="M70 12l4 4-12 13-5 1 1-5z"/>','<path class="f" d="M34 14h32v18H34z"/><path class="f" d="M54 20h12v7H54z"/><path d="M34 14l22-6v6"/>','<g transform="translate(-13)">'+pile+'</g><g transform="translate(16)">'+pile+'</g>','<circle class="f" cx="48" cy="21" r="13"/><circle cx="48" cy="21" r="8"/><circle class="d" cx="48" cy="21" r="2"/><path d="M62 31l12-8M70 22l4 1-1 4"/>',cal+'<path d="M36 26l4 4M44 26l4 4M52 26l4 4"/>','<circle class="d" cx="34" cy="14" r="3"/><path d="M34 18v9M34 27l-3 7M34 27l3 7"/><circle class="f" cx="56" cy="14" r="3"/><path d="M56 18v9M56 27l-3 7M56 27l3 7"/><circle class="f" cx="68" cy="14" r="3"/><path d="M68 18v9M68 27l-3 7M68 27l3 7"/>'];
+const no=i=>String(i+1).padStart(2,'0');
+/* 小さな映像。640×400の舞台の上で、f(秒) を呼ぶとその瞬間の絵になる */
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,out=x=>1-Math.pow(1-x,4),lim=x=>Math.max(0,Math.min(1,x));
+const at=(t,a,b,f=ease)=>f(lim((t-a)/(b-a)));
+const key=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0])return k[i-1][1]+(k[i][1]-k[i-1][1])*at(t,k[i-1][0],k[i][0]);return k.at(-1)[1]};
+const mix=(a,b,m)=>a+(b-a)*m,nn=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+const put=(e,x,y,z=0,o=1,ex='')=>{e.style.transform=`translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) ${ex}`;e.style.opacity=o.toFixed(3);e.style.visibility=o<.004?'hidden':'visible'};
+const bars=(...w)=>w.map(x=>`<u style="width:${x}%"></u>`).join('');
+const spin=(w,rx,ry,z=0,y=0)=>w.style.transform=`translate3d(0,${y}px,${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+const F={
+twenty:{d:9,p:7,make(A,w){
+  const T=[['6:30','AIなんて使わない'],['6:35','顔で開くスマホ'],['6:40','天気予報を見る'],['7:00','迷惑メールなし'],['7:30','地図で出勤'],['8:00','Xを開く'],['8:20','次の動画'],['9:00','仕事でも使わない'],['9:30','次の言葉が出る'],['10:00','英語を訳す'],['12:00','昼に通販'],['13:00','不正利用の確認'],['15:00','チャットで質問'],['18:00','声で調べる'],['18:30','夕焼けを撮る'],['19:00','気になる広告'],['20:00','掃除が終わってる'],['21:00','いつもの曲'],['22:00','寝る前の調べもの'],['23:00','今日も使わなかった']];
+  const c=T.map(([h,s],i)=>{const x=84+i*7%22,y=24+i*5%8;return A('fr',`<b>${h}</b><svg viewBox="0 0 120 58"><path d="M4 ${50-i%3*2}h112M${i%2?14:96} 8h${i%2?20:14}v16h-${i%2?20:14}z"/><path class="w" d="M22 58c0-16 7-21 18-21s18 5 18 21z"/><circle class="w" cx="40" cy="24" r="14"/><path class="w" d="M${x-12} 58c0-13 4-19 12-19s12 6 12 19z"/><circle class="w" cx="${x}" cy="${y+4}" r="11"/><text x="${x}" y="${y+7.5}">AI</text></svg><p>${s}</p>`)});
+  return t=>{const g=at(t,4,5.8);spin(w,mix(-11,0,g),0,mix(210,0,g));
+    c.forEach((e,i)=>{const inn=at(t,i*.03,.8+i*.03,out),m=at(t,3.9+i*.045,5.2+i*.045);let a=(i*18-Math.min(t,5)*26)%360;if(a>180)a-=360;if(a<-180)a+=360;const r=a*Math.PI/180,R=440;
+      put(e,mix(Math.sin(r)*R,(i%5-2)*118,m),mix((1-inn)*200,((i/5|0)-1.5)*95,m),mix(Math.cos(r)*R-440,0,m),inn*mix(Math.cos(r)>-.1?1:0,1,m),`rotateY(${a*(1-m)}deg) scale(${mix(1.12,.68,m)})`)})}}},
+typo:{d:8.4,p:4.5,make(A,w){
+  const s=A('pp','',610,370),c=words.slice(0,12).map((x,i)=>A('cell',`<svg viewBox="0 0 100 42">${art[i]}</svg><small>${no(i)}</small><p>${x.replace('/','<br>')}</p>`,138,112)),
+    L=A('lens2','<span class="r">調</span><span class="n">画</span>像',176,176),r=L.querySelector('.r'),n=L.querySelector('.n');
+  return t=>{const inn=at(t,0,1,out),k=(t-.9)/.19,z=at(t,3.3,3.8,out)*(1-at(t,6.5,6.9)),fx=at(t,4.9,5.3);
+    spin(w,key(t,[[0,24],[1.4,10],[3.6,4]]),key(t,[[0,-34],[1.6,-13],[3.6,-5],[8,3]]),(1-inn)*-500-20);
+    put(s,0,0,0,inn);c.forEach((e,i)=>{const on=k>=0&&(k|0)==i&&i<12,b=i==5&&k>5&&t<6.8;put(e,(i%4-1.5)*147,((i/4|0)-1)*120,8+(on?46:0)+(b?26:0),inn*(z&&i!=5?1-.72*z:1));e.classList.toggle('read',on);e.classList.toggle('bad',b)});
+    c[5].lastChild.innerHTML=(fx>.5?'画像':'調像')+'を待つ間に<br>旬が過ぎた';
+    put(L,96,-14,150,z,`scale(${.7+.3*z})`);r.style.opacity=1-fx;n.style.opacity=fx}}},
+again:{d:8.4,p:5.6,make(A,w){
+  const c=A('pp ttl','丸を、3つ描いて',320,250),o=nn(4,()=>A('ball','',60,60)),b=nn(3,i=>A('pill sm','直して')),x=nn(3,()=>A('ng','まだ4つ')),
+    R=[['頼んだこと','丸を3つ'],['できたもの','丸が4つ'],['ちがい','1つ多い']].map(([a,d],i)=>A('rowx'+(i==2?' hot':''),`<i>${a}</i>${d}`,268,58)),k=A('okk','直った');
+  return t=>{const m=at(t,3.5,4.3),inn=at(t,0,.8,out),q=[.9,1.75,2.6],sh=q.reduce((s,a)=>s+(t>a&&t<a+.4?Math.sin((t-a)*48)*9*(1-(t-a)/.4):0),0),cx=mix(-70,-138,m)+sh,f=at(t,5.7,6.5,v=>v*v),d=at(t,6.4,6.9);
+    spin(w,5,key(t,[[0,-26],[1,-9],[3.4,-9],[4.4,9],[8,4]]),mix(0,-70,m));
+    put(c,cx,0,0,inn);c.classList.toggle('hot',d>.5);o.forEach((e,i)=>{const s=i==3;put(e,cx+mix((i-1.5)*68,(i-1)*78,s?0:d),30+(s?f*260:0),26+(s?at(t,5.1,5.5)*50:0),inn*(s?1-f:1));e.classList.toggle('bad',s&&t>5.1)});
+    b.forEach((e,i)=>put(e,200,-96+i*74,40,at(t,q[i]-.15,q[i]+.1,out)*(1-m),`scale(${1.25-.25*at(t,q[i]-.15,q[i]+.15,out)})`));x.forEach((e,i)=>put(e,cx+104,-98,60,(t>q[i]+.35&&t<(q[i+1]||3.6)-.1)?1:0));
+    R.forEach((e,i)=>{const v=at(t,3.9+i*.4,4.5+i*.4,out);put(e,160+(1-v)*120,-72+i*72,40,v)});put(k,cx+116,-100,60,d,`scale(${.6+.4*d})`)}}},
+search:{d:7.6,p:5.6,make(A,w,cam){
+  const P=nn(24,i=>A('pp mini',`${bars(80,60)}<em>♥ ${[12,48,7,96,31,204,5,66][i%8]}</em>`,140,88)),W=[8,14,3],top=[['1,240'],['3,860'],['2,015']],q='AI min_faves:1000 since:'+ago,s=A('find','<span></span><i></i>',540,60),tx=s.firstChild;
+  return t=>{const inn=at(t,0,1,out),h=at(t,3,4),n=Math.round(lim((t-.7)/2)*q.length);tx.textContent=q.slice(0,n);s.classList.toggle('go',t>2.9);
+    spin(w,key(t,[[0,20],[3,14],[4.2,0]]),key(t,[[0,-30],[3,-16],[4.2,0],[7,3]]));
+    P.forEach((e,i)=>{const k=W.indexOf(i),x=(i%6-2.5)*150,y=(i/6|0)*98-70;if(k<0)put(e,x,y+h*h*120,-120-h*500,inn*(1-h)*.92);else{const m=at(t,3.3+k*.12,4.5+k*.12);put(e,mix(x,(k-1)*200,m),mix(y,66,m),mix(-120,70,m),inn,`scale(${mix(1,1.22,m)})`);e.classList.toggle('hot',m>.6);e.lastChild.textContent='♥ '+(m>.3?Math.round(+top[k][0].replace(',','')*at(t,3.7+k*.12,4.9+k*.12,out)).toLocaleString('ja-JP'):[12,48,7,96,31,204,5,66][i%8])}});
+    s.style.opacity=inn;s.style.transform=`translate(-50%,-50%) translate3d(0,${mix(-104,-122,h)}px,${mix(70,20,h)}px)`}}},
+dissect:{d:8,p:5.6,make(A,w){
+  const L=['3か月、伸びなかった。','100本くらべて、気づいた。','','足りないのは、1行目。'],N=['1行目｜悩み','2行目｜数字','空ける','最後｜答えを残す'],W=[210,240,0,215],
+    c=A('pp','',330,300),r=A('pp gh','',270,300),l=L.map(x=>A('ln2',x,290,48)),g=W.map(v=>A('sk'+(v?'':' gap'),'',v||230,v?20:34)),n=N.map(x=>A('nm',x,240,26));
+  return t=>{const inn=at(t,0,.9,out);spin(w,4,key(t,[[0,28],[1.2,14],[3,-14],[6,-5],[8,0]]),-60);
+    put(c,-150,0,0,inn);put(r,172,0,-10,at(t,1.6,2.4));
+    l.forEach((e,i)=>{const y=(i-1.5)*66,u=at(t,1.3+i*.75,1.9+i*.75)*(1-at(t,2.3+i*.75,2.9+i*.75));put(e,-150,y,8+u*90,inn);e.classList.toggle('hot',u>.4&&!!L[i]);const m=at(t,1.7+i*.75,2.5+i*.75);put(g[i],mix(-150,52+(W[i]||230)/2,m),y-10,mix(20,24,m),m);put(n[i],172,y+17,26,at(t,2.2+i*.75,2.7+i*.75))})}}},
+thirty:{d:8,p:5.8,make(A,w){
+  const H=['悩み','失敗','数字','道具','くらべる'].map(x=>A('hd',x,112,26)),pick={7:'会議で3回言った「あとで」',13:'朝30分で消えたメール',21:'AIに任せてよかった仕事'},ks=Object.keys(pick).map(Number),
+    S=nn(30,i=>A('slip',bars(58+i*17%34),110,40)),B=ks.map(k=>A('pp pickd',pick[k],400,70));
+  return t=>{const f=at(t,4,4.8);spin(w,mix(10,0,f),key(t,[[0,-20],[2.5,8],[4.4,0]]));
+    H.forEach((e,i)=>put(e,(i-2)*121,-166,10,at(t,.2+i*.08,.8+i*.08)*(1-f*.8)));
+    S.forEach((e,i)=>{const m=at(t,.5+i*.075,1.25+i*.075,out);put(e,mix(0,(i%5-2)*121,m),mix(60,((i/5|0)-2.5)*54+16,m),mix(420,0,m)-f*160,lim(m*3)*(1-f*.9),`rotateZ(${(1-m)*(i%2?40:-40)}deg)`);e.classList.toggle('hot',ks.includes(i)&&t>3.5)});
+    B.forEach((e,i)=>{const m=at(t,4.1+i*.25,5+i*.25,out),k=ks[i];put(e,mix((k%5-2)*121,0,m),mix(((k/5|0)-2.5)*54+16,(i-1)*90+6,m),mix(0,110,m),m,`scale(${mix(.3,1,m)})`)})}}},
+talk:{d:8.2,p:6.4,make(A,w){
+  const L=['定時で、帰りたかった。','議事録を、AIに渡した。','3分で終わって、笑った。'],v=nn(45,()=>A('wv','',6,150)),tm=A('tmr','0:00'),c=A('pp','',430,270),l=L.map(x=>A('say',x,370,58)),h=A('hd','下書き',200,26);
+  return t=>{const m=at(t,4.2,5);spin(w,3,key(t,[[0,-16],[4,12],[5.4,-6],[8,2]]));
+    v.forEach((e,i)=>{const a=(Math.abs(Math.sin(t*5.2+i*.55))*.55+Math.abs(Math.sin(t*3.1+i*1.7))*.45)*(1-Math.abs(i-22)/27);put(e,(i-22)*13,112,0,at(t,0,.5)*(1-m),`scaleY(${(.06+a*.94*(1-m)).toFixed(3)})`)});
+    const s=Math.round(lim((t-.2)/3.9)*60);tm.textContent=s>59?'1:00':'0:'+String(s).padStart(2,'0');put(tm,0,-160,0,at(t,0,.5)*(1-m));
+    put(c,0,8,0,m);put(h,-85,-98,20,at(t,4.8,5.3));l.forEach((e,i)=>{const a=.7+i*1.1,u=at(t,a,a+.8,out),k=at(t,4.3+i*.14,5.3+i*.14);put(e,mix([-105,100,-20][i],0,k),mix(mix(112,[-88,-32,24][i],u),-44+i*66,k),mix(60+u*40,24,k),u);e.classList.toggle('flat',k>.8)})}}},
+mold:{d:8,p:6.2,make(A,w){
+  const W=[244,180,0,236],Y=[-72,-22,28,68],L=['朝の30分が、消えてた。','原因は、メール。','','下書きを、AIに頼んだ。'],a=A('pp gh','',276,250),b=A('pp','',290,250),ha=A('hd','伸びた投稿',240,26),hb=A('hd','自分の投稿',240,26),
+    g=W.map(v=>A('sk','',v||1,24)),o=W.map(v=>A('ol','',v||1,34)),x=L.map(s=>A('tx',s,260,34));
+  return t=>{const inn=at(t,0,.9,out);spin(w,5,key(t,[[0,24],[1.3,14],[3.8,-14],[8,-3]]),-56);put(a,-156,14,0,inn);put(b,156,14,0,at(t,1.8,2.6));put(ha,-164,-142,0,inn);put(hb,146,-142,0,at(t,1.9,2.6));
+    W.forEach((v,i)=>{const s=v?1:0,lx=-156-120+v/2,rx=156-128+v/2,up=at(t,1+i*.1,1.6+i*.1),m=at(t,2+i*.16,3.4+i*.16);put(g[i],lx,Y[i]+14,8,inn*s);put(o[i],mix(lx,rx,m),Y[i]+14,14+up*120*(1-at(t,3.4+i*.16,3.9+i*.16)),up*s*(1-at(t,6,6.6)*.75));put(x[i],156+4,Y[i]+14,20,at(t,4.3+i*.4,4.9+i*.4)*s,`translateX(${(1-at(t,4.3+i*.4,4.9+i*.4,out))*-24}px)`)})}}},
+profile:{d:8.4,p:3.6,make(A,w){
+  const c=A('pp prof','<i></i><u style="width:34%"></u><u style="width:22%"></u>',500,290),a=A('bio','AIとか、いろいろ発信してます。',440,44),n=A('bio new','毎日のX運用を、AIで回す方法。',440,44),l=A('rl','',130,5),e=A('gaze','',86,86),q=A('pill sm','ここで止まった'),u=A('sub2',bars(86,64),440,60);
+  return t=>{const inn=at(t,0,.9,out),x=key(t,[[0,-190],[.8,-190],[1.5,-150],[2.5,-14],[4.6,-14],[5.6,-190],[7,170]]),m=at(t,4.5,5.2),st=at(t,2.5,2.8)*(1-at(t,4.3,4.7));spin(w,6,key(t,[[0,-30],[1.2,-11],[4.6,8],[8,2]]));
+    put(c,0,0,0,inn);put(a,0,26,14,inn*(1-m),`rotateX(${m*80}deg)`);put(n,0,26,16,m,`rotateX(${(m-1)*80}deg)`);put(l,-14,50,18,st,`scaleX(${st})`);put(u,0,92,10,inn);put(e,x,26,60,inn*(1-at(t,7.1,7.5)),`scale(${1+st*.14})`);e.classList.toggle('stop',st>.5);put(q,-14,-54,90,st,`scale(${.8+.2*st})`)}}},
+quote:{d:8,p:5.8,make(A,w){
+  const c=A('pp','',520,330),o=A('pp gh org',`<i></i>${bars(70,88,52)}<em>伸びた投稿</em>`,450,150),L=['この話、続きがあります。','いちばん聞かれたのは、ここ。','3行目だけ、読んでほしい。'].map(x=>A('rol',x,450,56));
+  return t=>{const inn=at(t,0,.9,out),p=key(t,[[1,0],[1.6,0],[2.3,1],[3,1],[3.7,2],[4.4,2],[5.1,1]]),d=at(t,5.1,5.5);spin(w,6,key(t,[[0,26],[1.2,12],[5,-10],[8,-3]]));put(c,0,0,0,inn);put(o,0,70,14+d*20,inn);
+    L.forEach((e,i)=>{const k=i-p,a=Math.abs(k);put(e,0,-88+k*50,30-a*40+(i==1?d*26:0),inn*Math.max(0,1-a*.78)*(1-d*(i==1?0:1)),`rotateX(${-k*44}deg)`);e.classList.toggle('hot',i==1&&d>.5)})}}},
+compare:{d:7.8,p:5.8,make(A,w){
+  const X=['AIの話','21時に投稿','3行で書いた'],a=X.map(x=>A('pp tag2',x,200,58)),b=X.map(x=>A('pp tag2 gy',x,200,58)),h=[A('hd','伸びた1本',220,28),A('hd','伸びなかった1本',220,28)],f=nn(3,()=>A('ring','',90,90)),
+    y=[A('pp tag2 hot','結果が、見える',250,76),A('pp tag2 gy','何の話か、不明',250,76)],m=A('hd cen','1行目の差が、残る',400,30);
+  return t=>{const inn=at(t,0,.9,out),z=at(t,4.7,5.5,out);spin(w,key(t,[[0,18],[1.2,7],[5,0]]),key(t,[[0,-28],[1.4,-9],[4.4,9],[6,0]]));
+    h.forEach((e,i)=>put(e,(i?1:-1)*mix(166,160,z),mix(-160,-70,z),20,inn));X.forEach((_,i)=>{const k=at(t,1.5+i*.75,2.1+i*.75,x=>x*x*x),g=at(t,2.1+i*.75,2.35+i*.75),yy=-92+i*76;put(a[i],mix(-166,-20,k),yy,10+k*60,inn*(1-g));put(b[i],mix(166,20,k),yy,10+k*60,inn*(1-g));put(f[i],0,yy,80,g*(1-at(t,2.35+i*.75,2.9+i*.75)),`scale(${.4+at(t,2.1+i*.75,2.9+i*.75,out)*1.3})`)});
+    y.forEach((e,i)=>put(e,(i?1:-1)*mix(166,160,z),mix(136,6,z),mix(10,30,z),inn,`scale(${mix(.84,1.04,z)})`));put(m,0,112,40,at(t,5.4,6))}}},
+one:{d:7.8,p:6,make(A,w){
+  const N=['1行目','投稿の時間','長さ','画像'],c=A('pp','',440,330),r=N.map(x=>A('sw',x+'<s><b></b></s>',380,62)),k=r.map(e=>e.lastChild),u=A('cur','',40,40),p=A('pill','変えるのは、1つだけ');
+  return t=>{const inn=at(t,0,.9,out),a=at(t,1.5,1.85),b=at(t,3,3.25)*(1-at(t,3.45,3.8)),sh=t>3.45&&t<4?Math.sin((t-3.45)*46)*8*(1-(t-3.45)/.55):0,l=at(t,4.4,5.1);spin(w,6,key(t,[[0,28],[1.3,12],[4,-9],[8,-2]]));put(c,0,0,0,inn);
+    r.forEach((e,i)=>{put(e,i==1?sh:0,(i-1.5)*76,12+(i?-l*10:l*70),inn*(i?1-l*.68:1),i?'':`scale(${1+l*.08})`);const v=i==0?a:i==1?b:0;k[i].classList.toggle('on',v>.5);k[i].firstChild.style.transform=`translateX(${v*30}px)`});
+    put(u,key(t,[[.7,250],[1.4,160],[2.2,160],[2.9,160],[4,250]]),key(t,[[.7,130],[1.4,-100],[2.2,-100],[2.9,-24],[4,120]]),90,at(t,.5,.9)*(1-at(t,3.7,4)),`scale(${1-.25*(Math.max(at(t,1.4,1.5)*(1-at(t,1.6,1.8)),at(t,2.9,3)*(1-at(t,3.1,3.3))))})`);put(p,0,132,130,at(t,5,5.6,out),`scale(${.8+.2*at(t,5,5.6,out)})`)}}},
+record:{d:8.8,p:6.8,make(A,w){
+  const N=['1行目に数字（1回目）','朝7時に出した','1行目に数字（2回目）','長さを半分にした','質問で終えた','1行目に数字（3回目）','引用を1本した'],G=[0,1,0,1,1,0,1],V=[92,44,84,36,52,78,40],r=N.map((x,i)=>A('rec',`<i>${'月火水木金土日'[i]}</i>${x}<u></u>`,400,46)),h=[A('hd cen','効いていそう',240,30),A('hd cen','まだ試し中',240,30)];
+  return t=>{const m=at(t,4.4,5.6),s=[0,0];spin(w,mix(12,3,m),key(t,[[0,-26],[1.2,-13],[4.4,-6],[5.8,0]]),mix(0,-30,m));h.forEach((e,i)=>put(e,i?155:-155,-140,10,at(t,5.1,5.7)));
+    r.forEach((e,i)=>{const v=at(t,.2+i*.48,.8+i*.48,out),g=G[i],j=s[g]++,k=at(t,4.4+i*.07,5.5+i*.07);put(e,mix((1-v)*160,g?155:-155,k),mix((i-3)*52,-82+j*62,k),mix((1-v)*120,g?0:40,k),v*(g?1-.3*k:1),`scale(${mix(1.1,.74,k)})`);e.lastChild.style.width=V[i]*at(t,.5+i*.48,1.2+i*.48,out)*.34+'%';e.classList.toggle('hot',!g&&k>.7)})}}},
+loop:{d:10,p:4.4,make(A,w){
+  const N=['運用メモ','数字の表','参考さがし','1行ずつ分解','自分の見立て','当たりと外れ','変える1つ','下書き','出す前の確認','毎日の記録','進め方'],o=A('orb','<svg viewBox="0 0 560 300"><ellipse class="a" cx="280" cy="150" rx="250" ry="122"/><path class="b" d="M280 28A250 122 0 0 1 280 272A250 122 0 0 1 280 28" pathLength="100"/></svg>',560,300),b=o.querySelector('.b'),
+    c=N.map((_,i)=>A('nd',i+1,50,50)),l=N.map((x,i)=>A('ctr',`<small>${i+1}</small>${x}`,360,90));
+  return t=>{const inn=at(t,0,.9,out),p=Math.max(0,(t-.8)/.75);spin(w,key(t,[[0,34],[1.5,14],[9,4]]),key(t,[[0,-22],[5,10],[10,-6]]));put(o,0,0,0,inn);b.style.strokeDasharray=`${Math.min(100,Math.max(0,p-.5)/11*100)} 100`;
+    c.forEach((e,i)=>{const a=i/11*6.283-1.5708,on=(p|0)==i&&p>0,z=Math.sin(a);put(e,Math.cos(a)*250,z*122,30+(on?50:0),inn,`scale(${(on?1.3:.95)+z*.12})`);e.classList.toggle('hot',p>=i&&p>0)});
+    l.forEach((e,i)=>{const k=p-i;put(e,0,(i==10&&k>1?0:mix(26,0,at(k,0,.3,out))-at(k,.8,1)*20),60,t<.8?0:at(k,0,.25)*(i==10?1:1-at(k,.8,1)))})}}},
+memo:{d:8.8,p:8.1,make(A,w){
+  const Q=['何の人？','誰に読んでほしい？','口調は？','1日に何本？','書かないことは？'],R=[['テーマ','AIで時短'],['読む人','忙しい会社員'],['口調','くだけた話し方'],['本数','1日3本'],['書かない','人の悪口']],c=A('pp','<h6>運用メモ</h6>',300,340),q=Q.map(x=>A('pill sm',x)),k=R.map(x=>A('lb2',x[0],80,24)),v=R.map(x=>A('vl',x[1],168,40));
+  return t=>{const inn=at(t,0,.9,out);spin(w,5,key(t,[[0,-30],[1.2,-16],[7,8],[8.6,0]]));const go=at(t,7,7.8)*-144;put(c,144+go,0,0,inn);
+    R.forEach((_,i)=>{const s=.7+i*1.25,y=-78+i*56,a=at(t,s,s+.35,out)*(1-at(t,s+1.05,s+1.25)),g=at(t,s+.35,s+.6,out),m=at(t,s+.6,s+1.2);put(q[i],-166,-46+(1-at(t,s,s+.35,out))*30,40,a);put(k[i],50+go,y,10,inn*.9);put(v[i],mix(-150,200,m)+go,mix(20,y,m),mix(60,20,m)+Math.sin(m*3.14)*90,g);v[i].classList.toggle('flat',m>.9)})}}},
+ask:{d:8.2,p:2.2,make(A,w){
+  const Q=['誰に読んでほしい？','いちばん見られた投稿は？','その1行目は？','伸びなかった投稿は？'],n=Q.length,c=[...Q.map((x,i)=>A('pp qa',`<small>質問 ${i+1}</small>${x}`,430,200)),A('pp qa fin','<small>答えから決まった</small>明日変える、この1行',430,200)];
+  return t=>{const p=nn(n,i=>at(t,1.5+i*1.35,2.2+i*1.35)).reduce((a,b)=>a+b,0);spin(w,5,key(t,[[0,-26],[1.2,-13],[7,6]]),0,26);
+    c.forEach((e,i)=>{const k=i-p,inn=at(t,.1+(n-i)*.08,.9+(n-i)*.08,out);if(k<0)put(e,k*560,k*-60,60,1+k,`rotateZ(${k*16}deg) rotateY(${k*-30}deg)`);else put(e,0,-k*30-(1-inn)*160,-k*95,inn*Math.max(0,1-k*.16),'')})}}}
 };
-const copySrc=k=>k==='sheet'?$('#sheetTxt').textContent:k==='hero'?IMAP['p-theme'].prompt:(IMAP[k]||{}).prompt||'';
-document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){e.preventDefault();copy(copySrc(b.dataset.copy),b)}});
+const live=new Set();let film0=null;
+const freeze=v=>{still=v;for(const f of live){f.t=v?F[f.id].p:0;f.draw(f.t)}};
+const mount=(box,id)=>{
+  const d=F[id],cam=document.createElement('div'),w=document.createElement('div');cam.className='cm';w.className='wd';cam.append(w);box.append(cam);
+  const A=(c,h='',W,H)=>{const e=document.createElement('div');e.className='q '+c;e.innerHTML=h;if(W)e.style.width=W+'px';if(H)e.style.height=H+'px';w.append(e);return e};
+  const draw=d.make(A,w,cam),f={t:0,id,d:d.d,on:false,box,draw(t){draw(t);cam.style.opacity=still?1:Math.min(at(t,0,.3),1-at(t,d.d-.45,d.d))}};
+  const fit=()=>{const s=Math.max(box.clientWidth/640,box.clientHeight/400);cam.style.transform=`translate(-50%,-50%) scale(${Math.min(s,box.clientHeight/400*1.04)})`};
+  f.ro=new ResizeObserver(fit);f.ro.observe(box);f.io=new IntersectionObserver(e=>{f.on=e.at(-1).isIntersecting;cam.style.display=f.on?'':'none'},{rootMargin:'60px'});f.io.observe(box);
+  f.end=()=>{f.ro.disconnect();f.io.disconnect();live.delete(f);cam.remove()};fit();f.t=still?d.p:0;f.draw(still?d.p:.001);live.add(f);box.film=f;return f};
+let before=0,odd=0;
+const turn=now=>{const dt=Math.min(.05,(now-before)/1000);before=now;odd^=1;let n=0;if(!still)for(const f of live)if(f.on&&!f.hold&&(!film0||f==film0)){f.t=(f.t+dt)%f.d;if(f==film0||(n++&1)==odd)f.draw(f.t)}requestAnimationFrame(turn)};
+requestAnimationFrame(turn);
 
-/* ---- ホーム ---- */
-const nPrompt=ITEMS.filter(i=>i.kind==='prompt'||i.kind==='part').length;
-$('#facts').innerHTML=[[ITEMS.length,'件の依頼文・道具・ガイド'],['0円','登録なし・メールもいらない'],[11,'項目で、毎日の運用を回す']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
-$('#heroMsg').innerHTML=marks(IMAP['p-theme'].prompt.split('\n').slice(0,6).join('\n'))+'<div class="cp"><button class="cpb" type="button" data-copy="hero">この依頼文をコピー</button></div>';
-$('#groups').innerHTML=GROUPS.map(g=>`<div class="grp"><h3>${esc(g.name)}</h3><p>${esc(g.desc)}</p><ul>${FIELDS.filter(f=>f.g===g.k).map(f=>`<li><a href="#catalog?f=${f.k}">${esc(f.name)}<span>${ITEMS.filter(i=>i.f===f.k).length}</span></a></li>`).join('')}</ul></div>`).join('');
-$('#featured').innerHTML=['p-theme','p-memo','p-shape'].map(id=>{const it=IMAP[id];return `<article class="fpc"><div class="hd"><span class="lab">${esc((FMAP[it.f]||{}).name)}</span><h3>${esc(it.title)}</h3><p>${esc(it.use)}</p></div><pre>${marks(it.prompt)}</pre><div class="ac"><button class="cpb" type="button" data-copy="${id}">コピー</button><a href="#i/${id}">くわしく →</a></div></article>`}).join('');
-$('#steps11').innerHTML=PARTS.map(m=>{const it=IMAP['d-'+m.n];return `<li><a href="#i/d-${m.n}"><span class="num">${m.n}</span><span><b>${esc(it.title)}</b><span>${esc(m.use)}</span></span></a></li>`}).join('')+`<li><a href="#i/p-daily"><span class="num">11</span><span><b>最初の進め方</b><span>はじめて渡したときに、上から順にやってもらう6つ</span></span></a></li>`;
-let rsel=0;
-const renderR=()=>{
-  $('#rtabs').innerHTML=RECIPES.map((r,i)=>`<button role="tab" type="button" aria-selected="${i===rsel}" data-r="${i}">${esc(r.title)}</button>`).join('');
-  const r=RECIPES[rsel];
-  $('#rbody').innerHTML=`<div class="rcp"><div><h3>${esc(r.title)}</h3><p class="who"><b>こんな人に：</b>${esc(r.target)}</p><p class="who">${esc(r.sum)}</p><p class="proof">${esc(r.proof)}</p></div><ol class="rsteps">${r.steps.map(([id,t])=>{const it=IMAP[id];return it?`<li><a href="${href(it)}"><span><small>${esc(KLAB[it.kind]||'')}</small><b>${esc(t)}</b></span><i>→</i></a></li>`:''}).join('')}</ol></div>`;
+const all=shelves.flatMap(s=>s.items.map(i=>({...i,g:s.id,prompt:i.prompt.replace('{3日前}',ago)})));
+$('nav').innerHTML='<a href="#guide">使い方</a>'+shelves.map(s=>`<a href="#${s.id}">${s.name}</a>`).join('');
+$('cnt').textContent=all.length;
+$('map').innerHTML=shelves.map(s=>`<a href="#${s.id}"><b>${s.name}</b><span>${s.note}</span><i>${s.items.length}<small>件</small></i></a>`).join('');
+$('list').innerHTML=shelves.map(s=>{const n=s.items.length,wide=i=>n==2||n==5&&i<2;
+  return `<section class="shelf" id="${s.id}"><header><h2>${s.name}</h2><p>${s.note}</p><i>${n}件</i></header><div class="cards">${s.items.map((i,k)=>`<article class="card${wide(k)?' w':''}"><div class="fs g-${s.id}" data-f="${i.id}" aria-hidden="true"></div><div class="bd"><p class="wh">${i.when}</p><h3>${i.name}</h3><p class="wt">${i.what}</p><dl><dt>返ってくるもの</dt><dd>${i.gets}</dd></dl>${i.real?'<p class="rt">実際の答えも見られます</p>':''}<button data-id="${i.id}">使い方と${i.id=='search'?'検索の言葉':'依頼文'}を見る</button></div></article>`).join('')}</div></section>`}).join('');
+document.querySelectorAll('.fs[data-f]').forEach(b=>mount(b,b.dataset.f));
+const copy=async(b,text)=>{
+  let ok=true;const was=b.dataset.was??=b.textContent;
+  try{await navigator.clipboard.writeText(text)}catch{const a=document.createElement('textarea');a.value=text;b.parentNode.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  b.textContent=ok?'コピーしました':'コピーできませんでした';setTimeout(()=>b.textContent=was,1800)};
+const SITE='https://washi-x.github.io/';
+const dlg=$('dlg');
+const at0=()=>all.some(x=>'#'+x.id==location.hash);
+const go=(how,h)=>{try{history[how]({},'',h)}catch{}};
+const open=(id,quiet)=>{if(!quiet)go('pushState','#'+id);const i=all.find(x=>x.id==id),s=id=='search';film0?.end();film0=null;
+  dlg.innerHTML=`<button class="x" id="x" aria-label="閉じる"></button><div class="in"><div class="say3"><div class="fs g-${i.g}"></div><div>
+   <h2 id="dt" tabindex="-1" autofocus>${i.name}</h2><p class="wt">${i.what}</p>
+   <h3>使い方</h3><ol>${i.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+   <h3>返ってくるもの</h3><p>${i.gets}</p>
+   ${i.real?`<h3>実際に返ってきた答え</h3><p class="rn">試しに作った例を、Claudeに1回送ったときの答えの全文です。毎回同じ答えになるとは限りません。</p><details class="st"><summary>送った文章を見る</summary><pre>${esc(i.real[0])}</pre></details><div class="real" id="rl">${i.real[1]}</div><button class="more" id="al">答えを全部見る</button>`:''}
+   <h3>自分で決めること</h3><p>${i.own}</p>
+   <h3>思った答えが来ないとき</h3><ul class="fx">${i.fix.map(f=>`<li><b>${esc(f[0])}</b>${esc(f[1])}</li>`).join('')}</ul></div></div>
+   <div class="paper"><h3>${s?'検索窓に入れる言葉':'依頼文'}</h3><pre tabindex="0">${esc(i.prompt).replace(/〈[^〉]*〉/g,'<mark>$&</mark>')}</pre><footer><button class="btn main" id="cp">コピーする</button><div><p>使えるもの：${i.tools}</p><button class="ln0" id="lk">このページのリンクをコピー</button></div></footer></div></div>`;
+  if(!dlg.open)dlg.showModal();document.documentElement.style.overflow='hidden';film0=mount(dlg.querySelector('.fs'),id);film0.on=true;
+  $('x').onclick=shut;$('cp').onclick=e=>copy(e.target,i.prompt);if(i.real)$('al').onclick=e=>{const o=$('rl').classList.toggle('all');e.target.textContent=o?'答えをたたむ':'答えを全部見る';if(!o)$('rl').scrollIntoView({block:'nearest'})};$('lk').onclick=e=>copy(e.target,SITE+i.id+'/')};
+const shut=()=>{if(dlg.open)dlg.close();film0?.end();film0=null;dlg.innerHTML='';document.documentElement.style.overflow='';if(at0())go('replaceState',location.pathname)};
+dlg.onclose=()=>{if(!dlg.open)shut()};
+const follow=()=>{const x=all.find(x=>'#'+x.id==location.hash);if(x)open(x.id,true);else if(dlg.open)shut()};
+addEventListener('popstate',follow);
+dlg.onclick=e=>{if(e.target==dlg)shut()};
+document.onclick=e=>{const b=e.target.closest('button[data-id]');if(b)open(b.dataset.id)};
+$('more').onclick=()=>open('compare');
+const mv=$('mv'),say=()=>{mv.textContent=still?'映像を動かす':'映像を止める'};say();
+mv.onclick=()=>{freeze(!still);hero(!still);say();try{localStorage.setItem('still',still?'1':'0')}catch{}};
+if(at0())follow();
+
+/* 映像「伸びた1本と、伸びなかった1本」　scene(秒) を呼ぶと、その瞬間の絵になる */
+{
+const film=$('film'),cam=$('cam'),seek=$('seek'),END=16;
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,out=x=>1-Math.pow(1-x,4),lim=x=>Math.max(0,Math.min(1,x));
+const at=(t,a,b,f=ease)=>f(lim((t-a)/(b-a)));
+const key=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0])return k[i-1][1]+(k[i][1]-k[i-1][1])*at(t,k[i-1][0],k[i][0]);return k.at(-1)[1]};
+const gate=(t,a,b,d=.45)=>at(t,a,a+d)*(1-at(t,b-d,b));
+const add=(c,h='',p)=>{const e=document.createElement('div');e.className=c;e.innerHTML=h;p.append(e);return e};
+const world=add('world','',cam);
+const put=(e,x,y,z,o=1,ex='')=>{e.style.transform=`translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) ${ex}`;e.style.opacity=o.toFixed(3);e.style.visibility=o<.004?'hidden':'visible'};
+const floor=add('o floor','',world);
+const post=[
+ {k:'a',n:12400,l:['議事録、3分で終わった。','録音を渡して、頼んだだけ。','残りの27分で、先に帰った。'],d:['結果が、先に見える','やったことが、1つある','場面が、残る']},
+ {k:'b',n:310,l:['AIで仕事を効率化する方法','便利なので、試してほしい。','みんなもAIを使おう。'],d:['何が起きるか、分からない','誰でも言えることだけ','お願いで、終わる']}];
+for(const p of post){
+  p.plate=add('o plate '+p.k,'',world);p.who=add('o who','<i></i><u></u>21:00',world);
+  p.line=p.l.map(x=>add('o ln '+p.k,x,world));p.lab=p.d.map(x=>add('o lab '+p.k,x,world));
+  p.num=add('o num '+p.k,'<small>表示</small><span></span>',world)}
+const chips=['AIの話','21時に投稿','3行で書いた'].map(x=>add('o chip',x+'<b></b>',world));
+const caps=[[.3,2.9,'同じ人が書いた、2本の投稿。'],[3.1,4.9,'1行ずつに、ばらす。'],[5,7.4,'両方にあるものは、理由から外す。'],[7.6,8.9,'1行目。何を期待させたか。'],[8.9,10.2,'具体例。やったことが、あるか。'],[10.2,11.6,'最後の1行。何が残るか。'],[11.9,15.8,'次に変えるのは、1つだけ。']].map(c=>[c[0],c[1],add('cap',c[2],cam)]);
+add('ex','投稿文と数字は、説明のための例',cam);
+const big=add('big','<em></em><div class="old"></div><div class="new"></div><hr>',cam);
+const chars=(c,x)=>{const e=big.querySelector(c);e.innerHTML=[...x].map(k=>`<span>${k}</span>`).join('');return [...e.children]};
+const oldC=chars('.old','AIで仕事を効率化する方法'),newC=chars('.new','明日の資料、5分で終わった。'),em=big.querySelector('em'),hr=big.querySelector('hr');
+let W,H,tall,size;
+const fit=()=>{tall=film.clientWidth<700&&matchMedia('(max-width:700px)').matches;W=tall?720:1240;H=tall?860:600;
+  size=tall?{w:610,h:356}:{w:510,h:396};
+  cam.style.cssText=`width:${W}px;height:${H}px;transform:scale(${film.clientWidth/W})`;
+  for(const p of post){p.plate.style.width=p.who.style.width=size.w+'px';p.plate.style.height=size.h+'px';p.who.style.width=size.w-64+'px'}
+  hr.style.width=(tall?640:960)+'px';hr.style.marginLeft=-(tall?320:480)+'px'};
+const scene=t=>{
+  const gone=at(t,11.3,12.1),ry=key(t,[[0,-46],[2.4,-15],[3,-13],[4.6,36],[7.2,25],[7.9,7],[10.2,-7],[11.6,0]])*(tall?.62:1),rx=key(t,[[0,16],[2.4,5],[4.6,11],[7.2,8],[7.9,2],[11.6,0]]),
+    dz=key(t,[[0,-900],[2.4,-20],[4.6,-190],[7.2,-150],[7.9,20],[11.2,50],[12.2,-1500]])*(tall?.7:1);
+  const boom=key(t,[[2.9,0],[4.5,1],[7.2,.8],[7.9,.06],[11.6,.03]]);
+  world.style.transform=`translate3d(0,${boom*(tall?22:34)}px,${dz}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  put(floor,0,tall?430:270,0,.9*at(t,0,1)*(1-gone),'rotateX(90deg)');
+  const row=t<7.6||t>11.4?-1:t<8.9?0:t<10.2?1:2,foc=at(t,7.5,8)*(1-at(t,11.2,11.5));
+  post.forEach((p,c)=>{
+    const s=c?1:-1,inn=at(t,.15+c*.28,1.7+c*.28,out),vis=inn*(1-gone);
+    const cx=tall?0:s*(275+boom*38),cy=(tall?s*(190+boom*8)-16:0)+(1-inn)*s*260,cz=(1-inn)*700;
+    put(p.plate,cx,cy,cz-boom*90,vis*(1-.35*foc));
+    put(p.who,cx,cy-size.h/2+(tall?44:50),cz+2-boom*88,vis*(1-.75*foc));
+    p.line.forEach((e,i)=>{
+      const y=cy+(tall?[-78,-6,66]:[-80,-2,76])[i],on=row==i;
+      const f=on?at(t,7.6+i*1.3,8+i*1.3)*(1-at(t,8.75+i*1.3,9+i*1.3)):0;
+      const swing=Math.sin(t*1.3+i*1.1+c*2)*5*boom;
+      const w=e.offsetWidth||400;
+      put(e,cx-size.w/2+32+w/2+(boom*26*(i-1)),y-f*18+swing,cz+4+boom*(tall?80+(2-i)*42:120+(2-i)*72)+f*70,vis*(1-foc*.86*(1-f)));
+      e.classList.toggle('hot',f>.5&&!c);
+      const l=p.lab[i],lw=l.offsetWidth||260;
+      put(l,cx-size.w/2+50+lw/2,y+(tall?36:34)-f*4,cz+6+boom*(tall?80+(2-i)*42:120+(2-i)*72)+f*70,f*vis)});
+    const n=Math.round(p.n*at(t,1+c*.2,2.7+c*.2,out));
+    p.num.lastChild.textContent=n.toLocaleString('ja-JP');const nw=p.num.offsetWidth||240;
+    put(p.num,cx+size.w/2-32-nw/2,cy+size.h/2-(tall?38:50),cz+3-boom*88,vis*(1-.6*foc)*(tall?1-.8*at(t,4.9,5.3)*(1-at(t,7.2,7.6)):1));
+  });
+  chips.forEach((e,i)=>{
+    const a=5+i*.2,inn=at(t,a,a+.6,out),st=at(t,6+i*.22,6.25+i*.22),fall=at(t,6.45+i*.2,7.35+i*.2,x=>x*x);
+    const cz=430-(1-inn)*380;put(e,-cz*Math.tan(ry*Math.PI/180),(i-1)*(tall?92:88)-30+cz*Math.tan(rx*Math.PI/180)+fall*620,cz,inn*(1-at(t,7+i*.2,7.4+i*.2)),`rotateY(${-ry*.8}deg) rotateZ(${fall*(i%2?26:-20)}deg) scale(${.66+.1*inn})`);
+    e.lastChild.style.transform=`scaleX(${st})`});
+  for(const [a,b,e] of caps){const o=gate(t,a,b,.35);e.style.opacity=o;e.style.transform=`translateY(${(1-at(t,a,a+.5,out))*22}px)`}
+  const bo=at(t,11.8,12.4)*(1-at(t,15.4,15.95));
+  big.style.opacity=bo;big.style.visibility=bo<.004?'hidden':'visible';
+  oldC.forEach((e,i)=>{const a=at(t,11.8+i*.03,12.5+i*.03,out),x=at(t,13+i*.05,13.45+i*.05);e.style.transform=`translateZ(${(1-a)*-500}px) rotateX(${x*92}deg)`;e.style.opacity=a*(x<.98?1:0)});
+  newC.forEach((e,i)=>{const x=at(t,13.42+i*.05,13.95+i*.05,out);e.style.transform=`rotateX(${(x-1)*92}deg)`;e.style.opacity=x>.02?1:0});
+  em.textContent=t<13.3?'変える前の1行目':'変えたあとの1行目';em.style.opacity=t<13.3?1-at(t,13,13.3):at(t,13.3,13.6);
+  hr.style.transform=`scaleX(${at(t,14,14.7)})`;
+  seek.value=t;seek.style.setProperty('--p',t/END*100+'%');
 };
-$('#rtabs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){rsel=+b.dataset.r;renderR()}});
-renderR();
-const bars=c=>{const mx=Math.max(...c.map(x=>x[1]));return `<div class="bars">${c.map((x,i)=>`<div class="bar${i===c.length-1?' hi':''}"><b>${esc(x[0])}</b><div><span style="width:${Math.max(10,x[1]/mx*100)}%">${x[1]}</span></div></div>`).join('')}</div>`};
-{const c=CHANGES[0];$('#chgHome').innerHTML=`<div style="display:grid;gap:16px"><p class="mut" style="font-weight:700">Xの変更 ・ ${esc(c.date)}</p><h2 style="font-size:clamp(26px,3.2vw,40px)">${esc(c.title)}</h2><p>${esc(c.what)}</p><div><a class="more" href="#changes">Xの変更をまとめて見る →</a></div></div>${c.cmp?bars(c.cmp):''}`}
-
-/* ---- さがす ---- */
-const CS={q:'',f:'',k:'all'};
-$('#fchips').innerHTML=`<button type="button" data-f="" aria-pressed="true">すべて</button><span class="sep"></span>`+FIELDS.map(f=>`<button type="button" data-f="${f.k}" aria-pressed="false">${esc(f.name)}</button>`).join('');
-$('#kchips').innerHTML=KS.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k==='all'}">${n}</button>`).join('');
-const textOf=it=>[it.title,it.sum,it.use,it.how,(it.tags||[]).join(' '),it.prompt||'',TOOL&&(it.tools||[]).map(t=>TOOL[t.k]).join(' '),(FMAP[it.f]||{}).name].join(' ').toLowerCase();
-const renderCat=()=>{
-  $$('#fchips [data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===CS.f));
-  $$('#kchips [data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===CS.k));
-  if($('#q').value!==CS.q)$('#q').value=CS.q;
-  const ws=CS.q.toLowerCase().split(/\s+/).filter(Boolean);
-  const list=ITEMS.filter(it=>(!CS.f||it.f===CS.f)&&(CS.k==='all'||it.kind===CS.k)&&ws.every(w=>textOf(it).includes(w)));
-  $('#cnt').textContent=`${list.length}件`+(CS.f?`（${FMAP[CS.f].name}）`:'');
-  $('#list').innerHTML=list.map(card).join('');
-  $('#empty').hidden=list.length>0;
-};
-$('#fchips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){CS.f=b.dataset.f;renderCat()}});
-$('#kchips').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){CS.k=b.dataset.k;renderCat()}});
-$('#q').addEventListener('input',e=>{CS.q=e.target.value;renderCat()});
-$('#sform').addEventListener('submit',e=>e.preventDefault());
-
-/* ---- 1件 ---- */
-const blocks=b=>b.map(x=>{
-  if(x.steps)return `<ol class="gsteps">${x.steps.map(s=>`<li><div><b>${esc(s[0])}</b><span>${esc(s[1]||'')}</span>${s[3]&&IMAP[s[3]]?`<a href="${href(IMAP[s[3]])}">${esc(s[2])} →</a>`:''}</div></li>`).join('')}</ol>`;
-  if(x.code)return `<div class="code"><code>${esc(x.code)}</code>${x.cap?`<small>${esc(x.cap)}</small>`:''}<button class="cpb" type="button" data-txt="${esc(x.code)}">コピー</button></div>`;
-  if(x.link)return `<a class="lk" href="${esc(x.link[0])}">${esc(x.link[1])} →</a>`;
-  return (x.h?`<h3>${esc(x.h)}</h3>`:'')+(x.p?`<p>${esc(x.p)}</p>`:'')+(x.ul?`<ul>${x.ul.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:'');
-}).join('');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-txt]');if(b)copy(b.dataset.txt,b)});
-const postBox=it=>it.post&&it.post.url?`<section><h2>わしの投稿で見る</h2><a class="post" href="${esc(it.post.url)}" target="_blank" rel="noopener"><small>${esc(it.post.d||'')} ${esc(it.post.t||'')}</small><p>${esc(it.line||it.post.label)}</p><i>Xで開く →</i></a></section>`:'';
-const renderItem=id=>{
-  const it=IMAP[id];if(!it){location.hash='#catalog';return}
-  const f=FMAP[it.f]||{};
-  document.title=it.title+'｜わしのX運用 道具箱';
-  $('#icrumb').innerHTML=`<a href="#">トップ</a> / <a href="#catalog">さがす</a> / <a href="#catalog?f=${it.f}">${esc(f.name||'')}</a>`;
-  $('#ilab').innerHTML=`<span class="k">${esc(it.kind==='part'?'全11項目の部品 '+it.n:KLAB[it.kind])}</span><span>${esc(f.name||'')}</span>${it.free?'<span>無料でできる</span>':''}`;
-  $('#ititle').textContent=it.title;
-  $('#isum').textContent=it.sum||'';
-  $('#iuse').innerHTML=it.use?`<b>使いどころ</b><span>${esc(it.use)}</span>`:'';$('#iuse').hidden=!it.use;
-  let m='';
-  if(it.prompt)m+=`<section><div class="pbox"><div class="hd"><span>依頼文</span><button class="cpb" type="button" data-copy="${it.id}">コピー</button></div><pre>${marks(it.prompt)}</pre></div><p class="hint">オレンジの〈 〉のところを、自分のことに書きかえてから送ってください。</p></section>`;
-  if(it.how)m+=`<section><h2>使い方</h2><p class="how">${esc(it.how)}</p></section>`;
-  if(it.body)m+=`<section class="blocks">${blocks(it.body)}</section>`;
-  if(it.fixes)m+=`<section><h2>うまくいかないとき</h2><div class="fix">${it.fixes.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></section>`;
-  if(it.self)m+=`<section><div class="self"><b>ここは自分で決める</b>${esc(it.self)}</div></section>`;
-  m+=postBox(it);
-  $('#imain').innerHTML=m;
-  const rel=ITEMS.filter(x=>x.f===it.f&&x.id!==it.id).slice(0,6);
-  $('#iside').innerHTML=(it.tools?`<section><h3>使えるAI</h3><dl>${it.tools.map(t=>`<div><dt>${esc(TOOL[t.k])}</dt><dd>${esc(t.n)}</dd></div>`).join('')}</dl></section>`:'')+
-    (it.price?`<section><h3>料金</h3><p>${esc(it.price)}</p></section>`:'')+
-    `<section><h3>確認状況</h3><dl><div><dt>${esc(it.ver||'')}</dt><dd>${esc(it.date||'')}</dd></div></dl></section>`+
-    (it.tags?`<section><h3>タグ</h3><div class="tags">${it.tags.map(t=>`<a href="#catalog?q=${encodeURIComponent(t)}">#${esc(t)}</a>`).join('')}</div></section>`:'')+
-    (rel.length?`<section><h3>同じ分野の項目</h3><div class="rel">${rel.map(x=>`<a href="${href(x)}">${esc(x.title)}</a>`).join('')}</div></section>`:'');
-};
-
-/* ---- 数字の見方 ---- */
-$('#calcIn').value=POSTS.filter(p=>!p.mid&&p.v!=null).map(p=>`${p.d} ${p.t} ${p.name}  ${p.v}`).join('\n');
-const calc=()=>{
-  const rows=$('#calcIn').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/([\d,]+)\s*$/);return m?{n:l.slice(0,m.index).trim()||'（名前なし）',v:+m[1].replace(/,/g,'')}:null}).filter(Boolean);
-  if(!rows.length){$('#calcMed').textContent='';$('#calcOut').innerHTML='';return}
-  const vs=rows.map(r=>r.v).sort((a,b)=>a-b),h=vs.length>>1,med=vs.length%2?vs[h]:(vs[h-1]+vs[h])/2;
-  $('#calcMed').textContent=`いつもの数字（真ん中）：${med.toLocaleString()}`;
-  $('#calcOut').innerHTML=rows.map(r=>{const k=r.v>=med*2?['up','伸びた']:r.v<med/2?['dn','伸びなかった']:['','普通'];return `<div><span>${esc(r.n)}</span><em>${r.v.toLocaleString()}</em><i class="${k[0]}">${k[1]}</i></div>`}).join('');
-};
-$('#calcIn').addEventListener('input',calc);calc();
-$('#askList').innerHTML=['p-nextline','p-compare','d-2','p-daily'].map(id=>IMAP[id]).filter(Boolean).map(it=>`<a href="${href(it)}">${esc(it.title)}<span class="mut small">　${esc(KLAB[it.kind])}</span></a>`).join('');
-
-/* ---- Xの変更 ---- */
-$('#clist').innerHTML=CHANGES.map(c=>`<article class="cbox" id="${c.id}"><div class="d"><span>${esc(c.date)}${c.dow?'（'+esc(c.dow)+'）':''}</span><span class="st ${c.status[0]}">${esc(c.status[1])}</span></div><h2>${esc(c.title)}</h2>${c.cmp?bars(c.cmp):''}<dl><div><dt>何が変わった</dt><dd>${esc(c.what)}</dd></div><div><dt>出どころ</dt><dd><a href="${esc(c.src.url)}" target="_blank" rel="noopener">${esc(c.src.label)}</a></dd></div><div><dt>確かめた日</dt><dd>${esc(c.checked)}</dd></div>${c.care?`<div><dt>注意</dt><dd>${esc(c.care)}</dd></div>`:''}<div><dt>わしの見立て</dt><dd>${esc(c.how)}</dd></div></dl>${c.post?`<a class="post" href="${esc(c.post.url)}" target="_blank" rel="noopener"><small>${esc(c.post.label)}</small><i>Xで開く →</i></a>`:''}</article>`).join('');
-
-/* ---- 行き先 ---- */
-const HOMEANCH=['daily','start','fields','about','change'];
-const OLD={finder:'catalog',bench:'catalog',studio:'catalog',featured:'catalog',guide:'numbers',log:'about',top:''};
-const show=v=>{$$('main[data-view]').forEach(m=>m.hidden=m.dataset.view!==v)};
-const route=()=>{
-  let h=decodeURIComponent(location.hash.slice(1));
-  let [path,qs]=h.split('?');path=path||'';
-  if(path in OLD)path=OLD[path];
-  const prm=new URLSearchParams(qs||'');
-  const [a,b]=path.split('/');
-  $$('.nav a').forEach(x=>x.toggleAttribute('aria-current',x.dataset.nav===a));
-  if(a==='catalog'){show('catalog');document.title='依頼文をさがす｜わしのX運用 道具箱';CS.q=prm.get('q')||'';CS.f=prm.get('f')||'';CS.k=prm.get('k')||'all';renderCat();window.scrollTo(0,0);return}
-  if(a==='i'&&b){show('item');renderItem(b);window.scrollTo(0,0);return}
-  if(a==='numbers'||a==='changes'){show(a);document.title=(a==='numbers'?'数字の見方':'Xの変更')+'｜わしのX運用 道具箱';const t=b&&document.getElementById(b);if(t)requestAnimationFrame(()=>t.scrollIntoView());else window.scrollTo(0,0);return}
-  show('home');document.title='わしのX運用 道具箱';
-  const t=HOMEANCH.includes(a)&&document.getElementById(a);
-  if(t)requestAnimationFrame(()=>t.scrollIntoView());else if(!a)window.scrollTo(0,0);
-};
-addEventListener('hashchange',route);route();
+let t=0,on=!still,seen=true,last=0;
+if(!on)t=6.42;
+const lab=()=>$('play3').textContent=on?'止める':'動かす';
+new ResizeObserver(()=>{fit();scene(t)}).observe(film);
+new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;cam.style.display=seen?'':'none'}).observe(film);
+const tick=now=>{const d=Math.min(.05,(now-last)/1000);last=now;if(on&&seen&&!film0){t=(t+d)%END;scene(t)}requestAnimationFrame(tick)};
+fit();scene(t);lab();requestAnimationFrame(tick);
+hero=v=>{on=v;if(!v)scene(t=6.42);lab()};
+$('play3').onclick=()=>{on=!on;lab()};
+seek.oninput=()=>{on=false;lab();t=+seek.value;scene(t)};
+}
 }
 </script>
 </body>
